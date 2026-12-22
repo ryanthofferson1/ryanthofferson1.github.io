@@ -60,18 +60,26 @@ button,input{font-size:calc(.82em*var(--btn,1));padding:.4em .75em}
 .dot{flex:none;width:.65em;height:.65em;border-radius:50%;margin-left:auto;background:var(--unknown)}.tbadge~.dot{margin-left:0}
 .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
 .noanim *{transition:none!important;animation-duration:0s!important}.noanim .tvspin{animation:s 1s linear infinite!important}
+#infoBody{display:grid;gap:.35em;overflow-wrap:anywhere}#infoBody img{max-width:7em;max-height:4em}#infoBody span{opacity:.65;display:block;font-size:.8em}
+#numBox{display:none;gap:.5em}#numBox.open{display:flex}#numIn{flex:1;min-width:0}.bar{flex-wrap:wrap;right:3%}
+#fsBtn{position:fixed;right:max(1em,env(safe-area-inset-right));bottom:max(1em,env(safe-area-inset-bottom));display:flex;padding:.6em;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+body.mouse #fsBtn{visibility:visible;opacity:1;transition:opacity .3s}body.mouse #tvOsd{right:6em}
 </style></head><body>
 <div id="tv"><video id="tvVideo" playsinline autoplay></video><div id="tvMsg"></div><div id="tvNum"></div>
 <div id="tvOsd"><div id="osdNum"></div><div><div id="osdName"></div><div id="osdSub" class="hint"></div><div id="osdEpg"></div></div></div>
-<div class="bar"><button data-act="list">☰ Kênh</button><button data-act="menu">⚙ Menu</button></div>
+<div class="bar"><button data-act="list">☰ Kênh</button><button data-act="menu">⚙ Cài đặt</button><button data-act="info">ⓘ Thông tin</button></div>
 <aside id="tvList"><div class="row lhead"><b>Chuyển kênh <span id="tlCount" class="hint"></span></b><button data-act="closeList">✕ Đóng</button></div><button id="preBtn" data-act="preToggle"></button><div id="preMenu"></div><input id="tvSrch" placeholder="Tìm kênh…"><div id="tvGroups"></div><div id="tvItems"></div></aside></div>
-<div class="ov" id="ovMenu"><div class="panel"><b>Menu</b>
+<div class="ov" id="ovMenu"><div class="panel"><div class="row lhead"><b>Cài đặt</b><button data-act="close">✕ Đóng</button></div>
+<button class="row" data-act="info">Thông tin kênh</button><button class="row" data-act="full">Toàn màn hình</button>
 <button class="row" data-act="reload">Tải lại kênh</button><button class="row" data-act="fav">Thêm / bỏ yêu thích</button><button class="row" data-act="epg">Lịch phát sóng</button><button class="row" data-act="ext">Mở bằng trình phát ngoài</button><button class="row" data-act="playlist">Danh sách IPTV</button>
 <b>Phím remote</b><div id="toggles" style="display:contents"></div></div></div>
-<div class="ov" id="ovIptv"><div class="panel"><b>Danh sách IPTV</b><input id="iptvName" placeholder="Tên gợi nhớ (tuỳ chọn)"><input id="iptvUrl" type="url" placeholder="Link .m3u / .m3u8">
+<div class="ov" id="ovIptv"><div class="panel"><div class="row lhead"><b>Danh sách IPTV</b><button data-act="close">✕ Đóng</button></div><input id="iptvName" placeholder="Tên gợi nhớ (tuỳ chọn)"><input id="iptvUrl" type="url" placeholder="Link .m3u / .m3u8">
 <button data-act="iptvSave">Dùng link này</button><button data-act="iptvAddSaved">Lưu link</button><button data-act="iptvCheckAll"><span id="iptvChkLbl">Kiểm tra tất cả nguồn</span></button><div id="iptvStat" class="hint"></div>
 <div id="iptvSavedHead">Đã lưu</div><div class="chips" id="iptvSavedBox"></div><div class="chips" id="iptvChips"></div></div></div>
 <div class="ov" id="ovEpg"><div class="panel"><b id="epgTitle"></b><div id="epgBody"></div><button data-act="close">Đóng</button></div></div>
+<div class="ov" id="ovInfo"><div class="panel"><div class="row lhead"><b>Thông tin</b><button data-act="close">✕ Đóng</button></div><div id="infoBody"></div>
+<button data-act="numEdit">Đổi số kênh</button><div id="numBox"><input id="numIn" type="number" inputmode="numeric" min="1" max="9999" placeholder="Số kênh mới"><button data-act="numSave">Lưu</button></div></div></div>
+<button id="fsBtn" data-act="full" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="1.4em" height="1.4em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 <div id="toast"></div>
 <script>
 /* =====================================================================
@@ -84,7 +92,7 @@ var CFG={
   maxChannels:3000,            // most channels read from one playlist
 
   // --- Channel health check (the dots) ---
-  healthCheckMinutes:5,        // how often to re-check; 0 turns the check off
+  healthCheckMinutes:2,        // how often to re-check; 0 turns the check off
   healthCheckAtOnce:4,         // channels checked at the same time (1 = gentlest)
   healthCheckTimeoutSec:8,     // no answer after this long = red dot
 
@@ -356,7 +364,7 @@ function setupChannels(all){
     if(g.toLowerCase()==='vtv'||/địa phương|dia phuong/i.test(g))return;
     gs.push({n:g,list:map[g]});
   });
-  gs.unshift({n:'Tất cả',list:all});
+  assignNums(all);gs.unshift({n:'Tất cả',list:all.slice().sort(function(a,b){return a.num-b.num})});
   tv.all=all;tv.groups=gs;
 }
 function loadIptv(){
@@ -368,7 +376,7 @@ function loadIptv(){
   tv.state='loading';
   function useCache(){
     var c=store.get('iptvPl',null);
-    if(c&&c.text){var cached=withExtraChannels(parseM3U(c.text,c.url||primary));if(cached.length){setupChannels(cached);tv.state='stale';toast('Đang dùng danh sách kênh đã lưu (offline)');return Promise.resolve(cached.length)}}
+    if(c&&c.text){var cached=withExtraChannels(parseM3U(c.text,c.url||primary));if(cached.length){tv.src=c.url||primary;setupChannels(cached);tv.state='stale';toast('Đang dùng danh sách kênh đã lưu (offline)');return Promise.resolve(cached.length)}}
     return null;
   }
   function tryAt(idx){
@@ -386,7 +394,7 @@ function loadIptv(){
         var pn=(getAllIptvList().filter(function(p){return p.u===url})[0]||{n:'IPTV'}).n;
         toast('Đã tự chuyển nguồn dự phòng: '+pn);
       }
-      setupChannels(all);tv.state='ok';return all.length;
+      tv.src=url;setupChannels(all);tv.state='ok';return all.length;
     }).catch(function(){
       if(seq!==tv.seq)return new Promise(function(){});
       iptvHealth[url]='err';
@@ -554,7 +562,7 @@ function showOsd(){
   var _oe=$('#osdEpg');if(_oe&&tv.all&&tv.all[tv.idx]){_oe.textContent=getEpgText(tv.all[tv.idx])||'';}
   var c=tv.all&&tv.all[tv.idx];if(!c)return;var pos=curPos();
   var tag=c.cat==='vtv'?'● VTV trực tiếp':c.cat==='local'?'Địa phương':(c.group||tv.groups[tv.grp].n);
-  $('#osdNum').textContent=!S.showNum?'':S.num==='all'||pos<0?c.i+1:pos+1;$('#osdName').textContent=c.name;$('#osdSub').textContent=tag+' · '+(tv.view.length)+' kênh';
+  $('#osdNum').textContent=!S.showNum?'':S.num==='all'||pos<0?c.num:pos+1;$('#osdName').textContent=c.name;$('#osdSub').textContent=tag+' · '+(tv.view.length)+' kênh';
   $('#tvOsd').classList.add('show');clearTimeout(tv.osdT);tv.osdT=setTimeout(function(){$('#tvOsd').classList.remove('show')},CFG.channelBannerSec*1000);
 }
 function tvNext(d){
@@ -567,7 +575,7 @@ function tvFailover(){
   var key=normChName(cur.name),alt=null;
   for(var i=0;i<tv.all.length;i++){var c=tv.all[i];if(c!==cur&&!tv.tried[c.url]&&!tv.bad[c.url]&&normChName(c.name)===key){alt=c;break}}
   if(alt){tv.inFailover=true;if(!tv.tries)toast('Đang thử luồng dự phòng: '+alt.name);tvPlay(alt.i,false);tv.inFailover=false;return}
-  tvMsg('Tín hiệu kênh tạm gián đoạn','Đã đánh dấu lỗi (⚠) để lần sau tự bỏ qua. Hãy chuyển sang kênh khác hoặc mở bằng VLC / MX Player.','error','<b>▲▼</b> Đổi kênh · <b>◀</b> Danh sách · <b>▶</b> Menu');
+  tvMsg('Tín hiệu kênh tạm gián đoạn','Đã đánh dấu lỗi (⚠) để lần sau tự bỏ qua. Hãy chuyển sang kênh khác hoặc mở bằng VLC / MX Player.','error','<b>▲▼</b> Đổi kênh · <b>◀</b> Danh sách · <b>▶</b> Cài đặt');
 }
 function syncFavBtn(){var b=$('#tvFavBtn'),cur=tv.all&&tv.all[tv.idx];if(b)b.classList.toggle('on',!!(cur&&isFav(cur.url)))}
 function tvToggleFav(idx){
@@ -594,7 +602,7 @@ function renderTvList(){
   $('#tvGroups').innerHTML=tv.groups.map(function(g,i){return '<button class="tgrp'+(i===tv.grp?' sel':'')+'" data-act="grp:'+i+'">'+esc(g.n)+' ('+g.list.length+')</button>'}).join('');
   var cur=tv.all&&tv.all[tv.idx],q=fold((tv.q||'').trim());
   var srcList=q?tv.all.filter(function(c){return fold(c.name).indexOf(q)>=0||fold(c.group||'').indexOf(q)>=0}):tv.view;
-  $('#tvItems').innerHTML=srcList.slice(0,CFG.maxChannels).map(function(c,n){return '<button class="tli'+(c===cur?' cur':'')+'" data-act="ch:'+c.i+'">'+(S.showNum?'<span class="n">'+(S.num==='all'?c.i+1:n+1)+'</span>':'')+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+(function(){var _ep=getEpgText(c);return '<span class="tbox"><span class="t">'+esc(c.name)+'</span>'+(_ep?'<span class="epg-sub">'+esc(_ep)+'</span>':'')+'</span>'})()+chBadge(c)+'<span class="dot '+(chStat[c.url]||'')+'"></span></button>'}).join('')||'<div class="hint" style="padding:1rem">Không tìm thấy kênh phù hợp.</div>';
+  $('#tvItems').innerHTML=srcList.slice(0,CFG.maxChannels).map(function(c,n){return '<button class="tli'+(c===cur?' cur':'')+'" data-act="ch:'+c.i+'">'+(S.showNum?'<span class="n">'+(S.num==='all'?c.num:n+1)+'</span>':'')+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+(function(){var _ep=getEpgText(c);return '<span class="tbox"><span class="t">'+esc(c.name)+'</span>'+(_ep?'<span class="epg-sub">'+esc(_ep)+'</span>':'')+'</span>'})()+chBadge(c)+'<span class="dot '+(chStat[c.url]||'')+'"></span></button>'}).join('')||'<div class="hint" style="padding:1rem">Không tìm thấy kênh phù hợp.</div>';
   $('#tlCount').textContent=srcList.length+' kênh'+(q?' (lọc)':'');syncFavBtn();
 }
 function markCur(){var cur=tv.all&&tv.all[tv.idx];$$('#tvItems .tli').forEach(function(b){b.classList.toggle('cur',tv.all[+b.getAttribute('data-act').slice(3)]===cur)})}
@@ -628,7 +636,7 @@ function iptvSave(){var v=($('#iptvUrl').value||'').trim();if(!/^https?:\/\//i.t
 function openTV(){
   tv.open=true;wireVideo();
   tvMsg('Đang tải danh sách kênh','','loading');tv.state='loading';
-  loadIptv().then(startTV).catch(function(e){tv.state='error';tvMsg('Không tải được danh sách kênh',esc((e&&e.message)||'Kiểm tra kết nối mạng')+'. Mở Menu (▶) để đổi nguồn.','error')});
+  loadIptv().then(startTV).catch(function(e){tv.state='error';tvMsg('Không tải được danh sách kênh',esc((e&&e.message)||'Kiểm tra kết nối mạng')+'. Mở Cài đặt (▶) để đổi nguồn.','error')});
 }
 function startTV(){
   tvMsg('');var last=store.get('iptvLast',null),grp=store.get('iptvLastGrp',''),found=null,g=-1;
@@ -693,6 +701,46 @@ function healthCheck(){
 var hcLive=0;
 // every 2 minutes; a round still in progress is left to finish
 setInterval(function(){if(tv.all&&tv.view.length&&hcLive<=0&&!document.hidden)healthCheck()},Math.max(.5,CFG.healthCheckMinutes)*60000);
+// custom numbers are saved per playlist and matched by channel name
+function assignNums(all){
+  var saved=(store.get('chNums',{})||{})[tv.src]||{},count={},used={},next=1;
+  all.forEach(function(c){var n=normChName(c.name)||c.url;count[n]=(count[n]||0)+1;c.key=n+'#'+count[n];c.num=0;var v=saved[c.key];if(v&&!used[v]){c.num=v;used[v]=1}});
+  all.forEach(function(c){if(!c.num&&!used[c.i+1]){c.num=c.i+1;used[c.num]=1}});
+  all.forEach(function(c){if(!c.num){while(used[next])next++;c.num=next;used[next]=1}});
+}
+var infoCh=null;
+function renderInfo(){
+  var c=infoCh,p=getAllIptvList().filter(function(x){return x.u===tv.src})[0];
+  function f(k,v){return '<div><span>'+k+'</span>'+esc(v)+'</div>'}
+  $('#infoBody').innerHTML=(c.logo?'<img src="'+esc(c.logo)+'" alt="" onerror="this.remove()">':'')+f('Tên kênh',c.name)+f('Số kênh',String(c.num))+f('Phân loại',c.cat==='vtv'?'VTV':c.cat==='local'?'Địa phương':'Khác')+f('Nhóm',c.group||'Không có')+f('Danh sách',p?p.n:'Link tuỳ chỉnh')+f('Link danh sách',tv.src||'')+f('Link kênh',c.url);
+}
+function openInfo(){
+  var c=tv.all&&tv.all[tv.idx];if(!c){toast('Chưa có kênh');return}
+  tvList(false);infoCh=c;renderInfo();$('#numBox').classList.remove('open');openOv('ovInfo');
+}
+function saveNum(){
+  var n=Number($('#numIn').value),c=infoCh;
+  if(!c||!tv.all||tv.all.indexOf(c)<0)return;
+  if(!(n>=1&&n<=9999&&n===Math.floor(n))){toast('Nhập số từ 1 đến 9999');return}
+  if(n!==c.num){
+    var all=store.get('chNums',{})||{},map=all[tv.src]||(all[tv.src]={}),other=tv.all.filter(function(x){return x.num===n})[0];
+    if(other)map[other.key]=c.num;
+    map[c.key]=n;store.set('chNums',all);
+    var group=tv.groups[tv.grp].n;setupChannels(tv.all);
+    tv.groups.forEach(function(g,i){if(g.n===group)setGroup(i)});
+    toast('Đã đổi số kênh thành '+n);
+  }
+  if(S.num!=='all'){S.num='all';saveS()}
+  $('#numIn').value='';$('#numBox').classList.remove('open');renderInfo();focusEl($('[data-act="numEdit"]'));
+}
+function toggleFull(){
+  var d=document,r=d.documentElement,v=$('#tvVideo');
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+  var f=r.requestFullscreen||r.webkitRequestFullscreen;
+  if(f){var p=f.call(r);if(p&&p.catch)p.catch(function(){toast('Không bật được toàn màn hình')})}
+  else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+  else toast('Thiết bị không hỗ trợ toàn màn hình');
+}
 function reload(){
   closeOv();tvList(false);
   if(!tv.all){if(tv.state!=='loading')openTV();return}
@@ -709,6 +757,10 @@ function act(el){
   else if(a==='close')closeOv();
   else if(a==='preToggle')togglePre();
   else if(a.indexOf('pre:')===0)pickPre(+a.slice(4));
+  else if(a==='info')openInfo();
+  else if(a==='full'){closeOv();toggleFull()}
+  else if(a==='numEdit'){$('#numBox').classList.add('open');focusEl($('#numIn'))}
+  else if(a==='numSave')saveNum();
   else if(a==='closeList'){tvList(false);if(tv.error)focusEl($('.reload'))}
   else if(a==='playlist')openPlaylist();
   else if(a==='fav'){closeOv();if(tv.all)tvToggleFav()}
@@ -727,7 +779,7 @@ function typeDigit(d){
 }
 function commitNum(){
   clearTimeout(tv.numT);var n=+tv.numBuf;tv.numBuf='';$('#tvNum').textContent='';
-  var ch=(S.num==='all'?tv.all:tv.view)[n-1];if(ch)tvPlay(ch.i);else toast('Không có kênh số '+n);
+  var ch=S.num==='all'?tv.all.filter(function(c){return c.num===n})[0]:tv.view[n-1];if(ch)tvPlay(ch.i);else toast('Không có kênh số '+n);
 }
 document.addEventListener('keydown',function(e){
   var k=e.key,c=e.keyCode,el=document.activeElement,input=el&&el.tagName==='INPUT';
@@ -739,7 +791,7 @@ document.addEventListener('keydown',function(e){
   var menu=k==='ContextMenu'||k==='Menu'||c===82&&k!=='r'&&k!=='R';
   if(back){if(openedOv()){e.preventDefault();closeOv()}else if(tv.listOpen){e.preventDefault();if($('#preMenu').classList.contains('open')){togglePre();return}tvList(false);if(tv.error)focusEl($('.reload'))}else if(tv.numBuf){e.preventDefault();tv.numBuf='';clearTimeout(tv.numT);$('#tvNum').textContent=''}return}
   if(input){
-    if(ok){e.preventDefault();var t=el.id==='tvSrch'?$('#tvItems .tli'):$('[data-act="iptvSave"]');if(t)act(t);return}
+    if(ok){e.preventDefault();var t=el.id==='numIn'?$('[data-act="numSave"]'):el.id==='tvSrch'?$('#tvItems .tli'):$('[data-act="iptvSave"]');if(t)act(t);return}
     if(dir!=='U'&&dir!=='D')return;
   }
   var box=openedOv()||(tv.listOpen?$('#tvList'):null);
@@ -764,7 +816,7 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(el)act(el)});
 var barT;
-function hideBar(){clearTimeout(barT);document.body.classList.remove('mouse');if(document.activeElement&&document.activeElement.closest('.bar'))document.activeElement.blur()}
+function hideBar(){clearTimeout(barT);document.body.classList.remove('mouse');if(document.activeElement&&document.activeElement.closest('.bar,#fsBtn'))document.activeElement.blur()}
 function showBar(){document.body.classList.add('mouse');clearTimeout(barT);barT=setTimeout(hideBar,CFG.hideButtonsSec*1000)}
 ['mousemove','mousedown','touchstart','touchmove'].forEach(function(n){document.addEventListener(n,showBar,{passive:true})});
 $('#tvSrch').addEventListener('input',function(){tv.q=this.value;renderTvList()});
