@@ -55,11 +55,15 @@ body:not(.mouse){cursor:none}
 button,input{font-size:.82em;padding:.4em .75em}
 .bar button{font-size:.7em;padding:.35em .8em}
 .reload{font-size:.9em;padding:.4em 1.6em}
+#preBtn{flex:none}#preMenu{display:none;flex:none;flex-direction:column;gap:.25em;max-height:45vh;overflow-y:auto;padding:.25em}
+#preMenu.open{display:flex;animation:drop .25s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-.6em)}}
+.dot{flex:none;width:.65em;height:.65em;border-radius:50%;margin-left:auto;background:#ffcc33}.tbadge~.dot{margin-left:0}
+.dot.ok{background:#35d46b}.dot.bad{background:#ff4d4f}
 </style></head><body>
 <div id="tv"><video id="tvVideo" playsinline autoplay></video><div id="tvMsg"></div><div id="tvNum"></div>
 <div id="tvOsd"><div id="osdNum"></div><div><div id="osdName"></div><div id="osdSub" class="hint"></div><div id="osdEpg"></div></div></div>
 <div class="bar"><button data-act="list">☰ Kênh</button><button data-act="menu">⚙ Menu</button></div>
-<aside id="tvList"><div class="row lhead"><b>Chuyển kênh <span id="tlCount" class="hint"></span></b><button data-act="closeList">✕ Đóng</button></div><input id="tvSrch" placeholder="Tìm kênh…"><div id="tvGroups"></div><div id="tvItems"></div></aside></div>
+<aside id="tvList"><div class="row lhead"><b>Chuyển kênh <span id="tlCount" class="hint"></span></b><button data-act="closeList">✕ Đóng</button></div><button id="preBtn" data-act="preToggle"></button><div id="preMenu"></div><input id="tvSrch" placeholder="Tìm kênh…"><div id="tvGroups"></div><div id="tvItems"></div></aside></div>
 <div class="ov" id="ovMenu"><div class="panel"><b>Menu</b>
 <button class="row" data-act="reload">Tải lại kênh</button><button class="row" data-act="fav">Thêm / bỏ yêu thích</button><button class="row" data-act="epg">Lịch phát sóng</button><button class="row" data-act="ext">Mở bằng trình phát ngoài</button><button class="row" data-act="playlist">Danh sách IPTV</button>
 <b>Phím remote</b><div id="toggles" style="display:contents"></div></div></div>
@@ -266,13 +270,14 @@ function isFav(u){return tv.favs.indexOf(u)>=0}
 function chBadge(c){
   var b='';
   if(isFav(c.url))b+='<span class="tbadge fav">★</span>';
-  if(tv.bad[c.url])b+='<span class="tbadge bad">⚠</span>';
+  
   if(c.cat==='vtv')b+='<span class="tbadge vtv">● VTV</span>';
   else if(c.cat==='local')b+='<span class="tbadge local">Địa phương</span>';
   return b;
 }
 function setupChannels(all){
-  all.forEach(function(c,i){c.i=i;c.cat=classifyChannel(c)});
+  var intl=IPTV_PRESETS.some(function(p){return p.u===iptvUrl()&&p.n.indexOf('VN')!==0});
+  all.forEach(function(c,i){c.i=i;c.cat=classifyChannel(c);if(intl&&c.cat==='vtv')c.cat='other'});
   var gs=[];
   var favList=tv.favs.map(function(u){for(var k=0;k<all.length;k++)if(all[k].url===u)return all[k];return null}).filter(Boolean);
   if(favList.length)gs.push({n:'★ Yêu thích',list:favList});
@@ -289,10 +294,11 @@ function setupChannels(all){
     if(g.toLowerCase()==='vtv'||/địa phương|dia phuong/i.test(g))return;
     gs.push({n:g,list:map[g]});
   });
-  gs.push({n:'Tất cả',list:all});
+  gs.unshift({n:'Tất cả',list:all});
   tv.all=all;tv.groups=gs;
 }
 function loadIptv(){
+  var seq=tv.seq=(tv.seq||0)+1;
   var primary=iptvUrl();if(!primary)return Promise.reject(new Error('Chưa cài link IPTV'));
   var queue=[primary];
   IPTV_PRESETS.forEach(function(p){if(iptvHealth[p.u]==='ok'&&queue.indexOf(p.u)<0&&queue.length<5)queue.push(p.u)});
@@ -310,6 +316,7 @@ function loadIptv(){
     }
     var url=queue[idx];
     return fetchPlaylistText(url).then(function(t){
+      if(seq!==tv.seq)return new Promise(function(){});
       var all=withExtraChannels(parseM3U(t,url));if(!all.length)throw new Error('Danh sách không có kênh nào');
       iptvHealth[url]='ok';
       if(t.length<1500000)store.set('iptvPl',{url:url,text:t});
@@ -319,6 +326,7 @@ function loadIptv(){
       }
       setupChannels(all);tv.state='ok';return all.length;
     }).catch(function(){
+      if(seq!==tv.seq)return new Promise(function(){});
       iptvHealth[url]='err';
       if(idx===0&&navigator.onLine===false){var hit=useCache();if(hit)return hit}
       return tryAt(idx+1);
@@ -350,7 +358,7 @@ function tvMsg(title,sub,mode,pill){
 }
 function wireVideo(){
   if(tv.wired)return;tv.wired=true;var v=$('#tvVideo');
-  v.addEventListener('playing',function(){clearTimeout(tv.loadT);tvMsg('')});
+  v.addEventListener('playing',function(){clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();setStat(cur.url,'ok',true)}tvMsg('')});
   v.addEventListener('canplay',function(){clearTimeout(tv.loadT);tvMsg('')});
   v.addEventListener('waiting',function(){if(tv.open&&!tv.error){clearTimeout(tv.loadT);tv.loadT=setTimeout(tvFailover,20000);var c=tv.all&&tv.all[tv.idx];tvMsg(c?esc(c.name):'Đang kết nối kênh…','Đang ổn định luồng phát HD, vui lòng chờ giây lát.','loading',c&&c.cat==='vtv'?'● VTV trực tiếp':c&&c.cat==='local'?'Địa phương':'')}});
   v.addEventListener('error',function(){
@@ -493,7 +501,7 @@ function tvNext(d){
 function normChName(s){return fold(s||'').replace(/[^a-z0-9]/g,'')}
 function tvFailover(){
   var cur=tv.all&&tv.all[tv.idx];if(!cur)return;
-  tv.bad[cur.url]=1;markCur();
+  tv.bad[cur.url]=1;markCur();setStat(cur.url,'bad',true);
   var key=normChName(cur.name),alt=null;
   for(var i=0;i<tv.all.length;i++){var c=tv.all[i];if(c!==cur&&!tv.tried[c.url]&&!tv.bad[c.url]&&normChName(c.name)===key){alt=c;break}}
   if(alt){tv.inFailover=true;if(!tv.tries)toast('Đang thử luồng dự phòng: '+alt.name);tvPlay(alt.i,false);tv.inFailover=false;return}
@@ -520,15 +528,16 @@ function setGroup(g,keepFocus){
   if(keepFocus){var b=$('#tvGroups [data-act="grp:'+tv.grp+'"]');if(b)focusEl(b)}
 }
 function renderTvList(){
+  preLabel();if(!tv.all){$('#tvGroups').innerHTML='';$('#tlCount').textContent='';$('#tvItems').innerHTML='<div class="hint">Đang tải danh sách kênh…</div>';return}
   $('#tvGroups').innerHTML=tv.groups.map(function(g,i){return '<button class="tgrp'+(i===tv.grp?' sel':'')+'" data-act="grp:'+i+'">'+esc(g.n)+' ('+g.list.length+')</button>'}).join('');
   var cur=tv.all&&tv.all[tv.idx],q=fold((tv.q||'').trim());
   var srcList=q?tv.all.filter(function(c){return fold(c.name).indexOf(q)>=0||fold(c.group||'').indexOf(q)>=0}):tv.view;
-  $('#tvItems').innerHTML=srcList.slice(0,3000).map(function(c,n){return '<button class="tli'+(c===cur?' cur':'')+'" data-act="ch:'+c.i+'">'+(S.showNum?'<span class="n">'+(S.num==='all'?c.i+1:n+1)+'</span>':'')+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+(function(){var _ep=getEpgText(c);return '<span class="tbox"><span class="t">'+esc(c.name)+'</span>'+(_ep?'<span class="epg-sub">'+esc(_ep)+'</span>':'')+'</span>'})()+chBadge(c)+'</button>'}).join('')||'<div class="hint" style="padding:1rem">Không tìm thấy kênh phù hợp.</div>';
+  $('#tvItems').innerHTML=srcList.slice(0,3000).map(function(c,n){return '<button class="tli'+(c===cur?' cur':'')+'" data-act="ch:'+c.i+'">'+(S.showNum?'<span class="n">'+(S.num==='all'?c.i+1:n+1)+'</span>':'')+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+(function(){var _ep=getEpgText(c);return '<span class="tbox"><span class="t">'+esc(c.name)+'</span>'+(_ep?'<span class="epg-sub">'+esc(_ep)+'</span>':'')+'</span>'})()+chBadge(c)+'<span class="dot '+(chStat[c.url]||'')+'"></span></button>'}).join('')||'<div class="hint" style="padding:1rem">Không tìm thấy kênh phù hợp.</div>';
   $('#tlCount').textContent=srcList.length+' kênh'+(q?' (lọc)':'');syncFavBtn();
 }
 function markCur(){var cur=tv.all&&tv.all[tv.idx];$$('#tvItems .tli').forEach(function(b){b.classList.toggle('cur',tv.all[+b.getAttribute('data-act').slice(3)]===cur)})}
 function tvList(open){
-  tv.listOpen=open;$('#tvList').classList.toggle('open',open);
+  tv.listOpen=open;$('#preMenu').classList.remove('open');$('#tvList').classList.toggle('open',open);
   if(open){renderTvList();var b=$('#tvItems .tli.cur')||$('#tvItems .tli');setTimeout(function(){focusEl(b)},30)}
   else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
@@ -560,14 +569,58 @@ function startTV(){
   tvMsg('');var last=store.get('iptvLast',null),grp=store.get('iptvLastGrp',''),found=null,g=-1;
   tv.all.forEach(function(c){if(c.url===last)found=c});
   tv.groups.forEach(function(x,i){if(x.n===grp)g=i});
-  if(g<0)g=tv.groups.length-1;
-  setGroup(g);tvPlay((found||tv.view[0]).i);
+  if(g<0)g=0;
+  setGroup(g);tvPlay((found||tv.view[0]).i);if(tv.listOpen)renderTvList();healthCheck();
 }
 function autoRetry(){
   if(!tv.error)return;
   if(!tv.all){openTV();return}
   for(var u in tv.tried)delete tv.bad[u];
   tv.tries=(tv.tries||0)+1;tvPlay(tv.want);
+}
+function preLabel(){var u=iptvUrl(),p=getAllIptvList().filter(function(x){return x.u===u})[0];$('#preBtn').textContent=(p?p.n:'Link tuỳ chỉnh')+'  ▾'}
+function togglePre(){
+  var m=$('#preMenu');if(m.classList.toggle('open')){
+    var u=iptvUrl();m.innerHTML=getAllIptvList().map(function(p,i){return '<button class="tli'+(p.u===u?' cur':'')+'" data-act="pre:'+i+'">'+esc(p.n)+'</button>'}).join('');
+    var b=m.querySelector('.cur')||m.firstChild;setTimeout(function(){focusEl(b)},30);
+  }else focusEl($('#preBtn'));
+}
+function pickPre(i){
+  var p=getAllIptvList()[i];if(!p)return;togglePre();
+  S.iptv=p.u;saveS();store.set('iptvLastGrp','');
+  tvStop();tv.all=null;tv.idx=-1;tv.want=tv.prev=undefined;tv.tries=0;tv.q='';$('#tvSrch').value='';
+  openTV();renderTvList();
+}
+var chStat={},chSeen={},hcRun=0;
+// a result from real playback always wins over the background probe
+function setStat(u,v,played){
+  if(played)chSeen[u]=1;else if(chSeen[u])return;
+  chStat[u]=v;
+  (tv.all||[]).forEach(function(c){if(c.url!==u)return;var d=document.querySelector('#tvItems [data-act="ch:'+c.i+'"] .dot');if(d)d.className='dot '+v});
+}
+// 'ok', 'bad', or '' when the browser does not let the page verify the stream
+function probe(u){
+  if(location.protocol==='https:'&&/^http:/i.test(u))return Promise.resolve('');
+  var ac=new AbortController(),t=setTimeout(function(){ac.abort()},8000);
+  function done(v){clearTimeout(t);ac.abort();return v}
+  return fetch(u,{signal:ac.signal,cache:'no-store'}).then(function(r){
+    if(!r.ok)return done(r.status===429?'':'bad');
+    if(!/\.m3u8?(\?|$)/i.test(u)||!r.body)return done('ok');
+    return r.body.getReader().read().then(function(x){return done(/#EXT/.test(new TextDecoder().decode(x.value||new Uint8Array()))?'ok':'bad')});
+  }).catch(function(){
+    if(ac.signal.aborted)return done('bad');
+    // blocked by CORS but reachable stays unverified; unreachable is a failure
+    return fetch(u,{mode:'no-cors',signal:ac.signal,cache:'no-store'}).then(function(){return done('')},function(){return done('bad')});
+  });
+}
+function healthCheck(){
+  var run=++hcRun,seen={},q=tv.view.concat(tv.all).map(function(c){return c.url}).filter(function(u){return seen[u]?false:(seen[u]=1)}),i=0;
+  function next(){
+    if(run!==hcRun||i>=q.length||navigator.onLine===false)return;
+    var u=q[i++];
+    probe(u).then(function(v){if(run===hcRun)setStat(u,v,false);next()},next);
+  }
+  for(var n=0;n<4;n++)next();
 }
 function reload(){
   closeOv();tvList(false);
@@ -583,6 +636,8 @@ function act(el){
   else if(a==='list'){closeOv();tvList(true)}
   else if(a==='menu'){tvList(false);openOv('ovMenu',renderToggles)}
   else if(a==='close')closeOv();
+  else if(a==='preToggle')togglePre();
+  else if(a.indexOf('pre:')===0)pickPre(+a.slice(4));
   else if(a==='closeList'){tvList(false);if(tv.error)focusEl($('.reload'))}
   else if(a==='playlist')openPlaylist();
   else if(a==='fav'){closeOv();if(tv.all)tvToggleFav()}
@@ -606,11 +661,12 @@ function commitNum(){
 document.addEventListener('keydown',function(e){
   var k=e.key,c=e.keyCode,el=document.activeElement,input=el&&el.tagName==='INPUT';
   document.body.classList.remove('mouse');
+  if(input&&k&&k.length===1)return;
   var dir={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[k]||{19:'U',20:'D',21:'L',22:'R'}[c];
   var back=k==='Escape'||k==='GoBack'||k==='BrowserBack'||c===4||c===27||c===10009||(!input&&(k==='Backspace'));
   var ok=k==='Enter'||k==='Select'||c===13||c===23||c===66||(!input&&k===' ');
   var menu=k==='ContextMenu'||k==='Menu'||c===82&&k!=='r'&&k!=='R';
-  if(back){if(openedOv()){e.preventDefault();closeOv()}else if(tv.listOpen){e.preventDefault();tvList(false);if(tv.error)focusEl($('.reload'))}else if(tv.numBuf){e.preventDefault();tv.numBuf='';clearTimeout(tv.numT);$('#tvNum').textContent=''}return}
+  if(back){if(openedOv()){e.preventDefault();closeOv()}else if(tv.listOpen){e.preventDefault();if($('#preMenu').classList.contains('open')){togglePre();return}tvList(false);if(tv.error)focusEl($('.reload'))}else if(tv.numBuf){e.preventDefault();tv.numBuf='';clearTimeout(tv.numT);$('#tvNum').textContent=''}return}
   if(input){
     if(ok){e.preventDefault();var t=el.id==='tvSrch'?$('#tvItems .tli'):$('[data-act="iptvSave"]');if(t)act(t);return}
     if(dir!=='U'&&dir!=='D')return;
