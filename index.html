@@ -472,26 +472,33 @@ function mergeSame(list){
 function hasUrl(c,u){return c.url===u||(c.alts||[]).indexOf(u)>=0}
 function setupChannels(all){
   all.forEach(function(c){c.alts=(c.links||[]).slice(1)});tv.all=all;
+  var vn=tv.src==='merged';
   var intl=getAllIptvList().some(function(p){return p.u===(tv.src||iptvUrl())&&String(p.n).indexOf('Bộ kênh')<0});
-  all.forEach(function(c){if(tv.src==='merged'&&!c.orig){c.orig=c.name;c.name=canonName(c.orig)}});
+  all.forEach(function(c){if(vn&&!c.orig){c.orig=c.name;c.name=canonName(c.orig)}});
   all.forEach(function(c,i){c.i=i;c.cat=classifyChannel(c);if(intl&&c.cat==='vtv')c.cat='other'});
-  var gs=[];
-  var favList=tv.favs.map(function(u){for(var k=0;k<all.length;k++)if(hasUrl(all[k],u))return all[k];return null}).filter(Boolean);
-  if(favList.length)gs.push({n:'★ Yêu thích',list:favList});
-  var recList=tv.recent.map(function(u){for(var k=0;k<all.length;k++)if(hasUrl(all[k],u))return all[k];return null}).filter(Boolean);
-  if(recList.length)gs.push({n:'Gần đây',list:recList});
-  var vtv=all.filter(function(c){return c.cat==='vtv'});
-  vtv.sort(function(a,b){return a.name.localeCompare(b.name,'vi',{numeric:true})});
-  if(vtv.length)gs.push({n:'VTV trực tiếp',list:vtv});
-  var loc=all.filter(function(c){return c.cat==='local'});
-  loc.sort(function(a,b){return a.name.localeCompare(b.name,'vi',{numeric:true})});
-  if(loc.length)gs.push({n:'Địa phương',list:loc});
+
+  function byUrls(urls){
+    return urls.map(function(u){for(var k=0;k<all.length;k++)if(hasUrl(all[k],u))return all[k];return null}).filter(Boolean);
+  }
+  function byName(test){
+    return all.filter(test).sort(function(a,b){return a.name.localeCompare(b.name,'vi',{numeric:true})});
+  }
+  function group(n,list){return {n:n,list:list}}
+
+  var fav=group('★ Yêu thích',byUrls(tv.favs)),
+      rec=group('Gần đây',byUrls(tv.recent)),
+      vtv=group('VTV',byName(function(c){return c.cat==='vtv'})),
+      htv=group('HTV',vn?byName(function(c){return /htv/i.test(c.name)}):[]),
+      loc=group('Địa phương',byName(function(c){return c.cat==='local'}));
+  var gs=(vn?[rec,vtv,htv,loc,fav]:[fav,rec,vtv,loc]).filter(function(g){return g.list.length});
+
   var map={},order=[];all.forEach(function(c){if(c.group){if(!map[c.group]){map[c.group]=[];order.push(c.group)}map[c.group].push(c)}});
   order.sort(function(a,b){return map[b].length-map[a].length}).filter(function(g,n){return n<8||g==='PHIM ĐẶC SẮC'||g==='Kênh Nước Ngoài'}).forEach(function(g){
-    if(g.toLowerCase()==='vtv'||/địa phương|dia phuong/i.test(g))return;
-    gs.push({n:g,list:map[g]});
+    var low=g.toLowerCase();
+    if(low==='vtv'||(vn&&low==='htv')||/địa phương|dia phuong/i.test(g))return;
+    gs.push(group(g,map[g]));
   });
-  assignNums(all);gs.unshift({n:'Tất cả',list:all.slice().sort(function(a,b){return a.num-b.num})});
+  assignNums(all);gs.unshift(group('Tất cả',all.slice().sort(function(a,b){return a.num-b.num})));
   tv.all=all;tv.groups=gs;
 }
 function loadIptv(){
