@@ -1,0 +1,8 @@
+{
+  "appId": "com.VNTV.VNTV",
+  "appName": "VNTV",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
