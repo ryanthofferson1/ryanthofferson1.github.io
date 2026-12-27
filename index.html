@@ -2156,6 +2156,8 @@ input[type="range"]:focus-visible {
 
 /* Android WebView: no blur or shadow around the playing video */
 .app-stage.open, .app-stage.open * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.app-stage .stage-bar { display: none; }
+.app-icon.icon-native img { width: 100%; height: 100%; object-fit: contain; }
 .app-stage .stage-bar { background: #0f182d; box-shadow: none; }
 
 .stage-home {
@@ -3545,7 +3547,7 @@ input[type="range"]:focus-visible {
       <footer class="sheet-foot settings-foot">
         <button type="button" class="btn btn-ghost" id="resetBtn">Khôi phục mặc định</button>
         <div class="foot-right">
-          <span class="foot-version">VietTV 1.0</span>
+          <span class="foot-version">VietTV 1.2</span>
           <button type="button" class="btn btn-primary" data-close="settings">Xong</button>
         </div>
       </footer>
@@ -4163,7 +4165,7 @@ function loadIptv(){
       if(t.length<1500000)store.set('iptvPl',{url:url,text:t});
       if(idx>0){
         var pn=(getAllIptvList().filter(function(p){return p.u===url})[0]||{n:'IPTV'}).n;
-        toast('Đã tự chuyển nguồn dự phòng: '+pn);
+        if(!S.simple)toast('Đã tự chuyển nguồn dự phòng: '+pn);
       }
       tv.src=url;setupChannels(all);tv.state='ok';return all.length;
     }).catch(function(){
@@ -4199,7 +4201,7 @@ function tvMsg(title,sub,mode,pill){
 }
 function wireVideo(){
   if(tv.wired)return;tv.wired=true;var v=$('#tvVideo');
-  v.addEventListener('playing',function(){tv.played=true;clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();tv.att=0;tv.fails=0;saveGood(cur);var from=tv.alt?tv.alt.list:(tv.idx!==tv.want?'cùng danh sách':''),sig=tv.want+'|'+(tv.alt?tv.alt.url:cur.url);if(from&&tv.told!==sig){tv.told=sig;toast('Đã chuyển sang nguồn dự phòng ('+from+'): '+cur.name)};setStat(tv.playUrl||cur.url,'ok',true)}tvMsg('')});
+  v.addEventListener('playing',function(){tv.played=true;clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();tv.att=0;tv.fails=0;saveGood(cur);var from=tv.alt?tv.alt.list:(tv.idx!==tv.want?'cùng danh sách':''),sig=tv.want+'|'+(tv.alt?tv.alt.url:cur.url);if(from&&tv.told!==sig){tv.told=sig;if(!S.simple)toast('Đã chuyển sang nguồn dự phòng ('+from+'): '+cur.name)};setStat(tv.playUrl||cur.url,'ok',true)}tvMsg('')});
   v.addEventListener('canplay',function(){if(simpleOn()&&!tv.played)return;clearTimeout(tv.loadT);tvMsg('')});
   v.addEventListener('waiting',function(){if(tv.open&&!tv.error&&!(simpleOn()&&!tv.played)){clearTimeout(tv.loadT);tv.loadT=setTimeout(tvFailover,(manyLinks()?CFG.linkStallSec:CFG.stallTimeoutSec)*1000);var c=tv.all&&tv.all[tv.idx];tvMsg(c?esc(c.name):'Đang kết nối kênh…','Đang ổn định luồng phát HD, vui lòng chờ giây lát.','loading',c&&c.cat==='vtv'?'● VTV trực tiếp':c&&c.cat==='local'?'Địa phương':'')}});
   v.addEventListener('error',function(){
@@ -5016,6 +5018,21 @@ openTV();
      is a no-op (and logs a browser warning), so make it an explicit no-op. */
   try { window.close = function () {}; } catch (err) {}
 
+  /* The launcher has no top bar over VNTV, so offer the way back on VNTV's home */
+  if (window.parent !== window) {
+    var back = document.createElement('button');
+    back.textContent = '← VietTV';
+    back.addEventListener('click', function () { post({ type: 'vntv:exit' }); });
+    $('#homeBar').insertBefore(back, $('#homeBar').firstChild);
+    try {
+      if (window.parent.Capacitor) {
+        var css = document.createElement('style');
+        css.textContent = '#fsBtn,#dock #fsBtn,[data-act="full"]{display:none!important}';
+        document.head.appendChild(css);
+      }
+    } catch (err) {}
+  }
+
   function openSettings() {
     try {
       if (atHome) {
@@ -5031,6 +5048,9 @@ openTV();
     var data = e.data;
     if (data === 'launcher:open-settings') {
       openSettings();
+    } else if (data === 'launcher:back') {
+      if (Date.now() - keyBackAt < 400) return; /* same press already handled as a key */
+      if (!goBack(false)) post({ type: 'vntv:exit' });
     } else if (data === 'launcher:go-home') {
       try { goHome(); } catch (err) {}
     }
@@ -5199,7 +5219,7 @@ openTV();
 
     next.pins = Array.isArray(src.pins)
       ? src.pins.filter(function (id, index, arr) {
-          return APPS.some(function (a) { return a.id === id; }) && arr.indexOf(id) === index;
+          return (id.indexOf('app:') === 0 || APPS.some(function (a) { return a.id === id; })) && arr.indexOf(id) === index;
         })
       : DEFAULTS.pins.slice();
 
@@ -5525,6 +5545,10 @@ openTV();
   }
 
   function appIconMarkup(appId) {
+    const found = appById(appId);
+    if (found && found.pkg) {
+      return '<span class="app-icon icon-native"><img src="' + found.icon + '" alt="" draggable="false"></span>';
+    }
     switch (appId) {
       case 'vntv':
         return '<span class="app-icon icon-vntv"><img src="' + ASSETS.vntvLogo + '" alt="" draggable="false"></span>';
@@ -5556,6 +5580,27 @@ openTV();
   /* ======================================================================
      Home dock
      ====================================================================== */
+  /* apps installed on the TV (APK only) */
+  function loadTvApps() {
+    const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Launcher;
+    if (!plugin) return;
+    plugin.list().then(function (res) {
+      for (let i = APPS.length - 1; i >= 0; i--) if (APPS[i].pkg) APPS.splice(i, 1);
+      res.apps.sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); }).forEach(function (a) {
+        APPS.push({ id: 'app:' + a.id, pkg: a.id, name: a.name, desc: 'Ứng dụng trên TV', icon: a.icon });
+      });
+      renderDock();
+      renderCatalog();
+    }).catch(function (err) { console.warn('Launcher.list', err); });
+  }
+  setTimeout(loadTvApps, 0);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadTvApps(); });
+
+  window.viettvBack = function () {
+    if (activeAppId === 'vntv' && !activeOverlay) { postToVntv('launcher:back'); return; }
+    (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  };
+
   function renderDock() {
     let html = '<button type="button" class="dock-item" id="allAppsTile" data-dock="all" aria-label="All Apps — mở tất cả ứng dụng" title="Tất cả ứng dụng">' +
       allAppsIconMarkup() +
@@ -6149,6 +6194,10 @@ openTV();
     const app = appById(id);
     if (!app) return;
     if (activeOverlay) closeOverlay(activeOverlay, { restoreFocus: false });
+    if (app.pkg) {
+      window.Capacitor.Plugins.Launcher.launch({ id: app.pkg }).catch(function () {});
+      return;
+    }
     if (activeAppId) teardownStageApp();
 
     activeAppId = id;
@@ -6159,6 +6208,11 @@ openTV();
     ui.appStage.inert = false;
     ui.appStage.setAttribute('aria-hidden', 'false');
     ui.appStage.classList.add('open');
+    ui.appStage.classList.toggle('is-tv', id === 'vntv');
+    if (id === 'vntv' && !window.Capacitor) {
+      const el = document.documentElement;
+      if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(function () {});
+    }
     ui.home.inert = true;
     document.body.classList.add('app-open');
 
