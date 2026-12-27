@@ -104,8 +104,10 @@ body.athome #home{display:block}body.athome{cursor:auto}#toast{z-index:6}
 #home{padding-top:0}#home{scroll-padding-top:6em}#homeList .hc{scroll-margin-top:7em}
 .ov{z-index:7}#toast{z-index:8}
 body.athome #ovMenu [data-act=info],body.athome #ovMenu [data-act=fav],body.athome #ovMenu [data-act=epg],body.athome #ovMenu [data-act=ext]{display:none}
+/* no built-in play button over the video */
+#tvVideo::-webkit-media-controls,#tvVideo::-webkit-media-controls-start-playback-button,#tvVideo::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style></head><body class="athome">
-<div id="tv"><video id="tvVideo" playsinline autoplay></video><div id="tvMsg"></div><div id="tvNum"></div>
+<div id="tv"><video id="tvVideo" playsinline autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div id="tvMsg"></div><div id="tvNum"></div>
 <div id="tvOsd"><div id="osdNum"></div><div><div id="osdName"></div><div id="osdSub" class="hint"></div><div id="osdEpg"></div></div></div>
 <div class="bar"><button data-act="list">☰ Kênh</button><button data-act="menu">⚙ Cài đặt</button><button data-act="info">ⓘ Thông tin</button><button data-act="help">? Hướng dẫn</button></div>
 <aside id="tvList"><div class="row lhead"><b>Chuyển kênh <span id="tlCount" class="hint"></span></b><span><button data-act="menu">⚙ Cài đặt</button> <button data-act="closeList">✕ Đóng</button></span></div><button id="preBtn" data-act="preToggle"></button><div id="preMenu"></div><input id="tvSrch" placeholder="Tìm kênh…"><div id="tvGroups"></div><div id="tvItems"></div></aside></div>
@@ -1340,6 +1342,12 @@ window.addEventListener('popstate',function(){
   if(atHome)return;
   if(Date.now()-keyBackAt>400){popAt=Date.now();goBack(document.body.classList.contains('mouse'))}
   if(!atHome)history.pushState({vntv:1},'');
+});
+// APK build (Capacitor): Android's Back button arrives through the App plugin
+if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App)Capacitor.Plugins.App.addListener('backButton',function(){
+  if(Date.now()-keyBackAt<400)return;
+  popAt=Date.now();
+  if(!goBack(document.body.classList.contains('mouse')))exitApp();
 });
 // the logo path depends on which folder GitHub Pages serves
 $('#homeLogo').addEventListener('error',function(){
