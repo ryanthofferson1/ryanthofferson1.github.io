@@ -600,7 +600,7 @@ function tvMsg(title,sub,mode,pill){
 }
 function wireVideo(){
   if(tv.wired)return;tv.wired=true;var v=$('#tvVideo');
-  v.addEventListener('playing',function(){clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();tv.att=0;tv.fails=0;saveGood(cur);var from=tv.alt?tv.alt.list:(tv.idx!==tv.want?'cùng danh sách':''),sig=tv.want+'|'+(tv.alt?tv.alt.url:cur.url);if(from&&tv.told!==sig){tv.told=sig;toast('Đã chuyển sang nguồn dự phòng ('+from+'): '+cur.name)};setStat(tv.playUrl||cur.url,'ok',true)}tvMsg('')});
+  v.addEventListener('playing',function(){clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();tv.att=0;tv.fails=0;saveGood(cur);var from=tv.alt?tv.alt.list:(tv.idx!==tv.want?'cùng danh sách':''),sig=tv.want+'|'+(tv.alt?tv.alt.url:cur.url);if(from&&tv.told!==sig){tv.told=sig;toast('('+from+'): '+cur.name)};setStat(tv.playUrl||cur.url,'ok',true)}tvMsg('')});
   v.addEventListener('canplay',function(){clearTimeout(tv.loadT);tvMsg('')});
   v.addEventListener('waiting',function(){if(tv.open&&!tv.error){clearTimeout(tv.loadT);tv.loadT=setTimeout(tvFailover,(manyLinks()?CFG.linkStallSec:CFG.stallTimeoutSec)*1000);var c=tv.all&&tv.all[tv.idx];tvMsg(c?esc(c.name):'Đang kết nối kênh…','Đang ổn định luồng phát HD, vui lòng chờ giây lát.','loading',c&&c.cat==='vtv'?'● VTV trực tiếp':c&&c.cat==='local'?'Địa phương':'')}});
   v.addEventListener('error',function(){
