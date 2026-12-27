@@ -1,5 +1,5 @@
 {
-  "name": "VNTV",
+  "name": "VietTV",
   "version": "1.0.0",
   "dependencies": {
     "@capacitor/core": "^8.0.0",
