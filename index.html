@@ -2154,6 +2154,10 @@ input[type="range"]:focus-visible {
   backdrop-filter: blur(26px) saturate(160%);
 }
 
+/* Android WebView: no blur or shadow around the playing video */
+.app-stage.open, .app-stage.open * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.app-stage .stage-bar { background: #0f182d; box-shadow: none; }
+
 .stage-home {
   justify-self: start;
   display: inline-flex;
@@ -3694,6 +3698,9 @@ body.athome #ovMenu [data-act=info],body.athome #ovMenu [data-act=fav],body.atho
 #tvVideo::-webkit-media-controls,#tvVideo::-webkit-media-controls-start-playback-button,#tvVideo::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 .chnum,.tli .n{color:var(--accent);font-weight:700;opacity:1}.tli .n{opacity:1}
 #tvNum{z-index:6;pointer-events:none}
+/* Android WebView: blur over video leaves stripes/squares */
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#dock button:not(:hover):not(:focus),.bar button:not(:hover):not(:focus){background:#222b38e6;box-shadow:none}
 </style></head><body class="athome">
 <div id="tv"><video id="tvVideo" playsinline autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div id="tvMsg"></div><div id="tvNum"></div>
 <div id="tvOsd"><div id="osdNum"></div><div><div id="osdName"></div><div id="osdSub" class="hint"></div><div id="osdEpg"></div></div></div>
