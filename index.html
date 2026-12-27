@@ -107,6 +107,7 @@ body.athome #ovMenu [data-act=info],body.athome #ovMenu [data-act=fav],body.atho
 /* no built-in play button over the video */
 #tvVideo::-webkit-media-controls,#tvVideo::-webkit-media-controls-start-playback-button,#tvVideo::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 .chnum,.tli .n{color:var(--accent);font-weight:700;opacity:1}.tli .n{opacity:1}
+#tvNum{z-index:6;pointer-events:none}
 </style></head><body class="athome">
 <div id="tv"><video id="tvVideo" playsinline autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div id="tvMsg"></div><div id="tvNum"></div>
 <div id="tvOsd"><div id="osdNum"></div><div><div id="osdName"></div><div id="osdSub" class="hint"></div><div id="osdEpg"></div></div></div>
@@ -1073,7 +1074,10 @@ document.addEventListener('keydown',function(e){
     if(dir!=='U'&&dir!=='D')return;
   }
   if(atHome&&!openedOv()){
-    if(ok){e.preventDefault();if(el&&el.hasAttribute('data-act'))act(el)}
+    var num=/^[0-9]$/.test(k)?k:c>=96&&c<=105?String(c-96):c>=7&&c<=16&&k==='Unidentified'?String(c-7):null;
+    if(num!==null){e.preventDefault();if(S.rNum)homeDigit(num)}
+    else if(ok&&tv.numBuf){e.preventDefault();homeCommit()}
+    else if(ok){e.preventDefault();if(el&&el.hasAttribute('data-act'))act(el)}
     else if(dir){e.preventDefault();keyNav=true;if(el&&el.classList.contains('hc'))openCard(el.closest('.hw'));
       if(el&&el.closest('#homeBar')&&dir!=='D')homeMove(el,dir);else if($('#homeList .hc'))homeMove(el,dir);else focusEl($('#homeList button')||$('#homeSet'))}
     else if(menu){e.preventDefault();act($('#homeSet'))}
@@ -1323,8 +1327,21 @@ function homeSections(){
   if(rest.length)out.push({n:'Khác',list:rest});
   return out;
 }
+function homeDigit(d){
+  if(!vn||(!tv.numBuf&&d==='0'))return;
+  tv.numBuf=((tv.numBuf||'')+d).slice(-4);$('#tvNum').textContent=tv.numBuf;
+  clearTimeout(tv.numT);tv.numT=setTimeout(homeCommit,CFG.numberEntrySec*1000);
+}
+function homeCommit(){
+  var n=+tv.numBuf;clearNum();
+  if(!atHome||openedOv()||!n)return;
+  var ch=vn.all.filter(function(c){return c.num===n})[0];
+  if(ch)watchFromHome(ch.i);else toast('Không có kênh số '+n);
+}
+function clearNum(){clearTimeout(tv.numT);tv.numBuf='';$('#tvNum').textContent=''}
 function watchFromHome(i,k){
   if(!vn)return;
+  clearNum();
   if(tv.all!==vn.all){hcStop();tv.seq=(tv.seq||0)+1;S.view='merged';saveS();tv.all=vn.all;tv.groups=vn.groups;tv.src='merged';tv.state='ok';tv.want=tv.prev=undefined}
   atHome=false;document.body.classList.remove('athome');
   if(document.activeElement)document.activeElement.blur();
@@ -1343,7 +1360,7 @@ function goHome(){
 // one Back press closes one thing; false means we are on the homepage with nothing open
 function goBack(barShown){
   if(openedOv()){closeOv();return true}
-  if(atHome){var sb=$('#homeSrch');if(!sb.value)return false;sb.value='';sb.blur();homeLast=-1;renderHome();return true}
+  if(atHome){if(tv.numBuf){clearNum();return true}var sb=$('#homeSrch');if(!sb.value)return false;sb.value='';sb.blur();homeLast=-1;renderHome();return true}
   if($('#preMenu').classList.contains('open')){togglePre();return true}
   if(tv.listOpen){tvList(false);if(tv.error)focusEl($('.reload'));return true}
   if(tv.numBuf){tv.numBuf='';clearTimeout(tv.numT);$('#tvNum').textContent='';return true}
