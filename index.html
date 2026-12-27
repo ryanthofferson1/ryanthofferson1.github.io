@@ -499,7 +499,19 @@ function mergeSame(list){
   return out;
 }
 function hasUrl(c,u){return c.url===u||(c.alts||[]).indexOf(u)>=0}
+// links that are never used; add more here
+var BLOCKED_LINKS=['https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8'];
+function isBlocked(u){return BLOCKED_LINKS.indexOf(String(u).split(/[?#|]/)[0])>=0}
+function dropBlocked(all){
+  return all.filter(function(c){
+    var l=(c.links||[c.url].concat(c.alts||[])).filter(function(u){return !isBlocked(u)});
+    if(!l.length)return false;
+    if(c.links)c.links=l;else c.alts=l.slice(1);
+    c.url=l[0];return true;
+  });
+}
 function setupChannels(all){
+  all=dropBlocked(all);
   all.forEach(function(c){c.alts=(c.links||[]).slice(1)});tv.all=all;
   var intl=getAllIptvList().some(function(p){return p.u===(tv.src||iptvUrl())&&String(p.n).indexOf('Bộ kênh')<0});
   all.forEach(function(c){if(tv.src==='merged'&&!c.orig){c.orig=c.name;c.name=canonName(c.orig)}});
