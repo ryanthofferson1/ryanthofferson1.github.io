@@ -1,6 +1,6 @@
 {
-  "appId": "com.VNTV.VNTV",
-  "appName": "VNTV",
+  "appId": "com.VNTV.VietTV",
+  "appName": "VietTV",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
