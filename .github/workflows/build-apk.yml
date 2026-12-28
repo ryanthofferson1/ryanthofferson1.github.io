@@ -74,23 +74,25 @@ jobs:
 
           test -f www/index.html
 
-                    # Icons are stored in .github/workflows/assets/logos/
-                    LOGO_DIR=".github/workflows/assets"
+          # Icons are stored in .github/workflows/assets/logos/
+          LOGO_DIR=".github/workflows/assets"
 
           if [ "$APP" = "VNTV" ]; then
-            ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*vntv*.png' | sort | head -n 1)
+            ICON="$LOGO_DIR/logo-vntv.png"
           else
-            ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*.png' ! -iname '*vntv*' | sort | head -n 1)
+            ICON="$LOGO_DIR/logo-viettv.png"
           fi
 
-          if [ -z "$ICON" ]; then
-            echo "No icon found for $APP"
+          if [ ! -f "$ICON" ]; then
+            echo "Icon not found: $ICON"
+            echo "Available files:"
             ls -la "$LOGO_DIR"
             exit 1
           fi
 
           echo "Selected icon: $ICON"
-          cp "$ICON" .github/workflows/assets/logo.png
+
+          cp "$ICON" "$LOGO_DIR/logo.png"
 
       - name: Generate Android project
         run: npx cap add android
