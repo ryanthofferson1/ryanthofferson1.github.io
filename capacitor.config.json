@@ -1,8 +1,8 @@
 {
-  "appId": "com.VNTV.VNTV",
-  "appName": "VNTV",
+  "appId": "com.ryanthofferson.viettv",
+  "appName": "VietTV",
   "webDir": "www",
-  "server": {
-    "androidScheme": "https"
+  "android": {
+    "backgroundColor": "#000000"
   }
 }
