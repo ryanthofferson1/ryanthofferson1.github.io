@@ -79,7 +79,24 @@ body.mouse #dock{visibility:visible;opacity:1;transition:opacity .3s}
 #dock #lkBtn,#dock #fsBtn,#dock #epgBtn{position:static;visibility:inherit;opacity:1;white-space:nowrap}#dock #lkBtn{display:none}body.multi #dock #lkBtn{display:block}
 #dock #epgBtn{padding:.6em 1em}
 body #tvOsd,body.mouse #tvOsd,body.mouse.multi #tvOsd{right:min(25em,50%)}
-#ovEpg .panel{max-height:80vh}
+#ovEpg .panel{width:96vw;max-height:92vh}
+#ovEpg .panel>*{flex:none}
+.escroll{overflow:auto;max-height:58vh;position:relative}
+.erow{display:flex;width:max-content;min-width:100%}
+.etrack{position:relative;height:4.6em;flex:none}
+.eruler .etrack{height:1.8em;border-top:2px solid #ffffff40}
+.escroll.all .eruler{position:sticky;top:0;z-index:4;background:#121925}
+#ovEpg .ech{font:inherit;box-sizing:border-box;position:sticky;left:0;z-index:3;width:9em;flex:none;background:#1b2433;border-radius:.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 .6em;transform:none}
+.et{position:absolute;top:.2em;font-size:.8em;opacity:.7;border-left:1px solid #ffffff50;padding-left:.3em}
+#ovEpg .eb{position:absolute;top:.25em;bottom:.25em;border-radius:.6em;padding:.2em .5em;overflow:hidden;text-align:left;background:#273347;box-shadow:none;transform:none;display:flex;flex-direction:column;justify-content:center;min-width:0;scroll-margin-left:10em}
+#ovEpg .eb b,#ovEpg .eb small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ovEpg .eb small{opacity:.65;font-size:.75em}
+#ovEpg .eb.past{opacity:.5}
+#ovEpg .eb.now{background:#5a4514}
+#ovEpg .eb:focus,#ovEpg .eb:hover,#ovEpg .ech:focus{outline:3px solid var(--accent);outline-offset:-3px;opacity:1}
+#ovEpg .eb.rem{padding-right:1.8em}
+#ovEpg .eb.rem::after{content:"🔔";position:absolute;top:.2em;right:.35em;font-size:.9em}
+.enow{position:absolute;top:0;bottom:0;width:2px;background:#ff5c5c;pointer-events:none;z-index:2}
 /* ---- homepage ---- */
 #home{position:fixed;inset:0;z-index:5;background:#000;overflow-y:auto;display:none;padding:1.5em 4% 3em;scroll-padding:1em}
 body.athome #home{display:block}body.athome{cursor:auto}#toast{z-index:6}
@@ -98,6 +115,7 @@ body.athome #home{display:block}body.athome{cursor:auto}#toast{z-index:6}
 .hlinks{display:none;position:absolute;top:100%;left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:.3em;padding:.4em;background:#121925;border:1px solid #ffffff55;border-radius:.8em;box-shadow:0 .4em 1.2em #000c;max-height:14em;overflow-y:auto}
 .hw.open>.hlinks{display:grid}
 .hlinks .lnk{text-align:center;white-space:nowrap;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.simple #homeList .dot,body.simple #tvItems .dot,body.simple .lnk .dot,body.simple #helpBody .dot{display:none!important}
 #homeList .dot{display:inline-block;margin-left:.4em;width:.65em;height:.65em}
 #homeBar{position:sticky;top:0;z-index:3;display:flex;gap:.6em;padding:.8em 0;background:#000}
 #homeSrch{flex:1;min-width:0}#homeSet{flex:none}
@@ -108,6 +126,9 @@ body.athome #ovMenu [data-act=info],body.athome #ovMenu [data-act=fav],body.atho
 #tvVideo::-webkit-media-controls,#tvVideo::-webkit-media-controls-start-playback-button,#tvVideo::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 .chnum,.tli .n{color:var(--accent);font-weight:700;opacity:1}.tli .n{opacity:1}
 #tvNum{z-index:6;pointer-events:none}
+/* Android WebView: blur over video leaves stripes/squares */
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#dock button:not(:hover):not(:focus),.bar button:not(:hover):not(:focus){background:#222b38e6;box-shadow:none}
 </style></head><body class="athome">
 <div id="tv"><video id="tvVideo" playsinline autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div id="tvMsg"></div><div id="tvNum"></div>
 <div id="tvOsd"><div id="osdNum"></div><div><div id="osdName"></div><div id="osdSub" class="hint"></div><div id="osdEpg"></div></div></div>
@@ -121,7 +142,7 @@ body.athome #ovMenu [data-act=info],body.athome #ovMenu [data-act=fav],body.atho
 <div class="ov" id="ovIptv"><div class="panel"><div class="row lhead"><b>Danh sách IPTV</b><button data-act="close">✕ Đóng</button></div><input id="iptvName" placeholder="Tên gợi nhớ (tuỳ chọn)"><input id="iptvUrl" type="url" placeholder="Link .m3u / .m3u8">
 <button data-act="iptvSave">Dùng link này</button><button data-act="iptvAddSaved">Lưu link</button><button data-act="iptvCheckAll"><span id="iptvChkLbl">Kiểm tra tất cả nguồn</span></button><div id="iptvStat" class="hint"></div>
 <div id="iptvSavedHead">Đã lưu</div><div class="chips" id="iptvSavedBox"></div><div class="chips" id="iptvChips"></div></div></div>
-<div class="ov" id="ovEpg"><div class="panel"><b id="epgTitle"></b><div id="epgBody"></div><button data-act="close">Đóng</button></div></div>
+<div class="ov" id="ovEpg"><div class="panel"><b id="epgTitle"></b><div class="chips"><button class="chip" id="epgTabOne" data-act="epgTab:one">Kênh này</button><button class="chip" id="epgTabAll" data-act="epgTab:all">Tất cả</button><button class="chip" id="epgTabMine" data-act="epgTab:mine">Nhắc hẹn đã đặt</button></div><div id="epgBody"></div><button data-act="close">Đóng</button></div></div>
 <div class="ov" id="ovInfo"><div class="panel"><div class="row lhead"><b>Thông tin</b><button data-act="close">✕ Đóng</button></div><div id="infoBody"></div>
 <button data-act="numEdit">Đổi số kênh</button><div id="numBox"><input id="numIn" type="number" inputmode="numeric" min="1" max="9999" placeholder="Số kênh mới"><button data-act="numSave">Lưu</button></div></div></div>
 <button id="fsBtn" data-act="full" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="1.4em" height="1.4em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
@@ -570,7 +591,7 @@ function loadIptv(){
       if(t.length<1500000)store.set('iptvPl',{url:url,text:t});
       if(idx>0){
         var pn=(getAllIptvList().filter(function(p){return p.u===url})[0]||{n:'IPTV'}).n;
-        toast('Đã tự chuyển nguồn dự phòng: '+pn);
+        if(!S.simple)toast('Đã tự chuyển nguồn dự phòng: '+pn);
       }
       tv.src=url;setupChannels(all);tv.state='ok';return all.length;
     }).catch(function(){
@@ -606,7 +627,7 @@ function tvMsg(title,sub,mode,pill){
 }
 function wireVideo(){
   if(tv.wired)return;tv.wired=true;var v=$('#tvVideo');
-  v.addEventListener('playing',function(){tv.played=true;clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();tv.att=0;tv.fails=0;saveGood(cur);var from=tv.alt?tv.alt.list:(tv.idx!==tv.want?'cùng danh sách':''),sig=tv.want+'|'+(tv.alt?tv.alt.url:cur.url);if(from&&tv.told!==sig){tv.told=sig;toast('Đã chuyển sang nguồn dự phòng ('+from+'): '+cur.name)};setStat(tv.playUrl||cur.url,'ok',true)}tvMsg('')});
+  v.addEventListener('playing',function(){tv.played=true;clearTimeout(tv.loadT);var cur=tv.all&&tv.all[tv.idx];if(cur){delete tv.bad[cur.url];markCur();tv.att=0;tv.fails=0;saveGood(cur);var from=tv.alt?tv.alt.list:(tv.idx!==tv.want?'cùng danh sách':''),sig=tv.want+'|'+(tv.alt?tv.alt.url:cur.url);if(from&&tv.told!==sig){tv.told=sig;if(!S.simple)toast('Đã chuyển sang nguồn dự phòng ('+from+'): '+cur.name)};setStat(tv.playUrl||cur.url,'ok',true)}tvMsg('')});
   v.addEventListener('canplay',function(){if(simpleOn()&&!tv.played)return;clearTimeout(tv.loadT);tvMsg('')});
   v.addEventListener('waiting',function(){if(tv.open&&!tv.error&&!(simpleOn()&&!tv.played)){clearTimeout(tv.loadT);tv.loadT=setTimeout(tvFailover,(manyLinks()?CFG.linkStallSec:CFG.stallTimeoutSec)*1000);var c=tv.all&&tv.all[tv.idx];tvMsg(c?esc(c.name):'Đang kết nối kênh…','Đang ổn định luồng phát HD, vui lòng chờ giây lát.','loading',c&&c.cat==='vtv'?'● VTV trực tiếp':c&&c.cat==='local'?'Địa phương':'')}});
   v.addEventListener('error',function(){
@@ -690,7 +711,7 @@ function loadEpg(){
       var dn=chs[i].getElementsByTagName('display-name');
       if(id){cm[epgNorm(id)]=id;for(var j=0;j<dn.length;j++){var nm=epgNorm(dn[j].textContent);if(nm)cm[nm]=id}}
     }
-    var ps=doc.getElementsByTagName('programme'),pm={},now=Date.now(),lim=now+6*36e5,past=now-3*36e5;
+    var ps=doc.getElementsByTagName('programme'),pm={},now=Date.now(),lim=now+24*36e5,past=now-12*36e5;
     for(var k=0;k<ps.length;k++){
       var st=epgParseTime(ps[k].getAttribute('start')),en=epgParseTime(ps[k].getAttribute('stop'));
       if(!st||en<past||st>lim)continue;
@@ -707,11 +728,7 @@ function loadEpg(){
 }
 function getEpgText(ch){
   if(!ch||!epgCache.ok)return '';
-  var key=epgNorm(ch.name),cid=epgCache.chMap[key];
-  if(!cid){
-    var keys=Object.keys(epgCache.chMap);
-    for(var i=0;i<keys.length;i++){if(keys[i]&&key&&(keys[i].indexOf(key)===0||key.indexOf(keys[i])===0)){cid=epgCache.chMap[keys[i]];break}}
-  }
+  var cid=epgCid(ch);
   if(!cid||!epgCache.progs[cid])return '';
   var list=epgCache.progs[cid],now=Date.now(),cur=null,nxt=null;
   for(var j=0;j<list.length;j++){
@@ -727,32 +744,132 @@ function openEpg(){
   loadEpg();
   openOv('ovEpg',renderEpgModal);
 }
+var epgTab='one',epgRows=[];
+function remLoad(){
+  try{return JSON.parse(localStorage.getItem('viettvReminders')||'[]').filter(function(r){return r.e>Date.now()})}catch(e){return []}
+}
+function remFind(list,name,s){for(var i=0;i<list.length;i++)if(list[i].ch===name&&list[i].s===s)return i;return -1}
+function remToggle(el){
+  var v=el.getAttribute('data-act').split(':'),row=epgRows[+v[1]];
+  if(!row)return;
+  var p=row.list[+v[2]],list=remLoad(),i=remFind(list,row.ch.name,p.s),add=i<0;
+  if(p.s<=Date.now()){toast('Chương trình đã bắt đầu');return}
+  if(add)list.push({key:row.ch.name+'|'+p.s,ch:row.ch.name,t:p.t,s:p.s,e:p.e});else list.splice(i,1);
+  try{localStorage.setItem('viettvReminders',JSON.stringify(list))}catch(e){toast('Không lưu được nhắc hẹn');return}
+  el.classList.toggle('rem',add);
+  toast(add?'🔔 Đã đặt nhắc hẹn: '+p.t:'Đã tắt nhắc hẹn');
+  try{if(window.parent.viettvSyncReminders)window.parent.viettvSyncReminders(add)}catch(e){}
+  if(!add&&epgTab==='mine'&&!list.some(function(r){return r.ch===row.ch.name}))renderEpgModal();
+}
+/* a tapped reminder asks the launcher to tune to its channel */
+var remWait=0;
+function remTune(name){
+  var list=vn?vn.all:tv.all||[],c=list.filter(function(c){return c.name===name})[0];
+  if(!c)return false;
+  if(openedOv())closeOv();
+  tvList(false);
+  if(vn)watchFromHome(c.i);else tvPlay(c.i);
+  return true;
+}
+setInterval(function(){
+  var name;
+  try{name=window.parent.viettvPendingChannel}catch(e){return}
+  if(!name||!(vn||tv.all))return;
+  if(remTune(name)){window.parent.viettvPendingChannel='';remWait=0;return}
+  /* the channel list may still be loading: keep trying for 30 s */
+  if(++remWait>60){window.parent.viettvPendingChannel='';remWait=0;toast('Không tìm thấy kênh '+name)}
+},500);
+function epgCid(ch){
+  if(!ch||!epgCache.ok)return '';
+  var names=[ch.tvgId,ch.tvgName,ch.name],keys=Object.keys(epgCache.chMap);
+  for(var n=0;n<names.length;n++){var x=epgNorm(names[n]);if(x&&epgCache.chMap[x])return epgCache.chMap[x]}
+  var key=epgNorm(ch.name);
+  if(key.length<3)return '';
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i];if(k.length<3)continue;
+    var a=k.length>key.length?k:key,b=a===k?key:k;
+    /* a digit right after the match means another channel: vtv1 is not vtv10 */
+    if(a.indexOf(b)===0&&!/^[0-9]/.test(a.slice(b.length)))return epgCache.chMap[k];
+  }
+  return '';
+}
+function epgList(cid,from,to){
+  var out=[];
+  (epgCache.progs[cid]||[]).forEach(function(p){
+    if(!(p.e>p.s)||p.e<=from||p.s>=to)return;
+    var last=out[out.length-1];
+    if(last&&p.s===last.s)return;
+    if(last&&p.s<last.e)last.e=p.s;
+    out.push({s:p.s,e:p.e,t:p.t});
+  });
+  return out;
+}
+function epgHm(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
 function renderEpgModal(){
   var body=$('#epgBody'),title=$('#epgTitle');if(!body)return;
   var ch=(tv.all&&tv.idx>=0)?tv.all[tv.idx]:null;
-  if(title)title.textContent=ch?(ch.name+' · Lịch chiếu hôm nay'):'Lịch phát sóng';
-  if(!epgCache.ok){
-    if(epgCache.failed){body.innerHTML='<div class="epg-empty">Không tải được lịch phát sóng. Hãy thử lại sau.</div>';return}
-    body.innerHTML='<div class="epg-empty">Đang tải lịch phát sóng từ <b>epg.io.vn</b>…<br><small style="opacity:.75">Nếu đang xem thử trên trình duyệt web, CORS có thể chặn tải XML. Cài bản APK trên Android TV sẽ tải trực tiếp ổn định.</small></div>';
-    return;
+  if(title)title.textContent=epgTab==='one'&&ch?ch.name+' · Lịch phát sóng':'Lịch phát sóng';
+  $('#epgTabOne').classList.toggle('sel',epgTab==='one');
+  $('#epgTabAll').classList.toggle('sel',epgTab==='all');
+  $('#epgTabMine').classList.toggle('sel',epgTab==='mine');
+  var rem=remLoad(),many=epgTab!=='one';
+  function empty(t){body.innerHTML='<div class="epg-empty">'+t+'</div>'}
+  if(epgTab==='mine'&&!rem.length){empty('Chưa đặt nhắc hẹn nào. Hãy chọn một chương trình sắp chiếu để đặt 🔔.');return}
+  if(!epgCache.ok&&epgTab!=='mine'){empty(epgCache.failed?'Không tải được lịch phát sóng. Hãy thử lại sau.':'Đang tải lịch phát sóng…');return}
+  var rows=[];
+  if(epgTab==='one'){
+    if(!ch){empty('Hãy mở một kênh TV trước, hoặc chọn thẻ <b>Tất cả</b>.');return}
+    var one=epgCid(ch);
+    if(one)rows.push({ch:ch,cid:one});
+  }else if(epgTab==='mine'){
+    var done={};
+    rem.forEach(function(r){
+      if(done[r.ch])return;done[r.ch]=1;
+      var c=(tv.all||[]).filter(function(c){return c.name===r.ch})[0]||{name:r.ch,i:-1};
+      rows.push({ch:c,cid:epgCid(c)});
+    });
+  }else{
+    var seen={};
+    (ch?[ch]:[]).concat(tv.all||[]).some(function(c){
+      var id=epgCid(c);
+      if(id&&!seen[id]&&epgCache.progs[id]){seen[id]=1;rows.push({ch:c,cid:id})}
+      return rows.length>=60;
+    });
   }
-  if(!ch){body.innerHTML='<div class="epg-empty">Hãy mở một kênh TV trước để xem lịch phát sóng.</div>';return}
-  var key=epgNorm(ch.name),cid=epgCache.chMap[key];
-  if(!cid){
-    var keys=Object.keys(epgCache.chMap);
-    for(var i=0;i<keys.length;i++){if(keys[i]&&key&&(keys[i].indexOf(key)===0||key.indexOf(keys[i])===0)){cid=epgCache.chMap[keys[i]];break}}
-  }
-  var list=(cid&&epgCache.progs[cid])?epgCache.progs[cid]:[];
-  if(!list.length){
-    body.innerHTML='<div class="epg-empty">Chưa có lịch phát sóng chi tiết cho kênh <b>'+esc(ch.name)+'</b>.<br><small style="opacity:.75">Thử chuyển sang các kênh VTV / HTV phổ biến để xem lịch.</small></div>';
-    return;
-  }
-  var now=Date.now();
-  function fmt(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
-  body.innerHTML=list.slice(0,18).map(function(p){
-    var isNow=(p.s<=now&&p.e>now);
-    return '<div class="epg-row'+(isNow?' now':'')+'"><div class="epg-time">'+fmt(p.s)+' – '+fmt(p.e)+'</div><div class="epg-title">'+esc(p.t)+'</div>'+(isNow?'<span class="epg-pill">Đang chiếu</span>':'')+'</div>';
+  var now=Date.now(),from=now-12*36e5,to=now+24*36e5,min=Infinity,max=0;
+  rows.forEach(function(r){r.list=epgList(r.cid,from,to);
+    /* keep reminders visible even if the schedule source changed or failed */
+    rem.forEach(function(m){if(m.ch===r.ch.name&&!r.list.some(function(p){return p.s===m.s}))r.list.push({s:m.s,e:m.e,t:m.t})});
+    r.list.sort(function(a,b){return a.s-b.s});r.list.forEach(function(p){min=Math.min(min,p.s);max=Math.max(max,p.e)})});
+  rows=rows.filter(function(r){return r.list.length});
+  if(!rows.length){empty(epgTab==='one'?'Chưa có lịch phát sóng cho kênh này. Hãy thử thẻ <b>Tất cả</b>.':'Chưa có lịch phát sóng cho các kênh.');return}
+  var start=Math.floor(min/18e5)*18e5,end=Math.ceil(max/18e5)*18e5;
+  var ppm=(parseFloat(getComputedStyle(body).fontSize)||16)*.36;
+  function x(t){return (t-start)/6e4*ppm}
+  var width=x(end),ticks='';
+  for(var t=start;t<end;t+=18e5)ticks+='<span class="et" style="left:'+x(t)+'px">'+epgHm(t)+'</span>';
+  var line='<i class="enow" style="left:'+x(now)+'px"></i>';
+  var ruler='<div class="erow eruler">'+(many?'<div class="ech">Kênh</div>':'')+'<div class="etrack" style="width:'+width+'px">'+ticks+line+'</div></div>';
+  epgRows=rows;
+  var html=rows.map(function(r,ri){
+    var name=many?'<button class="ech" data-act="epgPlay:'+r.ch.i+'">'+esc(r.ch.name)+'</button>':'';
+    var blocks=r.list.map(function(p,pi){
+      var isNow=p.s<=now&&p.e>now;
+      var info=p.t+' · '+epgHm(p.s)+' – '+epgHm(p.e);
+      var act=p.s>now?'rem:'+ri+':'+pi:isNow&&r.ch.i>=0?'epgPlay:'+r.ch.i:'epgInfo';
+      return '<button class="eb'+(isNow?' now':p.e<=now?' past':'')+(remFind(rem,r.ch.name,p.s)>=0?' rem':'')+'" style="left:'+x(p.s)+'px;width:'+Math.max(x(p.e)-x(p.s)-4,6)+'px" title="'+esc(info)+'" data-act="'+act+'"><b>'+esc(p.t)+'</b><small>'+epgHm(p.s)+' – '+epgHm(p.e)+'</small></button>';
+    }).join('');
+    return '<div class="erow">'+name+'<div class="etrack" style="width:'+width+'px">'+blocks+line+'</div></div>';
   }).join('');
+  /* one channel: blocks sit right above the timeline; all channels: timeline on top */
+  body.innerHTML='<div class="escroll '+(many?'all':'one')+'">'+(epgTab==='one'?html+ruler:ruler+html)+'</div>'+(epgTab==='one'?'<div id="epgInfo" class="hint"></div>':'');
+  var sc=body.firstChild,cur=sc.querySelector('.eb.now');
+  sc.scrollLeft=Math.max(0,x(now)-sc.clientWidth*.3);
+  if(cur){
+    if(epgTab==='one')$('#epgInfo').textContent='Đang chiếu: '+cur.title;
+    setTimeout(function(){if($('#ovEpg').classList.contains('open'))cur.focus({preventScroll:true})},80);
+  }
+  sc.addEventListener('focusin',function(e){var info=$('#epgInfo');if(info&&e.target.classList.contains('eb'))info.textContent=e.target.title});
 }
 function showOsd(){
   loadEpg();
@@ -845,7 +962,10 @@ function retryCard(el){
 
 var DEF=Object.assign({iptv:'',iptvSaved:[],iptvAutoCheck:false},CFG.remote);
 var S=store.get('settings',null)||{};for(var dk in DEF){if(S[dk]===undefined)S[dk]=DEF[dk]}
-function saveS(){store.set('settings',S)}
+function saveS(){store.set('settings',S);document.body.classList.toggle('simple',!!S.simple)}
+/* Simple Mode is on by default; switched on once for existing installs too */
+if(!S.simpleDefault){S.simple=true;S.simpleDefault=1}
+saveS();
 if(S.cfgList===undefined&&S.src==='giangnam')S.cfgList=DEFAULT_IPTV;
 if(S.cfgList!==DEFAULT_IPTV){S.cfgList=S.iptv=DEFAULT_IPTV;store.set('iptvPl',null);store.set('iptvLastGrp','')}
 if(S.cfgRemote)for(var rk in CFG.remote){if(S.cfgRemote[rk]!==CFG.remote[rk])S[rk]=CFG.remote[rk]}
@@ -1035,6 +1155,10 @@ function act(el){
   else if(a==='playlist')openPlaylist();
   else if(a==='fav'){closeOv();if(tv.all)tvToggleFav()}
   else if(a==='epg')openEpg();
+  else if(a.indexOf('epgTab:')===0){epgTab=a.slice(7);renderEpgModal()}
+  else if(a.indexOf('epgPlay:')===0){var pc=(tv.all||[])[+a.slice(8)];if(pc)remTune(pc.name)}
+  else if(a==='epgInfo'){}
+  else if(a.indexOf('rem:')===0){remToggle(el)}
   else if(a==='ext'){closeOv();tvOpenExternal()}
   else if(a==='iptvSave')iptvSave();
   else if(a==='iptvAddSaved')iptvAddSaved();
@@ -1087,7 +1211,7 @@ document.addEventListener('keydown',function(e){
   if(menu){e.preventDefault();if(openedOv())closeOv();else act($('[data-act="menu"]'));return}
   var up=k==='ChannelUp'||k==='PageUp'||c===166||c===427,down=k==='ChannelDown'||k==='PageDown'||c===167||c===428;
   if(box){
-    if((box.id==='ovHelp'||box.id==='ovEpg')&&(dir==='U'||dir==='D')){e.preventDefault();box.querySelector('.panel').scrollTop+=dir==='D'?120:-120;return}
+    if(box.id==='ovHelp'&&(dir==='U'||dir==='D')){e.preventDefault();box.querySelector('.panel').scrollTop+=dir==='D'?120:-120;return}
     if(ok){e.preventDefault();if(el&&el.hasAttribute('data-act'))act(el);return}
     if(dir){e.preventDefault();var list=focusables(box);if(list.indexOf(el)<0){focusEl(list[0]);return}var n=spatial(el,list,dir);if(n){focusEl(n);n.scrollIntoView({block:'nearest',inline:'nearest'})}}
     return;
@@ -1396,12 +1520,110 @@ if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App)Capacitor.Plugins.
 });
 // the logo path depends on which folder GitHub Pages serves
 $('#homeLogo').addEventListener('error',function(){
-  if(!this.dataset.alt){this.dataset.alt=1;this.src='main/assets/VNTVlogo.png'}
+  if(!this.dataset.alt){this.dataset.alt=1;this.src='data:image/webp;base64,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'}
   else this.outerHTML='<h1 id="homeLogoText">VNTV</h1>';
 });
-$('#homeLogo').src='assets/VNTVlogo.png';
+$('#homeLogo').src='data:image/webp;base64,UklGRjIgAABXRUJQVlA4ICYgAAAQogCdASoAAgACPjEYi0QiIaQQyVxcQAMEsrd+DqNMIbj35oGha/GH+s/9z/K9xrsT26/cL/H/i1qteQ5gfi35F/Wv6T+zn91///1Q/YD2L/cz7gX8J/hv9q/rP7S/3H//+BLzB/yb+sf6f+8+9V/oP8d/ZvdD/Zv1V9wD+T/0L72e8b9AL+gf5T1df9H/5/9l8F37Hf8X/F/v39Bn8q/q3+y/M/9////+AHoAf+D1APTX8C/+n9j9gfw76+em/Wa9luty839s/zn9j/bPkd4AX4//Kf8p+UP5gfOM/0cBe3/3D/C9yr6heIB+U3Gb0AP5n/Sf/D/h/dX/kf/J/lf8r6O/zH+//93/J/AZ/JP6v/vv8F7Kvs3/b32L/1s//QZ5Mg32rgmu4zYyY75bsFADw9e7w9e7w9e8Hqp5cobAwWTWL5Q18YGFD7GINllNB5kC/pWgzCMQeZ9/htBFv4GgjxnJaLd9AEXIU3PUFTEIJBgWTq4e5ar7/2ostwfq8hckP4bgjEgBWQ+Qg8JGOuhFD7FPreGJZeT1ErSMKix1Sq0F6r8sXkV/BbgxtJBYsCpGg0Cy2X1A979Kfue6Sk9quMH+o4CF35eMab/eOlxfnGzKv6BdxeCvIbMsyd+XwmYhrs52KwDeo/V1N+zFSBikkXTJXEv4/5CfwyEVQ5ocdxoTKfD7ObWkZbIlEXEcFv/VhXSlvLTAEPMj4wAVAZ1N3Aa1g8WZ/sbCZj//kUZDFUiAhDdJkfoKAnvCojoKwbjGSEfGuuRfcWY7ss1NsF+2UOD0hW8Ce8/id+R4Yr0qC/9D60gqj1tG//azRei+ApiKGuiaNPE6jo1nHQou+cPm8uX/DxGfr9H+JMvQSIpKqZiNrvD6UMlobFgEb/izeM6tck9pKaTXL/g1cSCtP5LFUfNt8OmaynTQKkv0Pgk7urTBePgr1x5CMs5p8zaLZE/5KlUWCE2NcCutkJ+AvpcjC4s+BW5TgsWrAU0gNw+rp0Ky00lYLevNxUjNTck0u+LaNdyYg7dyLHK2OBgmF69uWIu7sR7a/Xxn1fAMXCiZICGK1J/mA4ejfCNLrSq+6lv0aIHVlSl7wyQtzrSMhvAN2GyuqrO6M+kcS0HV/Wcf/d3AHCgQIAOXHyVaOx8TjPfQMBdBsUnwqQLE87l+J8KoOLaRobAgJ1JpgQ+AY86yto8oI0SX1lkCCZCIGK/k2V+FZrPGLtRGK4J72ta7AEZPVbCE8UQOZUFkj7kvMRPKfwBnNlxz8xtup6N8qOrGNdSKGibj7Ev5C1WwWRIKdXoODruJWlxo1fwN5HRtqEQKVNzBzsR9tsi0uATgLiy/nD0v2YK0b1Gq11Ah98A8ZLxdQ6vhWEMLU8Nu/VNW3SaqAvKtl6VW4apWdWELGdLp+Tzp372b98Bs6hYipw+EKV+naL4ptdEReBKmriPqRM7wot8yR2V7kUzAqhx1Xmc7tNFyEVXqaoClJqtwIcgA3I8ahk6KrDdOHt4YyGtxIrfYsSLv4Yxb/SRFXY2/BrosCGNqDjNRlhIon/cmMvk9on5eozoGW6H2RNt6rVdb2T3imXKBcR3jUrreAUq3OeaDcVr8V81Kh/rKimsXmJuM6MsgonUOP+ToIZondicM0zg3nD3Ty1bEh4iGnnFvNQuOVpBSgPfr4v/clMMCyJ4ZIMGtX0uJlPbiD1ehesyndWN+lt0UAQpCzxbzcPzeptg6gFKlYxT2WmQ9ycAA/v5M4b/zx+7/u/FweXix/V9+AEuWdMld/St3etnTvzzBmlC9P6UreDFQO8SmaAMWMU5MsdkC387vI61WVZADS8EOQk+fRRiFWR1cEGdRpMFNoa7DRi++/lQpYgAEaxlGJysAIUYnLDg5uCgoU9O4xfWEg9X25pKb7ySMJTBCzE5CzortjsSGRsMjoHQVMtb9rLfXKH2qToWeSkwbMACwCYl3wBhAAMZ4/D/uCfjqT7jZYb2JJPiYASFQm1NvCW476hD0tytjOGhtndrXqIpHAfOapEjYADskRiKjO4siYJjDrvTU5lictL+/Ac50+2B06EoZHOPKuFh5itPXAwA7lwe7KcUxGrU5ldPOTuR9dK831CBGsbrVB3gmf0BDtQrsb2VGwSmXJmNR2gAyqqy5dv25H9bi25P94UtL1SEU6gxxSM42FL6iXAL6VrORWloqZigFF+3J98eakl6qcUhzR5uKNExjEVQnBxFKqr3LpR1gJVTYveUb5TlqNJ7s40UPOzFaxeSSL1/dE94Kb/wZeUzIWZjUnxvXlLLNh8hzBweJ456B5HCVXO9UYPChXR9MZWJwEaWvAfzf4Q629r/6ANUXjtKWanMtK3jdvl2+7ItpGG9x+I5H//mX6Ldakke9hMm+Rb6nCqdnsf9xHE/eNH/yWbuV/A6DMS46VrngU7eUh8zGrB/IWjGHHeMAt9kyzoG8UcufBszya2DfITkuM9ke1e8YSQP5fUZ2K+hp7c/4D0pm/joeT+wWg4ZedxVTjEDgEjm/2pCWP6dxueS41ISCC9tC8ssuOUzsiv83JhMhduTfYpXmx+T+/n+xoJBy8HyXDiv4C8rutSVNcK01Cd4cktEjLsSN8qqeER4n2vwJXFiDCj4Gv8HwSQNaJH2L4BkPIm0ICBrUvos0zSoVOHuhY3LGn2LIFJgP31VVgbmvZgwP/wrkzCnP9YAHDi7Nwdtmx7aGc51V0j4nVkuTttgtbgDvuoS0edxriTBolckBs4CLP4AUWu7OJ78wEQ/fla+69RwoyFHQQcas0PluwhB+6nyxjaBkU83WqkvPhG4ePz9NUTDOc/k19Cy7iSKgu0BdAvxGWZSr4xEwRuynkvzgzn6p8c0FvNOMrMDlXV4VFZ0KRHKFqkAX/Cwj7RMwNiWrgxS0nUy9tF8GlBzWhLobxlHSSTOrILkKyQKDvFdtqtaNP5wafTNfBWNedVZyfYDnKjBDDLWJm4/ZCtp/OI38dUCk3HxDa5zXw7wMPq/0aTe5Cepi8zMdZ43AuaymQ4CZFSsCAjC00M+QHxb1I66190MGHbot06Pn6PBV8tU7fpBMDcLmk8190Lbt/AiJN42p08NO8ujmRjiyEWw60TaH49lQ4xSpJS3bhMn36aSU8z/vaznRFKSnqRX8tRLpYs0/XTX49lDAhZSaD6Ax6jbeKblXcYCYmiC3XdclJnrOLiHZb/vkLf0BraZVHinrYemOft7ZpWhS91JOGf0GKn1/kTJ0Ypk93cJMcty6y0Oy8QywGLEyAgWvs/oLqPP8BW1yAOs+zO2FznmA87m/+b8mbmDjHebd94W0jn2nDfTZf0uqeydRSmnxk2iW/qWTiWXKQpqzAnISBql2WKaJ3oZPWzI5NN0B6MKiRNW4xGieqCbOtXhMSWxJzLfu7zi6jY8K2zOaAKh4t22vRuBeZFQ7qJL5RvhWBNcoeKKbUMYKeh2EZLEZqq8sz38P80mZYbG77czNnbH2UB0Nmabv61c0hCY2HvdOEwcqfTa8cjNWFLJUCOvUN80HYOKZ6edxDtvfnkoTd+XFaQ5rovrXDDXh+hIsHvKMQXi6+yRmvwYQKWXdJgUSfvy+5UmUGkWFYDAjePzC96rbqxB9XXJvnfNVwDIQQs89U4SBRe+4Xmdit2Bflab/f/LyafrL1gXXB8JYHDYBg0/8PDG5vVBvqfpxBf1vz+Kujnd2VL+waGaqSqeoKKAd/+/rijHvfk3V/NEUTkGM4jX7TNDDfjgmknHn/QOqCLtlnV9ZhMfnnWtNMSWMcYg76xHkyu2ASNmkz2u7QtdFYn/zvf3eEkUt+37rMzXYut3KE80V3xWgCvCX3aVW0D8gWRgjUcD19X0pEfjqF83NdSr1jR6o3OG9bHfLSrEnS61Bc1FZqEtb5CVd/zqn37DRJAZ/yxlbUiiFkxeuvr43JP8B9Hppi0Pty+oAjyn78kKSku5XRjlEc0wZkqjgxQW5xQPCpTDuBaZW5KUQixUJS3O5eqj5nNF9W6asjwuhkrQrUKJ1tlYD96WiW7znpgxLD5rqc1lo2yVX6TIGmiDb32TYPww6ijC/5d9CyOWZrjmPr6HnoSnvsD1nvKeKvzu9moayhF2KTfn6pElTNMsT0vtPWgi/80Sz7my6hE2qX2j4qmuTSWCMb+pA4SsgiLkc9EF+VMvrHYTAQ5xC99FQjdT4bhrTogCt4Q0k4xb33y2sPVDu+WJBiV/7pDXkyX0YfCL/u/7kItT9MCj34gKmez/AYlweGKtdeob5oO22889BUxml5b6l6qE0oAEUWozz98c/xpLvA0lewsv8cMiLyHQdGUe6i2SwcB8MKcY8agtCjSGhaVYSE9kK5T7cS+/FHmFsIE7SV4SDs3XaL4CAVmZnsrZbPyJCso4AuAv0lz6URmxJfgsTYxNOg/uxCo3f5sC6dXL1mi83labsnLhl//yBBEArzBA8BoDjD9xPEueXf4cHR3Ag1ZPRVmEW9RDJkpHs6CnTtV0dgoCDe3i3pS4VEECqoIh9cykvxS25LMMnJKMSMuqNvIc9CxNjyErvSxCUibxDfINio3IhrmwZo+COd5v/rFFs4McziX7G0NFwLbXUytuYF/68OmbnixiDyLpS0cqPiDQ4StP/k6xLrPa2RT/8fgBerzJDpK+U1KVglraHPhA4anZoWk5m8yIsN33X156Y+M/qEW9WSIECRepU/Y5hXf2DTgn5vsHIUJmXyZKw5/3td/HeA4Jd+oRWX1N/541HDn1P9Ih0c4tKRDdbbiNGzAsJn+kf7vGy+pMGIT5ZTop9Kog+yAOt/38dJSgw2HYdnlGQ4bf2cMQrDGDO0BD+K4H4Te7MZpL2m6uqS9Y33EY0yqopMZuZo+N3uBStO3kzQvb3HEM6QGZ+cJ3GHX5wdupqc3fEAujEkHQMQ++AjIRmIl3+CJNaVUah/PcMaPSOQBnWEYg6BKpijGZtxuAuyaqxk33rM8CSY7V8hrAwuuKhUpkbs6pW09iUgnJR7tmeNfalqm258njHhy+aZ4i5sLUbv2DFPQuVEl4RP13qZxHBxMRglHlxcxurVZaYHtpRWJkR9r9B28umaAFOrKyzQotxkICWyUP//ej2rZhxHKasCXRUDmR4rknLcuVmNYuAMv832P/8EjsnfwEBe5BzA2KuUrs9f4OL6t0eNEVstlrUU/AQAbyRNtuMz9kE8BgV8ayKeggmpteF3xgdirW9O9E1gr9Qjcnji8/iwjzgB4tQQLChuSHnUmbPtynxv6+Nn+d69C5qYrbvQEE7om5LagCsjM86LKCz5Ci+7LP66gSs2R7sKcF05yzxnU37i3ZAKu8bW+9GLntvfRcB/IYhwZ6B71cbbCj0KIl5qIPmGRAlopkt5stwOn9urZd8q3NqkRKgWuPJKst526it3vlA5RgQ0ysGEJW5mgWWNGlWzO6oL8oRr1MbmxEdjB9aoaACH+NW98g5p1weOaUdPjGie5PXtEih5P9YA5PX3yO8TtXRvX1cjSxZnuIwFH1KVYU8oGtJsLnpiLsIfttgI9XNZdSJZjN7OQSyIZgwTkTVc1chIb8ZklFBpAZbqSFtlagV1AWLrmyvRHbhe97in7PMUnxn0zazwbc+KlZ3Ff/POMmQVvItccXY6mLQ0TUI2FXt1flRymL8lonASNkIsELW1/yoOTeFEWoVz0Ma/CmOxbN++MIpOPUjpftprcAFsHokyv/8eaDixONljY7idZRV+vKyDUIBO7H338GZx0s5LwLs9/rhRTuBMYPhTJwrkDlQDGHGX3shYTwrDmtajKzoIhgWb8J5IEaFyVuRYuku9+Slu1cgNPDeCyZYHkYWKcuNSuuLSzPYDFHmeCF+XnPt1srUud8OniuZtD1xSW5MKBou70YrkfDM5/nDQFoYg6dENAxf2atmHLjbwRgHiVnRIhl/CDLNIlcBS5M2+eXdzPK1hvlTYhgFitH9MgB/yNk9wLk5GkPF6mbnSQHEsmH6T9ddXdZsebraO3I9Bw0v8rlksKkb6XQmNr0NJRPJ0gAwxIHcjzM7RRE1BJWXsdz8c/4IcyM9Is2GtrFXHT2/ZDo4/oPO0rB3iZv8qnQI4lasDEzp3/DGy6WGRlsVkIEQxTG/ciKXd037DL86cGCk37xIC+ER8iYL/UeV2vmwH9/DRpKGEs8PnfHM6lQMdeto3vzFx8X/3aVD9mypYDrgY75I0L5HMupMw2u7NGoIZ5gmjSlI6qYhNx58LcQpZKOLodLncowyeE67m5PofV+PGYrKTzhk2Bk5oq1RCc0UrqjyAdGT0W7sIcWK8XAaKajmjWEmwA7q2/Vl0jfZdU/I9xgm7MREx/aQ1nVOvEB1Lkh1RPJRloCR4pDxknr9d1HkvL8LD/pd0r+IXDtOAmAh/kNiKcz9mObc83vwEmNXmtCEb/G434S+ZNy1JRDBxnkP+P8k3h45NkGW36L38DT441TFZJq6TfHpiruVks9Thtc5Jyf88rAq1gfmsoj9DwnOrTfkYRlaUAIdQAbN1YPUKvaHqEgfmq7BxHq2zPqceOBbqT2DT5Une0duQNQG2Vqp4jt14ViqCSQNIGNaLFpgupyhdDTWdMW/BZHaYAR3k9M/eTPlD33C/woaofKvoGfEwUQXeRd2C+caGM+Jgogu9gV9sC6rUgQo2DLnUngUOBoSLvlafnW1SXmAXBVvqoPJbdrKsXJeic5938GCxMSGYb6DMqlHLBz3JZ+5LaqVHcqTN+mTzv/Wn2UOvFWFbhfexzyKxBQou28m1wHYCURHZQJ1k1yyj22XwINzUNjkyP6kj0oHmtYUq/aIGWp1Q5S6MkwLh3Uw3vBxumzz9E/izvi7O6UyL4u4jBiL347BgKGfwpVfUbZqnuG4mlgj5qQ3Oq9V+P0TJRdy8E6/+bcaCiWoBAO9eQDcB7o5BxGtHVuL05tWXc+BMv++iIxVHRcaKvHYX6P+9h8u+99XVCw+L6Mfm4PIeUkT41uNnTFPPMRhYxcUtVbhJ1eOxCG3JiRC2am+KefKUHUOc2oaMJT36dCJBRc+1lKRBmBSXQ3YROs5CCh6qFjjLRWon1Ob8KGrDrzcEBlvFvR9VCME3rd17b7vp0E/UXFwF9izjqZazqE3PdCUXhsJcFF+u/eaH2INCtkkBrFnoM3PHoio/w6rBec4vQuEdtOuIj7UjgiGGa23vYRi/erIj8UUcy4hs+62TVXzZNpZb1MCLX3KaoECl/zEBCnA4CnoQH2dbSSlF7VuluE1v1RgLCako0aJjRtTrr89ObaGODRjMo58S++sK103S/z1H7sXkAf4Sr8yPxsTfavdWSNBU4WFfHxqepyUPcx/x3wqBZmP+O+FQLtKEc/LG/SogzDxI7Nyy6/exds5Pnz4CzG80BVAFXD1B+d33U8Fa/c9PrwXkdQcJrjcHvGdTJi6VEIXD5dLVBYyaVCWdDdn+jDFEeBoJMMmxAI3yZBn/jiOOZuufLO7+D70dMu26n6U83zQfyXojq4l2Db8HvEnogGM5OdT4QAMHUDgtcEhuYHmF48Z5PUqf1jo+anaC1CbGa/EUdDtsfIOv993OdmrxQjDYX7jXs3Kpegc9P9kS3Bk/QyIjJGMRL1Q3DJEhnqruvV4pIvtfCr8miQC8OWxSWFNuUpT5a83RLdph2lSiVznDD3leOs8QOyfc5BafTwUMU+gergBVVKdrmnKrrBcCDaSmUvcfn89h4bHK2RXXp46r8AecRdEy4gudxJAIKqmslJhNLinPWzC04GuA6Chx7YID2fLpjXQsJXVK4Zm7s8u7U5tTFPHKPE88KN0aBeEeaNU8J6SxJMku8+YnE6Sdl0DhldZviLsPkAALGaQqVkmPMZWar4rkBwh9DYQ7+XQ/uzc7Iaq3nIP6eS65bzkKA9JYMB7JKbjyob1DDEQ5RZZoHhhO9CQU+n51kQpH9VD4DH8MN0q68T3ldsKHz4RKFkZyXK3OdaL+/A6MYlhAuXu799JtW+nekMGDXTgOtvzvuCYbYxvZfqI/TnGvVq+LbMgdZrL7tW9j+AKR83LUat+SFEq8vBQyNmUKjFBSKVPJqBtE1ITVXjKYqOtTGXk6LL0tsHbEAwMPtGk671Jd/iTAHW1JGVe9DCPvCkoUdDN5yZqCbw/mBXHVZXX3lbKN/CWVcO9IijlEec5Jm3VJROtILvIeQmbpnfL3Xw9IzBLpGj2idbMqui01NMeVT1sngP4S8GRP4vpmGgp7pTTLLmlajPdbavCvw14i5NRySCdaTEeiymm6O+ot1l5Q7FaLRHZlgFtZMa8IUsMttuX/kLe+3/9H0mBiGIkDl3H6ErO3BOVT5qsbdObW/5YDPaTcwQY7uxgQMG6OTMFdBoZ7rDN/5Zs2lDbvWb4RyykrBuBgmTFyZo0p8woCE67titRWYA3xj1wBHfMabHUwAbbL64dYz2a3oECt7f0dTunmok3MBKpgFapRXXSyenMATYj/I23Gytw1B7zwW4kI+Ha686XXon+ElCayabJR9H+aIbDHlA0KNUTCFrOm7YNArYVGSkq3kC28mIlDIqb9b8fAuZlW4GUmNGI21iEkgHNlG/xcNXloAkbnWY4ITBOvGHNZ5WdIt4NS47ZogQLKxWj3Eu+SaL/r5cL5sEK0Muf+pZiImZm9SDq/4M1mzmBc3ZtG6ltqTSOrpW3xhGj1GJ9Svazp/7jcrno8QvuQG24y3n8F1dxhP4u58PTHwskifytH8i0V0lSnH9WLI3ri0BFwJUhPNsb+qgeY1++LtuODlEncizW3SBeiykkCCEmzeVx0tU5j5TXVE1aEqHGy77X/qS2PPxWJhM8nsgc3a9Y7kZlPrydAfrYN+j7geMcdBP58BnJKJsu455d9lNb56c4GWA64piwL4cMth7Ty0lp2vExSKr3cPpLdsWM6SHxGk3Ia8t3QLLYU3lFlA/HZT1G185rj2wbigejPYLxkGvk6jft0rdGmtDIy7EcdewDV8ass+E8jFkKjyF7rr25kAZ07RtQ7cInCiT1Pi6luwlGDs12TfeCPT17hIx+NAQS2k+JG7lhrHeva/NCzkyrlf5RXdr2cODV35Ldqg1aGJdaGrlSBoB0s6z/47Rt51TGy2mWDSg/iDfW5fIUKdyXAy/nbu0WC4pXEX1eMSPRIX980SvEj5hVtEHFKlPHnAl74wxSczzJ0qQYpKvyLPJ2I2uj3Nv3pfopXmQU7ob/xUDjbZyWilNl/qdYE43npRnDTeiowJYzAhFiHckc48YeG4/HmDJbZm3MgRwaPdO/bcQpiphTb1NitQg4PqcmP+IJHtaBxVeMl2TbYvfyKSSm4ygEQQH9YR6v3j/J9w8in6bma28JfPF3B5JP82+wgWRNdiDifO3ewRsDcmpG3L6ZLom7nioTJaMq9vaGMilyqMC29UtGpcd/Pl4a5p1/yzW31YAZkxn9JJJd4ROaw+/P9GBg0BhqlybsfvsMnL6u0+VQfmXP1nSCP61pV3IEYSWDdPvqLdoSk5dFkahuiJuX5YmPcC7Sm9iUjCzRAF2go8sktMV7m6/Rgpak2W2Ruedk4kpYMCdOGhaTPey2UNwZbiuY9BYpw6mNkNVBnIHCgQvTs1Bo9gDi/PF+d4Iw7mM3Efya1ryDBSoI77WamcfBOFfK4zeP3Tvb7otPym4nueo7GT6zKuOh4qPbgRFVdUoDwr61O3BTz/QkZpzrCumoarqK5jCaKZp4kpqZ63KvnjvWE2B+Eo9sfdJE32uEra3gyvvLd9tAwAezOfd2Df2Oc9wO2YhTPiq3f+Is/rbJwRNz7jr6+X/VFL5hX8Xkfmv/3zDPrq/3zx6rLhj9s+ebVfQOAmfZt9qOBfVrp+M6K9mTE6lcxjeCtsAMLn1Kt3VyY3fdOFL7v4yp4Cr8SI5rch1UIW94SzLwu2Dt329syjsIQIrcoAhATEi5BZz+9dyyY6CV1/pxAm7EPqmdSYmBy74TR2ZScqQOaXZO3QiIbEpZy88U3b4//03PqjvWA7pgWhPbztXA//bCHAwAF998xgfAXtqwfl1fRpzV/1jS/IqqMw34yywuIWuxKNdOE5kat8x6AF43UQiBC8sl6lcP0Z/ForS7oI7NbdQ/Z1g9ZGJ7M78q7/olIv1isKoseoqhsLXMgV6shUnKGLVwzTGlvWdCnSxFoxdm8vOe92Q5dZghWa4cZ9R7OEavIiY75BiUwQVqKn6wISvLsHWCF8JGvlSWheXaQs7RHrnigJ2wQDxlA48tcH0gZ+4E5duk6g9JSyeiwEwwXS7dlMCAzHq6ufir5R+Bnioex6nnxo56tCmxOAKHY3ZiXgXPKsYn9E7jMEcEQjiTvtXcb/xaZCwsiltReW4az+WY8GsM0/qCXLBFBMJQCycqRBdaD2cUlMEJlNFECypRJRpWmcAcsSf3YxTgj6+yEIerBAaY8pQTLlxMZoUxButRArVXlaqWcbdBhS9xThwl3pdtq3037eshDIETMaabCkK5vMm+L5Te28suMrDzkOBfcGhbMH0sylvryQAEx5IfAzrrnBh4UBFRLCeFKlWDkYi5cn3V4FLp/XCXordfFaNy+dvbUiYoMa1GHlr+gMdIZUoktDh/s2VYQN+zUSZ5uJzXk8PwZj7wNnbpfFBZnyObXp29MIM+T8mpM2j+5HEYCwijET2gl/YcxYxWuUxtz+Qx1f9kzoPtUwnZ1McIlSi7o+Ylsmvw/MRq7DUs7GNfyvvoLwPUjTf/NInajCDwQefZhgiTmKpf6gVfI4VigAf9g3l++EbK6nqJO+HHQhzAjiYlxSgT74/gNHc77k/X5tpACPoEilXP/6QWUwvTtpkcAPVzcxThG0839wSon80zJyklHPRKUV4ZDeCYAFKmxIca5uVg4HHMqYQISwDP3NOZgE4rMT6i9eSbFZ1654g1wVokj+OpXDe4gG0Ev/ImP6UZ5DEsbMzLIwcFzLm83lXc7yoZmSxOZHGdi016uWLM4cYmyK9wcCgA';
 try{history.replaceState(null,'')}catch(e){}
 S.view='merged';saveS();
 renderHome();
 openTV();
-</script></body></html>
+</script>
+<script>
+/* ===== VietTV Launcher bridge =====
+   Injected after VNTV's own script. Lets the launcher open VNTV's settings,
+   return VNTV to its homepage before teardown, and lets Escape bubble out of
+   VNTV once it has nothing left to close. */
+(function () {
+  'use strict';
+  function post(message) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(message, '*');
+      }
+    } catch (err) { /* not framed */ }
+  }
+  /* VNTV's own exitApp() calls window.close(); inside a launcher iframe that
+     is a no-op (and logs a browser warning), so make it an explicit no-op. */
+  try { window.close = function () {}; } catch (err) {}
+
+  /* The launcher has no top bar over VNTV, so offer the way back on VNTV's home */
+  if (window.parent !== window) {
+    var back = document.createElement('button');
+    back.textContent = '← VietTV';
+    back.addEventListener('click', function () { post({ type: 'vntv:exit' }); });
+    $('#homeBar').insertBefore(back, $('#homeBar').firstChild);
+    try {
+      if (window.parent.Capacitor) {
+        var css = document.createElement('style');
+        css.textContent = '#fsBtn,#dock #fsBtn,[data-act="full"]{display:none!important}';
+        document.head.appendChild(css);
+      }
+    } catch (err) {}
+  }
+
+  function openSettings() {
+    try {
+      if (atHome) {
+        act($('#homeSet'));
+      } else {
+        act($('.bar [data-act="menu"]'));
+      }
+    } catch (err) { /* VNTV not ready yet */ }
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent) return;
+    var data = e.data;
+    if (data === 'launcher:open-settings') {
+      openSettings();
+    } else if (data === 'launcher:back') {
+      if (Date.now() - keyBackAt < 400) return; /* same press already handled as a key */
+      if (!goBack(false)) post({ type: 'vntv:exit' });
+    } else if (data === 'launcher:go-home') {
+      try { goHome(); } catch (err) {}
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    var back = k === 'Escape' || k === 'GoBack' || k === 'BrowserBack' ||
+      e.keyCode === 27 || e.keyCode === 4 || e.keyCode === 461 || e.keyCode === 10009;
+    if (!back) return;
+    /* VNTV's own keydown listener runs first and calls preventDefault()
+       whenever it closed an overlay, list, search or returned to its home
+       screen. Only an unhandled Escape leaves the app. */
+    if (e.defaultPrevented) return;
+    post({ type: 'vntv:exit' });
+  });
+
+  post({ type: 'vntv:ready' });
+})();
+</script>
+<script>
+/* standalone only: in VietTV the launcher shows reminder popups */
+if(window.parent===window){
+  var soloShown={};
+  setInterval(function(){
+    if(document.hidden)return;
+    var now=Date.now();
+    remLoad().forEach(function(r){
+      if(r.s>now||now-r.s>=120000||soloShown[r.key])return;
+      soloShown[r.key]=1;
+      var old=document.getElementById('remPopup');if(old)old.remove();
+      var box=document.createElement('div');box.id='remPopup';
+      box.style.cssText='position:fixed;right:1.5em;bottom:1.5em;z-index:20;max-width:22em;padding:1em;border-radius:1em;background:#121925;border:1px solid #ffc44d;display:flex;flex-direction:column;gap:.6em';
+      var msg=document.createElement('div');msg.textContent='🔔 '+r.ch+': '+r.t+' đã bắt đầu';
+      var row=document.createElement('div');row.style.cssText='display:flex;gap:.5em;justify-content:flex-end';
+      var watch=document.createElement('button');watch.textContent='Xem ngay';
+      var close=document.createElement('button');close.textContent='Đóng';
+      /* keep the TV remote handler from also acting on OK */
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
+      watch.onclick=function(e){e.stopPropagation();box.remove();window.viettvPendingChannel=r.ch};
+      close.onclick=function(e){e.stopPropagation();box.remove()};
+      row.append(watch,close);box.append(msg,row);document.body.appendChild(box);watch.focus();
+    });
+  },1000);
+}
+</script>
+</body></html>
