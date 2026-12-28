@@ -75,7 +75,7 @@ jobs:
           test -f www/index.html
 
                     # Icons are stored in .github/workflows/assets/logos/
-          LOGO_DIR=".github/workflows/assets/logos"
+                    LOGO_DIR=".github/workflows/assets"
 
           if [ "$APP" = "VNTV" ]; then
             ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*vntv*.png' | sort | head -n 1)
@@ -84,13 +84,12 @@ jobs:
           fi
 
           if [ -z "$ICON" ]; then
-            echo "No icon for $APP in $LOGO_DIR. Files there:"
+            echo "No icon found for $APP"
             ls -la "$LOGO_DIR"
             exit 1
           fi
 
-          echo "Icon for $APP: $ICON"
-          mkdir -p .github/workflows/assets
+          echo "Selected icon: $ICON"
           cp "$ICON" .github/workflows/assets/logo.png
 
       - name: Generate Android project
