@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APKs
 
 on:
   workflow_dispatch:
@@ -8,8 +8,14 @@ permissions:
 
 jobs:
   build:
-    name: Build APK
+    name: Build ${{ matrix.app }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [VietTV, VNTV]
+    env:
+      APP: ${{ matrix.app }}
 
     steps:
       - name: Checkout repository
@@ -40,15 +46,32 @@ jobs:
         run: |
           mkdir -p www
 
-          rsync -av ./ www/ \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='node_modules/' \
-            --exclude='android/' \
-            --exclude='www/' \
-            --exclude='package.json' \
-            --exclude='package-lock.json' \
-            --exclude='capacitor.config.json'
+          if [ "$APP" = "VNTV" ]; then
+            cp vntv.html www/index.html
+            test -f assets/logo-vntv.png
+            cp assets/logo-vntv.png assets/logo.png
+            # its own app ID, so both apps can be installed side by side
+            node -e '
+              const fs = require("fs");
+              const c = JSON.parse(fs.readFileSync("capacitor.config.json"));
+              c.appId += ".vntv";
+              c.appName = "VNTV";
+              fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));
+            '
+          else
+            rsync -av ./ www/ \
+              --exclude='.git/' \
+              --exclude='.github/' \
+              --exclude='node_modules/' \
+              --exclude='android/' \
+              --exclude='www/' \
+              --exclude='vntv.html' \
+              --exclude='*.md' \
+              --exclude='assets/' \
+              --exclude='package.json' \
+              --exclude='package-lock.json' \
+              --exclude='capacitor.config.json'
+          fi
 
           test -f www/index.html
 
@@ -57,12 +80,7 @@ jobs:
 
       - name: Generate app icon
         run: |
-          test -f .github/workflows/assets/logo.png
-          mkdir -p assets
-          cp .github/workflows/assets/logo.png assets/logo.png
-
-          npm install --no-save @capacitor/assets
-
+          test -f assets/logo.png
           npx capacitor-assets generate --android \
             --iconBackgroundColor "#0b1324" \
             --iconBackgroundColorDark "#0b1324"
@@ -207,6 +225,12 @@ jobs:
                   JSObject result = new JSObject();
                   result.put("channel", channel == null ? "" : channel);
                   call.resolve(result);
+              }
+
+              @PluginMethod
+              public void exit(PluginCall call) {
+                  getActivity().finish();
+                  call.resolve();
               }
 
               @PluginMethod
@@ -419,6 +443,7 @@ jobs:
           EOF
           sed -i "s/__PKG__/$PKG/" "$MAIN" "$DIR/LauncherPlugin.java" "$DIR/ReminderReceiver.java"
           python3 - <<'EOF'
+          import os
           import re
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p).read()
@@ -430,7 +455,7 @@ jobs:
                           <category android:name="android.intent.category.DEFAULT" />
                       </intent-filter>"""
           s, n = re.subn(r'(<category android:name="android.intent.category.LAUNCHER"\s*/>)(\s*</intent-filter>)',
-                         lambda m: m.group(1) + leanback + m.group(2) + home, s)
+                         lambda m: m.group(1) + leanback + m.group(2) + (home if os.environ["APP"] == "VietTV" else ""), s)
           assert n == 1, "launcher intent-filter not found"
           s = s.replace("<application", '<application android:banner="@mipmap/ic_launcher"', 1)
           extra = """    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -470,10 +495,13 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "$APP.apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ matrix.app }}-APK
+          path: ${{ matrix.app }}.apk
           if-no-files-found: error
           retention-days: 30
