@@ -48,8 +48,6 @@ jobs:
 
           if [ "$APP" = "VNTV" ]; then
             cp vntv.html www/index.html
-            test -f assets/logo-vntv.png
-            cp assets/logo-vntv.png assets/logo.png
             # its own app ID, so both apps can be installed side by side
             node -e '
               const fs = require("fs");
@@ -68,6 +66,7 @@ jobs:
               --exclude='vntv.html' \
               --exclude='*.md' \
               --exclude='assets/' \
+              --exclude='logo/' \
               --exclude='package.json' \
               --exclude='package-lock.json' \
               --exclude='capacitor.config.json'
@@ -75,20 +74,30 @@ jobs:
 
           test -f www/index.html
 
+          # icons are in logo/: the PNG with "vntv" in its name is VNTV's, the other is VietTV's
+          if [ "$APP" = "VNTV" ]; then
+            ICON=$(find logo -maxdepth 1 -iname '*vntv*.png' | sort | head -n 1)
+          else
+            ICON=$(find logo -maxdepth 1 -iname '*.png' ! -iname '*vntv*' | sort | head -n 1)
+          fi
+          if [ -z "$ICON" ]; then
+            echo "No icon for $APP in logo/. Files there:"; ls -la logo
+            exit 1
+          fi
+          echo "Icon for $APP: $ICON"
+          mkdir -p assets
+          cp "$ICON" assets/logo.png
+
       - name: Generate Android project
         run: npx cap add android
 
       - name: Generate app icon
         run: |
-          test -f .github/workflows/assets/logo.png
-          mkdir -p assets
-          cp .github/workflows/assets/logo.png assets/logo.png
-
-          npm install --no-save @capacitor/assets
-
+          test -f assets/logo.png
           npx capacitor-assets generate --android \
             --iconBackgroundColor "#0b1324" \
             --iconBackgroundColorDark "#0b1324"
+
       - name: Add full screen and launcher features
         run: |
           MAIN=$(find android/app/src/main/java -name MainActivity.java)
