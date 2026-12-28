@@ -1,0 +1,529 @@
+name: Build Android APKs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [VietTV, VNTV]
+    env:
+      APP: ${{ matrix.app }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK platform
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare web files
+        run: |
+          mkdir -p www
+
+          if [ "$APP" = "VNTV" ]; then
+            cp vntv.html www/index.html
+            # its own app ID, so both apps can be installed side by side
+            node -e '
+              const fs = require("fs");
+              const c = JSON.parse(fs.readFileSync("capacitor.config.json"));
+              c.appId += ".vntv";
+              c.appName = "VNTV";
+              fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));
+            '
+          else
+            rsync -av ./ www/ \
+              --exclude='.git/' \
+              --exclude='.github/' \
+              --exclude='node_modules/' \
+              --exclude='android/' \
+              --exclude='www/' \
+              --exclude='vntv.html' \
+              --exclude='*.md' \
+              --exclude='assets/' \
+              --exclude='logo/' \
+              --exclude='package.json' \
+              --exclude='package-lock.json' \
+              --exclude='capacitor.config.json'
+          fi
+
+          test -f www/index.html
+
+                    # Icons are stored in .github/workflows/assets/logos/
+                    LOGO_DIR=".github/workflows/assets"
+
+          if [ "$APP" = "VNTV" ]; then
+            ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*vntv*.png' | sort | head -n 1)
+          else
+            ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*.png' ! -iname '*vntv*' | sort | head -n 1)
+          fi
+
+          if [ -z "$ICON" ]; then
+            echo "No icon found for $APP"
+            ls -la "$LOGO_DIR"
+            exit 1
+          fi
+
+          echo "Selected icon: $ICON"
+          cp "$ICON" .github/workflows/assets/logo.png
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Generate app icon
+        run: |
+          test -f .github/workflows/assets/logo.png
+          mkdir -p assets
+          cp .github/workflows/assets/logo.png assets/logo.png
+
+          npm install --no-save @capacitor/assets
+
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor "#0b1324" \
+            --iconBackgroundColorDark "#0b1324"
+          
+      - name: Add full screen and launcher features
+        run: |
+          MAIN=$(find android/app/src/main/java -name MainActivity.java)
+          DIR=$(dirname "$MAIN")
+          PKG=$(sed -n 's/^package \(.*\);.*/\1/p' "$MAIN")
+          cat > "$MAIN" <<'EOF'
+          package __PKG__;
+
+          import android.content.Intent;
+          import android.os.Build;
+          import android.os.Bundle;
+          import androidx.activity.OnBackPressedCallback;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(LauncherPlugin.class);
+                  super.onCreate(savedInstanceState);
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          getBridge().getWebView().evaluateJavascript("window.viettvBack&&window.viettvBack()", null);
+                      }
+                  });
+                  hideSystemBars();
+                  if (Build.VERSION.SDK_INT >= 33) {
+                      requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 71);
+                  }
+              }
+
+              @Override
+              public void onNewIntent(Intent intent) {
+                  super.onNewIntent(intent);
+                  setIntent(intent);
+                  getBridge().getWebView().evaluateJavascript("window.viettvOpenPending&&window.viettvOpenPending()", null);
+              }
+
+              @Override
+              public void onWindowFocusChanged(boolean hasFocus) {
+                  super.onWindowFocusChanged(hasFocus);
+                  if (hasFocus) hideSystemBars();
+              }
+
+              private void hideSystemBars() {
+                  WindowInsetsControllerCompat c =
+                      WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                  c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                  c.hide(WindowInsetsCompat.Type.systemBars());
+              }
+          }
+          EOF
+          cat > "$DIR/LauncherPlugin.java" <<'EOF'
+          package __PKG__;
+
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.content.pm.ResolveInfo;
+          import android.graphics.Bitmap;
+          import android.graphics.Canvas;
+          import android.graphics.drawable.Drawable;
+          import android.net.Uri;
+          import android.provider.Settings;
+          import android.util.Base64;
+          import com.getcapacitor.JSArray;
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          import java.io.ByteArrayOutputStream;
+          import java.util.HashSet;
+          import java.util.Set;
+
+          @CapacitorPlugin(name = "Launcher")
+          public class LauncherPlugin extends Plugin {
+              @PluginMethod
+              public void list(PluginCall call) {
+                  new Thread(() -> {
+                      PackageManager pm = getContext().getPackageManager();
+                      JSArray apps = new JSArray();
+                      Set<String> seen = new HashSet<>();
+                      seen.add(getContext().getPackageName());
+                      String[] categories = { Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER };
+                      for (String category : categories) {
+                          Intent query = new Intent(Intent.ACTION_MAIN).addCategory(category);
+                          for (ResolveInfo info : pm.queryIntentActivities(query, 0)) {
+                              String id = info.activityInfo.packageName;
+                              if (!seen.add(id)) continue;
+                              Drawable icon = info.loadIcon(pm);
+                              Bitmap bitmap = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);
+                              icon.setBounds(0, 0, 96, 96);
+                              icon.draw(new Canvas(bitmap));
+                              ByteArrayOutputStream out = new ByteArrayOutputStream();
+                              bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+                              JSObject app = new JSObject();
+                              app.put("id", id);
+                              app.put("name", info.loadLabel(pm).toString());
+                              app.put("icon", "data:image/png;base64,"
+                                  + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+                              apps.put(app);
+                          }
+                      }
+                      JSObject result = new JSObject();
+                      result.put("apps", apps);
+                      call.resolve(result);
+                  }).start();
+              }
+
+              @PluginMethod
+              public void setReminders(PluginCall call) {
+                  JSArray items = call.getArray("items", new JSArray());
+                  ReminderReceiver.sync(getContext(), items);
+                  boolean overlay = Settings.canDrawOverlays(getContext());
+                  /* open the permission screen only once; some TVs don't have it */
+                  if (call.getBoolean("ask", false) && !overlay
+                          && !ReminderReceiver.prefs(getContext()).getBoolean("asked", false)) {
+                      ReminderReceiver.prefs(getContext()).edit().putBoolean("asked", true).apply();
+                      try {
+                          getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                              Uri.parse("package:" + getContext().getPackageName())));
+                      } catch (Exception ignored) {
+                      }
+                  }
+                  JSObject result = new JSObject();
+                  result.put("overlay", overlay);
+                  call.resolve(result);
+              }
+
+              @PluginMethod
+              public void pending(PluginCall call) {
+                  Intent intent = getActivity().getIntent();
+                  String channel = intent.getStringExtra("channel");
+                  intent.removeExtra("channel");
+                  JSObject result = new JSObject();
+                  result.put("channel", channel == null ? "" : channel);
+                  call.resolve(result);
+              }
+
+              @PluginMethod
+              public void exit(PluginCall call) {
+                  getActivity().finish();
+                  call.resolve();
+              }
+
+              @PluginMethod
+              public void launch(PluginCall call) {
+                  String id = call.getString("id", "");
+                  PackageManager pm = getContext().getPackageManager();
+                  Intent intent = pm.getLeanbackLaunchIntentForPackage(id);
+                  if (intent == null) intent = pm.getLaunchIntentForPackage(id);
+                  if (intent == null) {
+                      call.reject("App not found");
+                      return;
+                  }
+                  intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                  getContext().startActivity(intent);
+                  call.resolve();
+              }
+          }
+          EOF
+          cat > "$DIR/ReminderReceiver.java" <<'EOF'
+          package __PKG__;
+
+          import android.app.AlarmManager;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.graphics.Color;
+          import android.graphics.PixelFormat;
+          import android.graphics.drawable.GradientDrawable;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.provider.Settings;
+          import android.view.Gravity;
+          import android.view.KeyEvent;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.widget.Button;
+          import android.widget.LinearLayout;
+          import android.widget.TextView;
+          import androidx.core.app.NotificationCompat;
+          import androidx.core.app.NotificationManagerCompat;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          public class ReminderReceiver extends BroadcastReceiver {
+              private static View popup;
+
+              static SharedPreferences prefs(Context c) {
+                  return c.getSharedPreferences("reminders", Context.MODE_PRIVATE);
+              }
+
+              private static JSONArray stored(Context c) {
+                  try {
+                      return new JSONArray(prefs(c).getString("items", "[]"));
+                  } catch (Exception e) {
+                      return new JSONArray();
+                  }
+              }
+
+              private static PendingIntent alarm(Context c, JSONObject o) {
+                  Intent i = new Intent(c, ReminderReceiver.class);
+                  i.setData(Uri.parse("viettv://remind/" + Uri.encode(o.optString("key"))));
+                  i.putExtra("channel", o.optString("ch"));
+                  i.putExtra("title", o.optString("t"));
+                  i.putExtra("end", o.optLong("e"));
+                  return PendingIntent.getBroadcast(c, 0, i,
+                      PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+              }
+
+              private static void schedule(Context c, JSONArray items) {
+                  AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+                  for (int n = 0; n < items.length(); n++) {
+                      JSONObject o = items.optJSONObject(n);
+                      if (o == null || o.optLong("s") <= System.currentTimeMillis()) continue;
+                      if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+                          am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, o.optLong("s"), alarm(c, o));
+                      } else {
+                          am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, o.optLong("s"), alarm(c, o));
+                      }
+                  }
+              }
+
+              static void sync(Context c, JSONArray items) {
+                  AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+                  JSONArray old = stored(c);
+                  for (int n = 0; n < old.length(); n++) {
+                      JSONObject o = old.optJSONObject(n);
+                      if (o != null) am.cancel(alarm(c, o));
+                  }
+                  prefs(c).edit().putString("items", items.toString()).apply();
+                  schedule(c, items);
+              }
+
+              @Override
+              public void onReceive(Context context, Intent intent) {
+                  Context c = context.getApplicationContext();
+                  if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+                      schedule(c, stored(c));
+                      return;
+                  }
+                  String channel = intent.getStringExtra("channel");
+                  if (channel == null) return;
+                  String heading = "🔔 " + channel;
+                  String text = intent.getStringExtra("title") + " đã bắt đầu";
+                  int id = String.valueOf(intent.getData()).hashCode();
+                  Intent open = new Intent(c, MainActivity.class);
+                  open.setData(intent.getData());
+                  open.putExtra("channel", channel);
+                  open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                      | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  notifySystem(c, id, heading, text, open);
+                  if (Settings.canDrawOverlays(c)) {
+                      showPopup(c, id, heading, text, open, intent.getLongExtra("end", 0));
+                  }
+              }
+
+              private void notifySystem(Context c, int id, String heading, String text, Intent open) {
+                  if (Build.VERSION.SDK_INT >= 26) {
+                      c.getSystemService(NotificationManager.class).createNotificationChannel(
+                          new NotificationChannel("reminders", "Nhắc hẹn chương trình",
+                              NotificationManager.IMPORTANCE_HIGH));
+                  }
+                  NotificationCompat.Builder b = new NotificationCompat.Builder(c, "reminders")
+                      .setSmallIcon(android.R.drawable.ic_popup_reminder)
+                      .setContentTitle(heading)
+                      .setContentText(text)
+                      .setPriority(NotificationCompat.PRIORITY_HIGH)
+                      .setAutoCancel(true)
+                      .setContentIntent(PendingIntent.getActivity(c, id, open,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                  try {
+                      NotificationManagerCompat.from(c).notify(id, b.build());
+                  } catch (SecurityException ignored) {
+                  }
+              }
+
+              private static void hide(WindowManager wm, View view) {
+                  if (view == null || view != popup) return;
+                  wm.removeView(view);
+                  popup = null;
+              }
+
+              private void showPopup(Context c, int id, String heading, String text, Intent open, long end) {
+                  WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
+                  hide(wm, popup);
+                  int pad = (int) (16 * c.getResources().getDisplayMetrics().density);
+
+                  LinearLayout card = new LinearLayout(c);
+                  card.setOrientation(LinearLayout.VERTICAL);
+                  card.setPadding(pad, pad, pad, pad);
+                  GradientDrawable bg = new GradientDrawable();
+                  bg.setColor(Color.rgb(18, 25, 37));
+                  bg.setCornerRadius(pad);
+                  bg.setStroke(2, Color.rgb(246, 200, 75));
+                  card.setBackground(bg);
+
+                  TextView message = new TextView(c);
+                  message.setText(heading + "\n" + text);
+                  message.setTextColor(Color.WHITE);
+                  message.setTextSize(18);
+                  card.addView(message);
+
+                  Button watch = new Button(c);
+                  watch.setText("Xem ngay");
+                  Button close = new Button(c);
+                  close.setText("Đóng");
+                  LinearLayout row = new LinearLayout(c);
+                  row.setGravity(Gravity.END);
+                  row.addView(watch, new LinearLayout.LayoutParams(-2, -2));
+                  row.addView(close, new LinearLayout.LayoutParams(-2, -2));
+                  card.addView(row);
+
+                  View.OnClickListener go = v -> {
+                      hide(wm, card);
+                      NotificationManagerCompat.from(c).cancel(id);
+                      c.startActivity(open);
+                  };
+                  card.setOnClickListener(go);
+                  watch.setOnClickListener(go);
+                  close.setOnClickListener(v -> hide(wm, card));
+                  View.OnKeyListener back = (v, code, event) -> {
+                      if (code != KeyEvent.KEYCODE_BACK) return false;
+                      if (event.getAction() == KeyEvent.ACTION_UP) hide(wm, card);
+                      return true;
+                  };
+                  watch.setOnKeyListener(back);
+                  close.setOnKeyListener(back);
+
+                  WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                      pad * 20, WindowManager.LayoutParams.WRAP_CONTENT,
+                      Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+                          : WindowManager.LayoutParams.TYPE_PHONE,
+                      WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                      PixelFormat.TRANSLUCENT);
+                  lp.gravity = Gravity.BOTTOM | Gravity.END;
+                  lp.x = pad;
+                  lp.y = pad;
+                  wm.addView(card, lp);
+                  popup = card;
+                  watch.requestFocus();
+                  long left = end - System.currentTimeMillis();
+                  if (left > 0) new Handler(Looper.getMainLooper()).postDelayed(() -> hide(wm, card), left);
+              }
+          }
+          EOF
+          sed -i "s/__PKG__/$PKG/" "$MAIN" "$DIR/LauncherPlugin.java" "$DIR/ReminderReceiver.java"
+          python3 - <<'EOF'
+          import os
+          import re
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          leanback = '<category android:name="android.intent.category.LEANBACK_LAUNCHER" />'
+          home = """
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.HOME" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                      </intent-filter>"""
+          s, n = re.subn(r'(<category android:name="android.intent.category.LAUNCHER"\s*/>)(\s*</intent-filter>)',
+                         lambda m: m.group(1) + leanback + m.group(2) + (home if os.environ["APP"] == "VietTV" else ""), s)
+          assert n == 1, "launcher intent-filter not found"
+          s = s.replace("<application", '<application android:banner="@mipmap/ic_launcher"', 1)
+          extra = """    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+              <uses-feature android:name="android.software.leanback" android:required="false" />
+              <queries>
+                  <intent>
+                      <action android:name="android.intent.action.MAIN" />
+                      <category android:name="android.intent.category.LAUNCHER" />
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.MAIN" />
+                      <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                  </intent>
+              </queries>
+          </manifest>"""
+          s = s.replace("</manifest>", extra)
+          perms = "".join('    <uses-permission android:name="android.permission.%s" />\n' % n for n in
+                          ["SYSTEM_ALERT_WINDOW", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "USE_EXACT_ALARM"])
+          perms += '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />\n'
+          receiver = """    <receiver android:name=".ReminderReceiver" android:exported="false">
+                      <intent-filter>
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                      </intent-filter>
+                  </receiver>
+              </application>"""
+          s = s.replace("</application>", receiver)
+          s = s.replace("</manifest>", perms + "</manifest>")
+          open(p, "w").write(s)
+          EOF
+
+      - name: Synchronize web application
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "$APP.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-APK
+          path: ${{ matrix.app }}.apk
+          if-no-files-found: error
+          retention-days: 30
