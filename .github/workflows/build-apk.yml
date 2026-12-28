@@ -378,8 +378,11 @@ jobs:
                   watch.setText("Xem ngay");
                   Button close = new Button(c);
                   close.setText("Đóng");
-                  card.addView(watch);
-                  card.addView(close);
+                  LinearLayout row = new LinearLayout(c);
+                  row.setGravity(Gravity.END);
+                  row.addView(watch, new LinearLayout.LayoutParams(-2, -2));
+                  row.addView(close, new LinearLayout.LayoutParams(-2, -2));
+                  card.addView(row);
 
                   View.OnClickListener go = v -> {
                       hide(wm, card);
