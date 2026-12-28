@@ -80,11 +80,15 @@ jobs:
 
       - name: Generate app icon
         run: |
-          test -f assets/logo.png
+          test -f .github/workflows/assets/logo.png
+          mkdir -p assets
+          cp .github/workflows/assets/logo.png assets/logo.png
+
+          npm install --no-save @capacitor/assets
+
           npx capacitor-assets generate --android \
             --iconBackgroundColor "#0b1324" \
             --iconBackgroundColorDark "#0b1324"
-
       - name: Add full screen and launcher features
         run: |
           MAIN=$(find android/app/src/main/java -name MainActivity.java)
