@@ -306,6 +306,8 @@ var CFG={
 
 // Playlists shown in the dropdown. A name containing "Bộ kênh VN" gets the VTV group.
 var IPTV_PRESETS=[
+  /* first entry: the default playlist and Link 1 */
+  {n:'Bộ kênh VN0',u:'https://raw.githubusercontent.com/ryanthofferson1/ryanthofferson1.github.io/refs/heads/main/vn.m3u'},
   {n:'Bộ kênh VN1',u:'https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u'},
   {n:'Bộ kênh VN2',u:'https://iptv-org.github.io/iptv/countries/vn.m3u'},
   {n:'Bộ kênh VN3',u:'https://raw.githubusercontent.com/giangnam0201/All-In-One-IPTV/refs/heads/main/channels.m3u'},
@@ -368,7 +370,8 @@ function spatial(cur,list,dir){
   return best;
 }
 
-var DEFAULT_IPTV=CFG.defaultPlaylist;
+var NEW_M3U=IPTV_PRESETS[0].u; /* change the link at the top of IPTV_PRESETS */
+var DEFAULT_IPTV=NEW_M3U||CFG.defaultPlaylist;
 var iptvHealth={};
 var iptvChkTimer=null;
 function iptvHealthSummary(){
@@ -973,6 +976,7 @@ function saveS(){store.set('settings',S);document.body.classList.toggle('simple'
 /* Simple Mode is on by default; switched on once for existing installs too */
 if(!S.simpleDefault){S.simple=true;S.simpleDefault=1}
 saveS();
+if(NEW_M3U&&S.newM3u!==NEW_M3U){S.newM3u=NEW_M3U;store.set('goodLink',{});saveS()}
 if(S.cfgList===undefined&&S.src==='giangnam')S.cfgList=DEFAULT_IPTV;
 if(S.cfgList!==DEFAULT_IPTV){S.cfgList=S.iptv=DEFAULT_IPTV;store.set('iptvPl',null);store.set('iptvLastGrp','')}
 if(S.cfgRemote)for(var rk in CFG.remote){if(S.cfgRemote[rk]!==CFG.remote[rk])S[rk]=CFG.remote[rk]}
@@ -1436,8 +1440,9 @@ function intlLists(){return IPTV_PRESETS.filter(function(p){return String(p.n).i
 function isVN(view){return view==='merged'||IPTV_PRESETS.some(function(p){return p.u===view&&String(p.n).indexOf('Bộ kênh')===0})}
 function sourceLists(){
   var saved=Array.isArray(S.iptvSaved)?S.iptvSaved:[],seen={};
-  return IPTV_PRESETS.filter(function(p){return String(p.n).indexOf('Bộ kênh VN')===0}).concat(saved)
-    .filter(function(p){return seen[p.u]?false:(seen[p.u]=1)});
+  var first=[]; /* a new default list is the Bộ kênh VN0 preset */
+  return first.concat(IPTV_PRESETS.filter(function(p){return String(p.n).indexOf('Bộ kênh VN')===0}),saved)
+    .filter(function(p){return !p.u||seen[p.u]?false:(seen[p.u]=1)});
 }
 function loadIptv(){
   var seq=tv.seq=(tv.seq||0)+1,view=viewNow(),src=view==='merged'?sourceLists():[{u:view}];
