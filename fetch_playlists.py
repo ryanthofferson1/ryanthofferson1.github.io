@@ -3,9 +3,9 @@
 
 Run daily by GitHub Actions:
   * VN0 = download + verify + decrypt `vxm.enc` (see decrypt_vxm.py)
-  * 24 presets = download the source M3U and save it as `m3u/<name>.m3u`
-  * VN6 and TV360 = static lists kept directly in `m3u/`; the bot only checks
-    that they exist and reports them, it never downloads or overwrites them
+  * 25 presets = download the source M3U and save it as `m3u/<name>.m3u`
+  * TV360 = extracted automatically from the VN4 source (its TV360+1..15 and
+    TV360 Promo entries) and saved as `m3u/tv360.m3u`
 
 The player then loads `m3u/<name>.m3u` from GitHub raw (CORS `*`) instead of
 calling the upstream servers from the browser.
@@ -30,6 +30,7 @@ import concurrent.futures
 import hashlib
 import http.client
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -38,6 +39,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 # decrypt_vxm.py lives next to this script; import it as a module.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,6 +62,7 @@ PLAYLISTS: list[tuple[str, str, str | None]] = [
     ("Bộ kênh VN3", "vn3.m3u", "https://raw.githubusercontent.com/giangnam0201/All-In-One-IPTV/refs/heads/main/channels.m3u"),
     ("Bộ kênh VN4", "vn4.m3u", "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv"),
     ("Bộ kênh VN5", "vn5.m3u", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/vn.m3u"),
+    ("Bộ kênh VN6", "vn6.m3u", "https://raw.githubusercontent.com/vietng228/m3u/main/new.m3u"),
     ("Bộ kênh VN7", "vn7.m3u", "https://dl.dropboxusercontent.com/s/o5vygit34v9ryly71gam4/coban66.m3u?rlkey=auyoon54hfubajt16nc7u7dbn&st=70gyvtcu&dl=0"),
     ("Free-TV (HD chọn lọc)", "free-tv.m3u", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
     ("Quốc tế · Tiếng Anh", "intl-english.m3u", "https://iptv-org.github.io/iptv/languages/eng.m3u"),
@@ -81,13 +84,11 @@ PLAYLISTS: list[tuple[str, str, str | None]] = [
     ("Quốc tế · đầy đủ (10.000+)", "intl-all.m3u", "https://iptv-org.github.io/iptv/index.m3u"),
 ]
 
-# Presets whose playlist lives ONLY in m3u/ and is maintained by hand (there is
-# no upstream URL). The bot checks that the file exists and reports it as
-# "static"; it never downloads, overwrites or deletes these files.
-STATIC_PLAYLISTS: list[tuple[str, str]] = [
-    ("Bộ kênh VN6", "vn6.m3u"),
-    ("Bộ kênh TV360", "tv360.m3u"),
-]
+# TV360 (TV360+1..15 + TV360 Promo) is not a separate upstream playlist: it is
+# the TV360 group inside the VN4 source list. It is rebuilt every run by
+# filtering that source, so it updates automatically with VN4 and the root
+# repository no longer needs a tv360.m3u file.
+TV360_SOURCE = "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv"
 
 
 def log(msg: str, *, warn: bool = False) -> None:
@@ -102,7 +103,7 @@ class Result:
     name: str
     file: str
     source: str
-    status: str = "unchanged"      # updated | new | unchanged | static | failed | missing
+    status: str = "unchanged"      # updated | new | unchanged | failed
     size: int = 0
     channels: int = 0
     sha256: str = ""
@@ -283,37 +284,53 @@ def process_vn0(
     return result
 
 
-def check_static_playlists(out_dir: Path) -> list[Result]:
-    """Report VN6 / TV360 kept directly in m3u/ (never downloads or writes them)."""
-    results: list[Result] = []
-    for name, filename in STATIC_PLAYLISTS:
-        target = out_dir / filename
-        r = Result(name=name, file=filename, source="static file in m3u/ (not auto-updated)")
-        try:
-            body = target.read_bytes()
-        except FileNotFoundError:
-            r.status = "missing"
-            r.error = f"{target.as_posix()} is missing; restore it from git history or upload it"
-            results.append(r)
+def extract_tv360(body: bytes) -> bytes:
+    """Keep the TV360+ entries (TV360+1..15 and TV360 Promo) from the VN4 list."""
+    text = body.decode("utf-8", "replace")
+    blocks = re.split(r"(?m)(?=^#EXTINF)", text)
+    wanted: list[str] = []
+    for block in blocks:
+        if not block.lstrip("\ufeff").startswith("#EXTINF"):
             continue
-        except OSError as exc:
-            r.status = "missing"
-            r.error = f"cannot read {target.as_posix()}: {exc}"
-            results.append(r)
-            continue
-        try:
-            r.channels = check_playlist(body)
-        except FetchError as exc:
-            r.status = "failed"
-            r.kept_old = True
-            r.error = f"existing {target.as_posix()} is not a valid playlist: {exc}"
-            results.append(r)
-            continue
-        r.status = "static"
-        r.size = len(body)
-        r.sha256 = hashlib.sha256(body).hexdigest()
-        results.append(r)
-    return results
+        first_line = block.splitlines()[0].lstrip("\ufeff")
+        match = re.search(r'tvg-id="([^"]*)"', first_line)
+        tvg_id = match.group(1) if match else ""
+        title = first_line.rsplit(",", 1)[-1].strip()
+        if tvg_id.startswith("tv360plus") or title.startswith("TV360"):
+            wanted.append("\n".join(line.rstrip() for line in block.strip("\r\n").splitlines()))
+    if not wanted:
+        raise FetchError("no TV360 entries found in the source playlist")
+    return ("#EXTM3U\n" + "\n".join(wanted) + "\n").encode("utf-8")
+
+
+def process_derived(
+    item: tuple[str, str, str, str, Callable[[bytes], bytes]],
+    out_dir: Path,
+    *,
+    retries: int,
+    backoff_ms: int,
+    timeout: float,
+    max_bytes: int,
+) -> Result:
+    name, filename, url, description, transform = item
+    target = out_dir / filename
+    result = Result(name=name, file=filename, source=f"{description} ({url})")
+    try:
+        source_body = download_playlist(
+            url, retries=retries, backoff_ms=backoff_ms, timeout=timeout, max_bytes=max_bytes
+        )
+        body = transform(source_body)
+        result.channels = check_playlist(body)
+        old_exists = target.exists()
+        changed = write_if_changed(target, body)
+        result.size = len(body)
+        result.sha256 = hashlib.sha256(body).hexdigest()
+        result.status = ("new" if not old_exists else "updated") if changed else "unchanged"
+    except Exception as exc:  # noqa: BLE001 - one bad source must not stop the others
+        result.status = "failed"
+        result.error = f"{type(exc).__name__}: {exc}" if not isinstance(exc, FetchError) else str(exc)
+        result.kept_old = target.is_file() and target.stat().st_size > 0
+    return result
 
 
 # --------------------------------------------------------------------------- #
@@ -326,22 +343,13 @@ def md_cell(text: str) -> str:
 def status_label(r: Result) -> str:
     if r.status == "failed":
         return "FAILED (kept previous cache)" if r.kept_old else "FAILED (no cache yet)"
-    if r.status == "static":
-        return "static (not auto-updated)"
-    if r.status == "missing":
-        return "MISSING (static file not in m3u/)"
     return r.status
 
 
 def print_report(results: list[Result]) -> None:
     for r in results:
-        if r.status in ("failed", "missing"):
-            log(f"{r.file:<18} {r.status.upper()}: {r.error}", warn=True)
-        elif r.status == "static":
-            log(
-                f"{r.file:<18} {'static':<9} {r.size:>9,} bytes  "
-                f"{r.channels:>5} channels  sha256={r.sha256[:12]}  (stored in m3u/, not updated)"
-            )
+        if r.status == "failed":
+            log(f"{r.file:<18} FAILED: {r.error}", warn=True)
         else:
             log(
                 f"{r.file:<18} {r.status:<9} {r.size:>9,} bytes  "
@@ -350,11 +358,11 @@ def print_report(results: list[Result]) -> None:
     counts: dict[str, int] = {}
     for r in results:
         counts[r.status] = counts.get(r.status, 0) + 1
-    problems = [r for r in results if r.status in ("failed", "missing")]
+    failed = [r for r in results if r.status == "failed"]
     log(
         "summary: "
         + ", ".join(f"{v} {k}" for k, v in sorted(counts.items()))
-        + (f"; {len(problems)} need attention" if problems else "")
+        + (f"; {len(failed)} failed source(s)" if failed else "")
     )
 
 
@@ -369,18 +377,17 @@ def write_step_summary(results: list[Result]) -> None:
         "|---|---|---|---:|---:|---|",
     ]
     for r in results:
-        detail = f"{r.source} — {r.error}" if r.status in ("failed", "missing") else r.source
+        detail = f"{r.source} — {r.error}" if r.status == "failed" else r.source
         lines.append(
             f"| `{md_cell(r.file)}` | {md_cell(r.name)} | {status_label(r)} | "
             f"{r.size:,} | {r.channels:,} | {md_cell(detail)} |"
         )
-    lines += ["", "`static` = stored directly in `m3u/` and not auto-updated."]
-    problems = [r for r in results if r.status in ("failed", "missing")]
-    if problems:
+    failed = [r for r in results if r.status == "failed"]
+    if failed:
         lines += [
             "",
-            f"**{len(problems)} playlist(s) need attention** — see the table above "
-            "and the 'Fetch and cache playlists' step log.",
+            f"**{len(failed)} source(s) failed**; the previous cached copies were kept. "
+            "Check the 'Fetch and cache playlists' step log for details.",
         ]
     lines.append("")
     try:
@@ -470,8 +477,23 @@ def main(argv: list[str] | None = None) -> int:
         ]
         results.extend(f.result() for f in futures)
 
-    # 3) VN6 / TV360 live only in m3u/ (static); just report whether they exist.
-    results.extend(check_static_playlists(out_dir))
+    # 3) TV360 is derived from the VN4 source (same upstream URL, TV360 entries only).
+    results.append(
+        process_derived(
+            (
+                "Bộ kênh TV360",
+                "tv360.m3u",
+                TV360_SOURCE,
+                "filtered from the VN4 source (TV360 entries)",
+                extract_tv360,
+            ),
+            out_dir,
+            retries=args.retries,
+            backoff_ms=args.backoff_ms,
+            timeout=args.timeout,
+            max_bytes=args.max_bytes,
+        )
+    )
 
     print_report(results)
     write_step_summary(results)
