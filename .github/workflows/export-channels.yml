@@ -1,0 +1,42 @@
+name: Export channel list (one-time)
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Overwrite an existing channels.txt (your edits are lost)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Export channels
+        run: python export_channels.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit
+        run: |
+          if [ ! -f channels.txt ]; then exit 1; fi
+          git add channels.txt channels_info.json 2>/dev/null || git add channels.txt
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: export channel list"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
