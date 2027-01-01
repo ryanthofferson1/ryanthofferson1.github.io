@@ -43,8 +43,8 @@ HTV2: 14
 HTV Thể Thao: 15
 "https://dethich.pw/htvthethao/index.m3u8", "https://vmttv.dpdns.org/tv360/?id=htv-the-thao", "https://tv.locket.top/tv360.m3u8?id=htvtt", "https://vietmitv.id.vn/c.php?k=f5c398e5382cb60b"
 
-Box Movie 1: 16
-"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/BM1/manifest.mpd", "https://vietmitv.id.vn/c.php?k=e93b6733a0d9cdda"
+Vietnam Today: 16
+"https://live.tvon.vn/s8/hls/vntoday/index.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=9951", "https://amagi-live.ondemandkorea.com/amgplt0456.m3u8", "https://vietmitv.id.vn/c.php?k=ff8cf699b0c00a4b"
 
 HTV C: 17
 "https://tv.locket.top/tv360.m3u8?id=htvc"
@@ -106,323 +106,203 @@ HiTV: 35
 QPVN: 36
 "https://liveh12.vtvprime.vn/hls/QPTV/index.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=19", "https://qpvn.vn/live/qpvn/master.m3u8", "https://vietmitv.id.vn/c.php?k=832ee75083037f4e"
 
-Hollywood Classics: 37
-"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/HC/manifest.mpd", "https://vietmitv.id.vn/c.php?k=f9468f255349605e"
+TRT World: 37
+"https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8"
 
-Box Hits: 38
-"https://livevlisctcdnw.seenow.vn/mean/BOXHIT/manifest.mpd", "https://vietmitv.id.vn/c.php?k=d84f51c339b7b56b"
+VOV Giao thông Hà Nội: 38
+"https://str.vov.gov.vn/vovlive/vovGTHN.sdp_aac/chunklist_w601606653.m3u8"
 
 You TV: 39
 "https://freem3u.xyz/api/live/play.m3u8?vid=31"
 
-HBO: 40
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/hbo.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=3c4cad247ce7930e"
+Đèn Âm Hồn: Người Con Gái Nam Xương: 40
+"https://s6.kkphimplayer6.com/20250811/miyJKDrj/3500kb/hls/index.m3u8"
 
-TRT World: 41
-"https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8"
+Làm Giàu Với Ma (Betting With Ghost): 41
+"https://s6.kkphimplayer6.com/20250814/7EdgqAni/3500kb/hls/index.m3u8"
 
-TVB Việt Nam: 42
-"https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist/amg01868-tvbusa-tvbvietnam-tvbanywhereus/playlist.m3u8", "https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist1080p.m3u8", "https://vietmitv.id.vn/c.php?k=d74aaa4f786b5bdd"
+Doraemon Movie 44: Nobita và cuộc phiêu lưu vào thế giới trong tranh (bản lồng tiếng): 42
+"https://s6.kkphimplayer6.com/20250827/JfkCJsGc/3500kb/hls/index.m3u8"
 
-Warner TV: 43
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/wtv.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=4ca975e3f36e62da"
+Ngày Xưa Có Một Chuyện Tình: 43
+"https://s6.kkphimplayer6.com/20250901/w8LN0LND/3500kb/hls/index.m3u8"
 
-Cinema World: 44
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cinemaworld.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=c7a89ecc1f374ebd"
+Bộ Tứ Báo Thủ: 44
+"https://s6.kkphimplayer6.com/20250901/2RZvePPZ/3500kb/hls/index.m3u8"
 
-AXN: 45
-"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/axn.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=db2daafba2309090"
+Mưa Trên Cánh Bướm: 45
+"https://s6.kkphimplayer6.com/20250918/48nrktLm/3500kb/hls/index.m3u8"
 
-Cinemax: 46
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/max.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=0731e43022e08ee6"
+Thám Tử Kiên: Kỳ Án Không Đầu: 46
+"https://s6.kkphimplayer6.com/20251010/86AEDncn/3500kb/hls/index.m3u8"
 
-Cartoonito: 47
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/boomerang.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=4109f0afeee3b13e"
+Mưa Đỏ: 47
+"https://s6.kkphimplayer6.com/20251118/obSmOjv7/3500kb/hls/index.m3u8"
 
-BBC Cbeebies: 48
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cbb.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=ffaea8bbbc80e5d1"
+Conan Movie 28 - Dư Ảnh Của Độc Nhãn: 48
+"https://vodcdn.fptplay.net/POVOD/encoded/2025/12/28/thamtulungdanhconanduanhcuadocnhan-detectiveconanoneeyedflashback-2025-dolby-mav-bb8d776e6f35fe41/H264/stream.mpd?st=8PSyksBMiL_tvRpq4B3-eg&expires=1767859023"
 
-Dmax: 49
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dmax.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=77ffbc693fe14757"
+Mang Mẹ Đi Bỏ: 49
+"https://s6.kkphimplayer6.com/20251214/2ASHLy8K/3500kb/hls/index.m3u8"
 
-Dreamworks: 50
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dreamwork.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=f414da01e8561c8d"
+Trái Tim Què Quặt: 50
+"https://s6.kkphimplayer6.com/20251228/0HQf0tP2/3500kb/hls/index.m3u8"
 
-Da Vinci: 51
-"https://vmttv.dpdns.org/tv360/?id=davinci-hd", "https://vietmitv.id.vn/c.php?k=c19044745a64a5ee"
+Làm Giàu Với Ma Phần 2: Cuộc Chiến Hột Xoàn: 51
+"https://s6.kkphimplayer6.com/20260101/4Hxke0cC/index.m3u8"
 
-Kix: 52
-"https://freem3u.xyz/api/live/play.m3u8?vid=9901", "https://vietmitv.id.vn/c.php?k=8c1b5b25688d8d9e"
+Quỷ Nhập Tràng: 52
+"https://s6.kkphimplayer6.com/20260129/HDz8Fu0F/3500kb/hls/index.m3u8"
 
-Animal Planet: 53
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ap.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=35f2ef088ed1cacd"
+Tử Chiến Trên Không: 53
+"https://rumble.com/hls-vod/72x1ns/playlist.m3u8"
 
-Outdoor Channel: 54
-"https://freem3u.xyz/api/live/play.m3u8?vid=216", "https://vietmitv.id.vn/c.php?k=485917ec93fdc8d8"
+Hùng Long Phong Bá Phần 4 - Tập 1: 54
+"https://rumble.com/hls-vod/73gr0i/playlist.m3u8"
 
-CNA: 55
-"https://freem3u.xyz/api/live/play.m3u8?vid=112", "https://vietmitv.id.vn/c.php?k=3a77f0f806076a5d"
+Hùng Long Phong Bá Phần 4 - Tập 2: 55
+"https://rumble.com/hls-vod/73k35o/playlist.m3u8"
 
-TV5Monde: 56
-"https://freem3u.xyz/api/live/play.m3u8?vid=9852", "https://vietmitv.id.vn/c.php?k=6b6e864dfe83b668"
+Hùng Long Phong Bá Phần 4 - Tập 3: 56
+"https://rumble.com/hls-vod/73os1q/playlist.m3u8"
 
-Discovery: 57
-"https://s7770.cdn.mytvnet.vn/pkg20/live_dzones/dsc.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=f545f13c6c471262"
+Hùng Long Phong Bá Phần 4 - Tập 4: 57
+"https://rumble.com/hls-vod/73s4u6/playlist.m3u8"
 
-Travel Living Channel: 58
-"https://vietmitv.id.vn/c.php?k=001d4a1db347eec7"
+Hùng Long Phong Bá Phần 4 - Tập 5: 58
+"https://rumble.com/hls-vod/73txdq/playlist.m3u8"
 
-Discovery Asia: 59
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dscasia.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=ce2563d5583226ac"
+Hùng Long Phong Bá Phần 4 - Tập Cuối: 59
+"https://rumble.com/hls-vod/73vrdu/playlist.m3u8"
 
-Fashion TV: 60
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ftv.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=9bcd1e8c8dddb6fc"
+Thế Hệ Kỳ Tích: 60
+"https://rumble.com/hls-vod/745t9a/playlist.m3u8"
 
-KBS World: 61
-"https://freem3u.xyz/api/live/play.m3u8?vid=213", "https://vietmitv.id.vn/c.php?k=eba1bd651982fe37"
+Tay Anh Giữ Một Vì Sao: 61
+"https://s6.kkphimplayer6.com/20260101/CqU7YVpt/3500kb/hls/index.m3u8"
 
-NHK World Japan: 62
-"https://vietmitv.id.vn/c.php?k=459fa879a78f5f1b"
+Truy Tìm Long Diên Hương: 62
+"https://rumble.com/hls-vod/74h9mw/playlist.m3u8"
 
-NHK Premium: 63
-"https://vietmitv.id.vn/c.php?k=89690006e90b3cb7"
+Út Lan: Oán Linh Giữ Của: 63
+"https://s6.kkphimplayer6.com/20260320/I7klQsjJ/3500kb/hls/index.m3u8"
 
-France 24: 64
-"https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8", "https://vietmitv.id.vn/c.php?k=ac59009639afde25"
+Khế Ước Bán Dâu: 64
+"https://s6.kkphimplayer6.com/20260118/tdyKqxYZ/3500kb/hls/index.m3u8"
 
-CNBC: 65
-"https://freem3u.xyz/api/live/play.m3u8?vid=9855", "https://vietmitv.id.vn/c.php?k=bab108f5c80ca0c8"
+Thiên Đường Máu: 65
+"https://s6.kkphimplayer6.com/20260320/02bq9QLy/3500kb/hls/index.m3u8"
 
-DW: 66
-"https://freem3u.xyz/api/live/play.m3u8?vid=109", "https://vietmitv.id.vn/c.php?k=f812e3b5d573d3fa"
+Cục Vàng Của Ngoại: 66
+"https://s6.kkphimplayer6.com/20260403/6UwV8LAv/3500kb/hls/index.m3u8"
 
-CNN: 67
-"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/cnn.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=2e600fe1b0f6c1d9"
+Nhà Mình Đi Thôi: 67
+"https://vip.opstream90.com/20260502/30774_da58e2e4/3000k/hls/mixed.m3u8"
 
-Arirang: 68
-"https://freem3u.xyz/api/live/play.m3u8?vid=111", "https://vietmitv.id.vn/c.php?k=6fcdb8965644bc59"
+Cuốc Xe Âm Phủ - Tập 1: 68
+"https://v7.kkphimplayer7.com/20260502/89qXv3Fa/3500kb/hls/index.m3u8"
 
-Bloomberg: 69
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/bloomberg.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=30f7ef37e421bd57"
+Cuốc Xe Âm Phủ - Tập 2: 69
+"https://v7.kkphimplayer7.com/20260503/Lp2p18eb/3500kb/hls/index.m3u8"
 
-BBC Lifestyle: 70
-"https://s7770.cdn.mytvnet.vn/pkg20/live_dzones/bbclifestyle.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=410c20cc2c137b6e"
+Cuốc Xe Âm Phủ - Tập 3: 70
+"https://v7.kkphimplayer7.com/20260504/9JB48ezG/3500kb/hls/index.m3u8"
 
-BBC World News: 71
-"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/bbcworldnews.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=9233e360b3f3d067"
+Cuốc Xe Âm Phủ - Tập 4: 71
+"https://v7.kkphimplayer7.com/20260504/xNE4czZl/3500kb/hls/index.m3u8"
 
-BBC Earth: 72
-"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/bbcearth.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=5cfc3ba9b1f37afa"
+Cuốc Xe Âm Phủ - Tập Cuối: 72
+"https://v7.kkphimplayer7.com/20260505/6REaXK8f/3500kb/hls/index.m3u8"
 
-Asian Food Network: 73
-"https://freem3u.xyz/api/live/play.m3u8?vid=215", "https://vietmitv.id.vn/c.php?k=360b816244450710"
+Nhà Hai Chủ: 73
+"https://v7.kkphimplayer7.com/20260505/YnFXHB6A/3500kb/hls/index.m3u8"
 
-BabyTV: 74
-"http://line.watchtivo-8k.com:80/play/live.php?mac=00:1A:79:3F:0C:96&stream=960054&extension=ts&play_token=qpvBSWKfyz"
+Thỏ Ơi: 74
+"https://v7.kkphimplayer7.com/20260531/mazEQT6f/3500kb/hls/index.m3u8"
 
-CGTN: 75
-"https://english-livebkali.cgtn.com/live/encgtn_0.m3u8"
+Hoàng Tử Quỷ: 75
+"https://v7.kkphimplayer7.com/20260615/qtiKqvFo/3500kb/hls/index.m3u8"
 
-CGTN Documentary: 76
-"https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8"
+Báu Vật Trời Cho: 76
+"https://v7.kkphimplayer7.com/20260617/QgEs8NDH/index.m3u8"
 
-NHK World: 77
-"https://freem3u.xyz/api/live/play.m3u8?vid=106"
+Cưới Vợ Cho Cha: 77
+"https://v7.kkphimplayer7.com/20260711/ATJuS0IV/3500kb/hls/index.m3u8"
 
-Al Jazeera English: 78
-"https://live-hls-web-aje-gcp.thehlive.com/AJE/01.m3u8"
+Tài: 78
+"https://v7.kkphimplayer7.com/20260729/UgOYpPkC/3500kb/hls/index.m3u8"
 
-History: 79
-"https://freem3u.xyz/api/live/play.m3u8?vid=9856"
+Quỷ Nhập Tràng 2: 79
+"https://v7.kkphimplayer7.com/20260820/QT327Pkh/3500kb/hls/index.m3u8"
 
-ABC Australia: 80
-"https://s935.cdn.mytvnet.vn/pkg20/live_dzones/aplus.smil/manifest.mpd"
+Anh Hùng: 80
+"https://v7.kkphimplayer7.com/20260821/1tcAZTSo/3500kb/hls/index.m3u8"
 
-TLC: 81
-"https://s129135.cdn.mytvnet.vn/pkg20/live_dzones/tlc.smil/manifest.mpd"
+Con Kể Ba Nghe: 81
+"https://v7.kkphimplayer7.com/20260827/WX44Nosv/3500kb/hls/index.m3u8"
 
-Filmbox: 82
-"http://line.watchtivo-8k.com:80/play/live.php?mac=00:1A:79:3F:0C:96&stream=1084668&extension=ts&play_token=onuPSPIV6o"
+Doraemon Movie 45: Nobita và lâu đài dưới đáy biển phiên bản mới (Vietsub): 82
+"https://v7.kkphimplayer7.com/20260828/lfE5hjEB/3500kb/hls/index.m3u8"
 
-HGTV: 83
-"https://liveh34.vtvprime.vn/hls/HGTV/03.m3u8"
+Doraemon Movie 45: Nobita và lâu đài dưới đáy biển phiên bản mới (lồng tiếng): 83
+"https://rumble.com/hls-vod/NWyYlI26oZ0/playlist.m3u8"
 
-CJB SBS: 84
-"http://1.222.207.80:1935/live/cjbtv/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 1: 84
+"https://rumble.com/hls-vod/72av32/playlist.m3u8"
 
-JTV SBS: 85
-"http://61.85.197.53:1935/jtv_live/myStream/chunklist_w1542137203.m3u8"
+Oshi No Ko Phần 3 - Tập 2: 85
+"https://rumble.com/hls-vod/72nhy6/playlist.m3u8"
 
-G1 SBS: 86
-"http://61.82.49.4:1935/live/_definst_/tv.stream/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 3: 86
+"https://rumble.com/hls-vod/73bg84/playlist.m3u8"
 
-MBC: 87
-"https://ns1.tjmbc.co.kr/live/myStream.sdp/chunklist_w1392208922.m3u8"
+Oshi No Ko Phần 3 - Tập 4: 87
+"https://rumble.com/hls-vod/73gpe4/playlist.m3u8"
 
-MBC Chuncheon: 88
-"https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 5: 88
+"https://rumble.com/hls-vod/73uq6q/playlist.m3u8"
 
-MBC Chungbuk: 89
-"http://211.33.246.4:32954/cj_live/myStream.sdp/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 6: 89
+"https://vip.opstream90.com/20260219/25424_5534491f/3000k/hls/mixed.m3u8"
 
-MBC Daegu: 90
-"https://5ee1ec6f32118.streamlock.net/live/livetv/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 7: 90
+"https://rumble.com/hls-vod/74da00/playlist.m3u8"
 
-MBC Jeju: 91
-"https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 8: 91
+"https://s6.kkphimplayer6.com/20260306/za4nlnWl/index.m3u8"
 
-MBC Mokpo: 92
-"http://vod.mpmbc.co.kr:1935/live/encoder-tv/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 9: 92
+"https://s6.kkphimplayer6.com/20260312/kzmqZ1YJ/index.m3u8"
 
-MBC Yeosu: 93
-"https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 10: 93
+"https://rumble.com/hls-vod/757w6u/playlist.m3u8"
 
-EBS1: 94
-"https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8"
+Oshi No Ko Phần 3 - Tập 11: 94
+"https://rumble.com/hls-vod/75uhgc/playlist.m3u8"
 
-EBS2: 95
-"https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8"
+Mùi Phở: 95
+"https://v7.kkphimplayer7.com/20260901/EHFkQ2Wy/3500kb/hls/index.m3u8"
 
-EBS E: 96
-"https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8"
+Hẹn Em Ngày Nhật Thực: 96
+"https://v7.kkphimplayer7.com/20260910/Y3IBebUU/index.m3u8"
 
-EBS Kids: 97
-"https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8"
+Conan Movie 29: Thiên thần sa ngã trên sa lộ (Vietsub): 97
+"https://v7.kkphimplayer7.com/20260718/iH6o7Ll4/3500kb/hls/index.m3u8"
 
-EBS+1: 98
-"https://ebsonair.ebs.co.kr/plus1familypc/familypc1m/playlist.m3u8"
+Song Hỷ Lâm Nguy: 98
+"https://a.kvp726.com/20260919/pV94M4PR/3500kb/hls/index.m3u8"
 
-EBS+2: 99
-"https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/playlist.m3u8"
-
-Vietnam Today: 100
-"https://live.tvon.vn/s8/hls/vntoday/index.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=9951", "https://amagi-live.ondemandkorea.com/amgplt0456.m3u8", "https://vietmitv.id.vn/c.php?k=ff8cf699b0c00a4b"
-
-TV Chosun: 101
-"http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8"
-
-TV Chosun 2: 102
-"http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8"
-
-TVN: 103
-"http://onair2.cdn.tvchosun.com/origin2/_definst_/tvchosun_s3/playlist.m3u8"
-
-CCTV1: 104
-"http://74.91.26.218:82/live/cctv1hd.m3u8"
-
-CCTV2: 105
-"http://74.91.26.218:82/live/cctv2hd.m3u8"
-
-CCTV3: 106
-"http://74.91.26.218:82/live/cctv3hd.m3u8"
-
-CCTV4: 107
-"http://74.91.26.218:82/live/cctv4hd.m3u8"
-
-CCTV5: 108
-"https://cdn.qd.je/163189/cctv5"
-
-CCTV5+: 109
-"https://cdn.qd.je/163189/cctv5p"
-
-CCTV6: 110
-"http://74.91.26.218:82/live/cctv6hd.m3u8"
+Ma Xó: 99
+"https://rumble.com/hls-vod/lDgA-kgokls/playlist.m3u8"
 
 Cao Bằng: 111
 "https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=48", "https://vietmitv.id.vn/c.php?k=94d36cce4aec68b9", "http://luuchieu.truyenhinhso.vn/media/live/FEC4E26FBD78CE924E91BC03/index.m3u8", "http://tv.locket.top/tv360.m3u8?id=caobang"
 
-CCTV7: 112
-"http://74.91.26.218:82/live/cctv7hd.m3u8"
-
-CCTV8: 113
-"http://74.91.26.218:82/live/cctv8hd.m3u8"
-
-CCTV9: 114
-"http://74.91.26.218:82/live/cctv9hd.m3u8"
-
-CCTV10: 115
-"http://74.91.26.218:82/live/cctv10hd.m3u8"
-
-CCTV11: 116
-"http://74.91.26.218:82/live/cctv11hd.m3u8"
-
-CCTV12: 117
-"http://74.91.26.218:82/live/cctv12hd.m3u8"
-
-CCTV13: 118
-"http://74.91.26.218:82/live/cctv13hd.m3u8"
-
-CCTV14: 119
-"http://74.91.26.218:82/live/cctv14hd.m3u8"
-
-CCTV15: 120
-"http://74.91.26.218:82/live/cctv15hd.m3u8"
-
 Lạng Sơn: 121
 "https://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/playlist.m3u8", "https://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/chunklist.m3u8", "https://stream.langsontv.vn/live/285dabcfc94f52b458688fe7f601524816e/chunklist.m3u8", "https://vietmitv.id.vn/c.php?k=1a35b98d750aaa38", "http://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/chunklist.m3u8"
 
-CCTV16: 122
-"https://cdn.qd.je/163189/cctv16"
-
-CCTV17: 123
-"http://74.91.26.218:82/live/cctv17hd.m3u8"
-
-AXN Asia Vietnam: 124
-"http://antm.dynu.net:14285/rtp/232.84.1.14:8058"
-
-CBeebies Asia Vietnam: 125
-"http://antm.dynu.net:14285/rtp/232.84.3.200:11122"
-
-CinemaWorld Vietnam: 126
-"http://antm.dynu.net:14285/rtp/232.84.1.44:8244"
-
-Cinemax Asia Vietnam: 127
-"http://antm.dynu.net:14285/rtp/232.84.1.20:8094"
-
-Da Vinci Asia Vietnam: 128
-"https://vmttv.dpdns.org/tv360?id=davinci-hd"
-
-HBO Asia: 129
-"http://antm.dynu.net:14285/rtp/232.84.1.19:8088"
-
-Lao SV TV: 130
-"https://livefta.malimarcdn.com/ftaedge00/laosvtv.stream/playlist.m3u8"
-
-Lao-Thai TV: 131
-"https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8"
-
-MNB World: 132
-"https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd"
-
-Tea TV: 133
-"https://livefta.malimarcdn.com/ftaedge00/teatv.sdp/playlist.m3u8"
-
-Uniquely Thai: 134
-"https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8"
-
-Virgin Media Three: 135
-"https://d3n2r2x6pixas4.cloudfront.net/out/v1/426d7a9e942b4f64917d66940bd3b147/index.mpd"
-
-Virgin Media Four: 136
-"https://d1o5wc5bjvzqoa.cloudfront.net/out/v1/bb744b243afb44eabcc56d002c36cafd/index.mpd"
-
-PPTV36: 137
-"http://3bb.engatetv.com:25461/hstn/line/21"
-
-MONOMAX SPORT: 138
-"http://3bb.engatetv.com:25461/hstn/line/14"
-
-Thairath TV 32: 139
-"http://3bb.engatetv.com:25461/hstn/line/17"
-
-Music Box: 140
-"https://livevlisctcdnw.seenow.vn/livesnv2/MUSICBOX/manifest.mpd", "https://vietmitv.id.vn/c.php?k=10072e0f49973690"
-
 Quảng Ninh 1: 141
 "https://cdn.baoquangninh.vn/live/285f5e4256ea38d48eebdc6175909c847fe/chunklist.m3u8", "https://tv.locket.top/tv360.m3u8?id=quangninh1", "https://vietmitv.id.vn/c.php?k=ddf5b5d5198436d3", "http://103.90.220.236/qtvlive/qnr1.m3u8"
-
-Woman: 142
-"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/WO/manifest.mpd", "https://vietmitv.id.vn/c.php?k=ac3d2c2ad13002bb"
 
 Quảng Ninh 3: 143
 "https://live.baoquangninh.vn/qtvlive/tv3live.m3u8", "https://vietmitv.id.vn/c.php?k=fd7c100888ba38a4"
@@ -430,329 +310,29 @@ Quảng Ninh 3: 143
 Quảng Ninh 2: 144
 "http://103.90.220.236/qtvlive/qnr2.m3u8"
 
-ON BiBi: 145
-"https://freem3u.xyz/api/live/play.m3u8?vid=178", "http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS"
-
-ON Sports: 146
-"https://livevlisctcdnw.seenow.vn/Live_DASHDRM2/THETHAO_HD/manifest.mpd", "http://antm.dynu.net:14285/rtp/232.84.1.208:9222"
-
-ON Sports+: 147
-"https://livevliatmcdw.seenow.vn/live/data8/HAY_TV/Live_DASHDRM/HAY_TV.mpd", "http://antm.dynu.net:14285/rtp/232.84.1.220:9294"
-
-ON Vie Dramas: 148
-"https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd", "https://freem3u.xyz/api/live/play.m3u8?vid=177"
-
-ON Vie Giải Trí: 149
-"https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd", "https://freem3u.xyz/api/live/play.m3u8?vid=180"
-
-SCTV2: 150
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv2/master.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=201"
-
 Hải Phòng 1: 151
 "https://freem3u.xyz/api/live/play.m3u8?vid=60", "https://tv.locket.top/tv360.m3u8?id=haiphong", "https://vietmitv.id.vn/c.php?k=21415ac7d0a3c4c1", "http://luuchieu.truyenhinhso.vn/media/live/92B1DFD1EC042E0358662585/index.m3u8"
-
-SCTV3: 152
-"https://vtvgolive-sctvdrm.vtvdigital.vn/bsod999cuteptgyoutuber/1234567890/manifest/sctv3/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv3"
 
 Hải Phòng 3: 153
 "https://freem3u.xyz/api/live/play.m3u8?vid=59", "https://rd.locket.top/tv360.m3u8?id=haiphong3", "https://vietmitv.id.vn/c.php?k=3c3b82728ff42de2", "http://live-hq.evgcdn.net/live/28548ca35823d41426d8b3da7ed82bdab13/chunklist.m3u8"
 
-SCTV4: 154
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv4/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv4"
-
-SCTV6: 155
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv6/master.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=232"
-
-SCTV7: 156
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv7/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv7"
-
-SCTV9: 157
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv9/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv9"
-
-SCTV11: 158
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv11/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv11"
-
-SCTV12: 159
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv12/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv12"
-
-SCTV13: 160
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv13/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv13"
-
-SCTV14: 161
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv14/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv14"
-
-SCTV16: 162
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv16/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv16"
-
-SCTV18: 163
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv18/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv18"
-
-SCTV19: 164
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv19/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv19"
-
-SCTV20: 165
-"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv20/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv20"
-
-TV360+1: 166
-"https://vmttv.dpdns.org/tv360/mpd.php?id=2554&cdn=1"
-
-TV360+2: 167
-"https://vmttv.dpdns.org/tv360/?id=tv360-2"
-
-TV360+3: 168
-"https://vmttv.dpdns.org/tv360/?id=tv360-3"
-
-TV360+4: 169
-"https://vmttv.dpdns.org/tv360/?id=tv360-4"
-
-TV360+5: 170
-"https://vmttv.dpdns.org/tv360/?id=tv360-5"
-
-TV360+6: 171
-"https://vmttv.dpdns.org/tv360/?id=tv360-6"
-
-TV360+7: 172
-"https://vmttv.dpdns.org/tv360/?id=tv360-7"
-
-TV360+8: 173
-"https://vmttv.dpdns.org/tv360/?id=tv360-8"
-
-TV360+9: 174
-"https://vmttv.dpdns.org/tv360/?id=tv360-9"
-
-TV360+10: 175
-"https://vmttv.dpdns.org/tv360/?id=tv360-10"
-
-TV360+11: 176
-"https://vmttv.dpdns.org/tv360/?id=tv360-11"
-
-TV360+12: 177
-"https://vmttv.dpdns.org/tv360/?id=tv360-12"
-
-TV360+13: 178
-"https://vmttv.dpdns.org/tv360/?id=tv360-13"
-
-Cartoon Network: 179
-"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cn.smil/manifest.mpd", "http://antm.dynu.net:14285/rtp/232.84.1.16:8070", "https://vietmitv.id.vn/c.php?k=2d82887965948678"
-
-TV360+14: 180
-"https://vmttv.dpdns.org/tv360/?id=tv360-14"
-
-TV360+15: 181
-"https://vmttv.dpdns.org/tv360/?id=tv360-15"
-
-TV360 Promo: 182
-"https://freem3u.xyz/api/live/play.m3u8?vid=9904"
-
-360 Phim Việt: 183
-"https://vmttv.dpdns.org/tv360/?id=phim-viet"
-
-360 Phim Âu Mỹ: 184
-"https://vmttv.dpdns.org/tv360/?id=phim-au-my"
-
-360 Hoạt hình: 185
-"https://vmttv.dpdns.org/tv360/?id=hoat-hinh"
-
-360 Phim Hoa Ngữ: 186
-"https://vmttv.dpdns.org/tv360/?id=360-hoa-ngu"
-
-360 Hành Động Châu Á: 187
-"https://vmttv.dpdns.org/tv360/?id=360-hanh-dong-chau-a"
-
-360 K-Drama: 188
-"https://vmttv.dpdns.org/tv360/?id=360-k-drama"
-
-360 Hài - Tình Cảm: 189
-"https://vmttv.dpdns.org/tv360/?id=360-hai-tinh-cam"
-
-360 Phim Kinh Điển: 190
-"https://vmttv.dpdns.org/tv360/?id=360-phim-kinh-dien"
-
 Phú Thọ: 191
 "https://vmttv.dpdns.org/tv360/?id=phu-tho", "https://liveh34.vtvprime.vn/hls/PHUTHOTV/index.m3u8", "https://vietmitv.id.vn/c.php?k=6f3d89a824ca63ec", "http://luuchieu.truyenhinhso.vn/media/live/CE1E70274C63655E3F35FE4E/index.m3u8"
-
-360 Anime: 192
-"https://vmttv.dpdns.org/tv360/?id=360-anime"
-
-360 Thiếu Nhi: 193
-"https://vmttv.dpdns.org/tv360/?id=360-thieu-nhi"
-
-360 Phim 4K: 194
-"https://vmttv.dpdns.org/tv360/?id=360-phim-4k"
-
-360 Mr.bean: 195
-"https://vmttv.dpdns.org/tv360/?id=360-mr-bean"
-
-360 Doraemon: 196
-"https://vmttv.dpdns.org/tv360/?id=360-doraemon"
-
-360 Sống Khỏe: 197
-"https://vmttv.dpdns.org/tv360/?id=360-song-khoe"
-
-360 C1 Châu Âu: 198
-"https://vmttv.dpdns.org/tv360/?id=360-c1-chau-au"
-
-360 C2 Châu Âu: 199
-"https://vmttv.dpdns.org/tv360/?id=360-c2-chau-au"
-
-360 C3 Châu Âu: 200
-"https://vmttv.dpdns.org/tv360/?id=360-c3-chau-au"
 
 Thái Nguyên: 201
 "https://streaming.thainguyentv.vn/hls/livestream.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=88", "https://radio.thainguyentv.vn/hls/livestream.m3u8", "https://vietmitv.id.vn/c.php?k=ae9cbe653c5ecdcf"
 
-360 Thể Thao Châu Á: 202
-"https://vmttv.dpdns.org/tv360/?id=360-the-thao-chau-a"
-
-360 Công Thức 1: 203
-"https://vmttv.dpdns.org/tv360/?id=360-cong-thuc-1"
-
-360 Bundesliga: 204
-"https://vmttv.dpdns.org/tv360/?id=360-bundesliga"
-
-360 Golf: 205
-"https://vmttv.dpdns.org/tv360/?id=360-golf"
-
-360 Tennis: 206
-"https://vmttv.dpdns.org/tv360/?id=360-tennis"
-
-VTVPrime 1: 207
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT1/manifest.mpd"
-
-VTVPrime 2: 208
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT2/manifest.mpd"
-
-VTVPrime 3: 209
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT3/manifest.mpd"
-
-VTVPrime 4: 210
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT4/manifest.mpd"
-
-VTVPrime 5: 211
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT5/manifest.mpd"
-
-VTVPrime 6: 212
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT6/manifest.mpd"
-
-VTVPrime 7: 213
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT7/manifest.mpd"
-
-VTVPrime 8: 214
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT8/manifest.mpd"
-
-VTVPrime 9: 215
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT9/manifest.mpd"
-
-VTVPrime 10: 216
-"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT10/manifest.mpd"
-
-VTVPrime 11: 217
-"https://livevliatmcdw.seenow.vn/live/data8/SKSS1/Live_DASHDRM/SKSS1.mpd"
-
-VTVPrime 12: 218
-"https://livevliatmcdw.seenow.vn/live/data8/SKSS2/Live_DASHDRM/SKSS2.mpd"
-
-VTVPrime 13: 219
-"https://livevliatmcdw.seenow.vn/live/data8/SKSS3/Live_DASHDRM/SKSS3.mpd"
-
-VTVPrime 14: 220
-"https://livevliatmcdw.seenow.vn/live/data8/SKSS4/Live_DASHDRM/SKSS4.mpd"
-
 Tuyên Quang: 221
 "https://streaming.tuyenquangtv.vn/channel/tuyenquang/playlist.m3u8", "https://vmttv.dpdns.org/tv360/?id=tuyen-quang", "https://tv.locket.top/tv360.m3u8?id=tuyenquang", "https://vietmitv.id.vn/c.php?k=e23d733e33731a34"
-
-VTVPrime 15: 222
-"https://livevliatmcdw.seenow.vn/live/data8/SKSS5/Live_DASHDRM/SKSS5.mpd"
-
-VTVPrime 16: 223
-"https://livevliatmcdw.seenow.vn/live/data8/SKSS6/Live_DASHDRM/SKSS6.mpd"
-
-VTVPrime 188: 224
-"https://qipmgzougxliv.vcdn.cloud/app/stream/master.m3u8"
-
-ON Phim Việt: 225
-"https://vmttv.dpdns.org/tv360/?id=vtvcab-2-phim-viet-hd"
-
-ON Movies: 226
-"https://freem3u.xyz/api/live/play.m3u8?vid=181"
-
-ON E Channel: 227
-"https://freem3u.xyz/api/live/play.m3u8?vid=182"
-
-ON O2TV: 228
-"https://freem3u.xyz/api/live/play.m3u8?vid=136"
-
-ON Info TV: 229
-"https://tpninosaga.duckdns.org/source/tv360.m3u8?id=189&token=NinoEra36"
-
-ON Cine: 230
-"https://freem3u.xyz/api/live/play.m3u8?vid=176"
 
 Hà Giang: 231
 "https://vtvgolive-ott4.vtvdigital.vn/live/hagiangtv/chunklist_2.m3u8"
 
-ON Style TV: 232
-"https://freem3u.xyz/api/live/play.m3u8?vid=184"
-
-ON Music: 233
-"https://freem3u.xyz/api/live/play.m3u8?vid=185"
-
-ON Football: 234
-"https://livevliatmcdw.seenow.vn/live/data8/BONGDA_HD/Live_DASHDRM/BONGDA_HD.mpd"
-
-ON Trending TV: 235
-"https://freem3u.xyz/api/live/play.m3u8?vid=186"
-
-ON Sports News: 236
-"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/THETHAO_TINTUC_HD/manifest.mpd"
-
-ON V Family: 237
-"https://freem3u.xyz/api/live/play.m3u8?vid=187"
-
-ON Kids: 238
-"https://freem3u.xyz/api/live/play.m3u8?vid=179"
-
-ON Life: 239
-"https://freem3u.xyz/api/live/play.m3u8?vid=188"
-
-ON Golf: 240
-"https://vmttv.dpdns.org/tv360/?id=vtvcab-23-golf-channel"
-
 Lào Cai: 241
 "https://live.baolaocai.vn/channel2/stream.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=71", "https://tv.locket.top/tv360.m3u8?id=laocai", "https://vietmitv.id.vn/c.php?k=511119dbcb6ec819"
 
-SCTV1: 242
-"https://vmttv.dpdns.org/VTVGo/?sctv1"
-
-SCTV5: 243
-"https://vmttv.dpdns.org/VTVGo/?sctv5"
-
-SCTV8: 244
-"https://vmttv.dpdns.org/ https://vips-livecdn.fptplay.net/live/media/event-04/hls_avc_v6/index.m3u8VTVGo/?sctv8"
-
-SCTV10: 245
-"https://vmttv.dpdns.org/VTVGo/?sctv10"
-
-SCTV15: 246
-"https://liveatmvng.vtvprime.vn/live/data8/SCTV15HD/Live_DASHDRM/SCTV15HD.mpd"
-
-SCTV17: 247
-"https://liveatmvng.vtvprime.vn/live/data8/SCTV17/Live_DASHDRM/SCTV17.mpd"
-
-SCTV21 - Việt Nam Ký Ức: 248
-"https://vmttv.dpdns.org/VTVGo/?sctv21"
-
-SCTV22: 249
-"https://liveatmvng.vtvprime.vn/live/data8/SCTV22/Live_DASHDRM/SCTV22.mpd"
-
-SCTV Phim Tổng Hợp: 250
-"https://vmttv.dpdns.org/VTVGo/?sctvphim"
-
 Lai Châu: 251
 "https://freem3u.xyz/api/live/play.m3u8?vid=68", "https://rd.locket.top/tv360.m3u8?id=laichau", "https://vietmitv.id.vn/c.php?k=b85f58799d8c267b", "http://luuchieu.truyenhinhso.vn/media/live/AF157BFA0E9FE004C61AD76E/index.m3u8"
-
-Thuần Việt: 252
-"https://tv.locket.top/tv360.m3u8?id=htv_tv"
 
 Sơn La: 261
 "https://cdn.sonlatv.vn/live/28595222e707a364251b8724717894baa46/chunklist.m3u8", "https://cdn.sonlatv.vn/live/285bfb76d0d7a3c4615b853fe7a698e150c/chunklist.m3u8", "https://tv.locket.top/tv360.m3u8?id=sonla", "https://vietmitv.id.vn/c.php?k=f2549406ab8a4ae0"
@@ -801,69 +381,6 @@ Lâm Đồng 2: 492
 
 Lâm Đồng 3: 493
 "https://rd.locket.top/tv360.m3u8?id=lamdong3"
-
-VOV Giao thông Hà Nội: 500
-"https://str.vov.gov.vn/vovlive/vovGTHN.sdp_aac/chunklist_w601606653.m3u8"
-
-VOV1: 501
-"https://tg030gr4nhct1gwzdrcbqgrhdqmmbqi1g153ppt3zgmusp75nh7uq.100ycdn.com/audio-lss.vov.vn/live/vov1.m3u8"
-
-VOV2: 502
-"https://tg030gr4nhct1gwzdrcbqgrhdqmmbqi1g153ppt3zgmusp75nh7uq.100ycdn.com/audio-lss.vov.vn/live/vov2.m3u8"
-
-VOV3: 503
-"https://tg030gr4nhct1gwzdrcbqgrhdqmmbqi1g153ppt3zgmusp75nh7uq.100ycdn.com/audio-lss.vov.vn/live/vov3.m3u8"
-
-VOV4 Tây Nguyên: 504
-"https://str.vov.gov.vn/vovlive/vov4.TayNguyen.sdp_aac/chunklist_w762538826.m3u8"
-
-VOV5: 505
-"https://str.vov.gov.vn/vovlive/vov5.sdp_aac/playlist.m3u8"
-
-VOV Giao thông Hồ Chí Minh: 506
-"https://str.vov.gov.vn/vovlive/vovGTHCM.sdp_aac/chunklist_w1213978008.m3u8"
-
-VOH FM 99.9Mhz: 507
-"https://freem3u.xyz/api/live/play.m3u8?vid=10037"
-
-VOH FM 95.6Mhz: 508
-"https://freem3u.xyz/api/live/play.m3u8?vid=10039"
-
-VOH FM 87.7Mhz: 509
-"https://freem3u.xyz/api/live/play.m3u8?vid=10038"
-
-VOH AM 610Khz: 510
-"https://freem3u.xyz/api/live/play.m3u8?vid=10036"
-
-VOH FM 92 - 92.5 MHz: 511
-"https://freem3u.xyz/api/live/play.m3u8?vid=10040"
-
-4 Mhz: 512
-"https://tv.angiangtv.vn/live/kgaudio/kgaudio.m3u8"
-
-M Radio Việt Nam: 513
-"https://stream.zeno.fm/4q7y9hvkp2zuv"
-
-Cải Lương Việt Nam: 514
-"https://stream.zeno.fm/0trm6wrnga0uv"
-
-Radio Nhạc Vàng Xưa: 515
-"https://stream.zeno.fm/x2z45v7d84zuv"
-
-Radio DJ: 516
-"https://stream.zeno.fm/ehbutdfccm0uv"
-
-Radio Phật Giáo: 517
-"https://stream.zeno.fm/8456uy0bcm0uv"
-
-Radio Nhạc Dân Ca: 518
-"https://stream.zeno.fm/a2dbs2tq1p8uv"
-
-Heart FM UK: 519
-"https://media-ssl.musicradio.com/HeartUK"
-
-Capital Radio UK: 520
-"https://media-ssl.musicradio.com/CapitalUK"
 
 Đồng Nai 1: 601
 "https://luuchieu.truyenhinhso.vn/media/live/6910E4E4CB9096DAFF1E917C/index.m3u8", "https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=53", "https://tv.locket.top/tv360.m3u8?id=dongnai1", "https://vietmitv.id.vn/c.php?k=0f49cdc676518c2a", "http://118.107.85.5:1935/radio/dongnai_aac/playlist.m3u8"
@@ -955,452 +472,935 @@ Hưng Yên: 891
 Bắc Ninh: 991
 "https://vmttv.dpdns.org/tv360/?id=bac-ninh", "https://live.mediatech.vn/live/285acd5e43b501e4c21b0af4e55810625c8/chunklist.m3u8", "https://liveh34.vtvprime.vn/hls/BACGIANGTV/index.m3u8", "https://vietmitv.id.vn/c.php?k=181a3bd1e51bc951", "http://live-hq.evgcdn.net/live/285f5f227e988ab4445a2138091d3d62e8d/chunklist.m3u8"
 
-Đèn Âm Hồn: Người Con Gái Nam Xương: 10000
-"https://s6.kkphimplayer6.com/20250811/miyJKDrj/3500kb/hls/index.m3u8"
-
-Làm Giàu Với Ma (Betting With Ghost): 10001
-"https://s6.kkphimplayer6.com/20250814/7EdgqAni/3500kb/hls/index.m3u8"
-
-Doraemon Movie 44: Nobita và cuộc phiêu lưu vào thế giới trong tranh (bản lồng tiếng): 10002
-"https://s6.kkphimplayer6.com/20250827/JfkCJsGc/3500kb/hls/index.m3u8"
-
-Ngày Xưa Có Một Chuyện Tình: 10003
-"https://s6.kkphimplayer6.com/20250901/w8LN0LND/3500kb/hls/index.m3u8"
-
-Bộ Tứ Báo Thủ: 10004
-"https://s6.kkphimplayer6.com/20250901/2RZvePPZ/3500kb/hls/index.m3u8"
-
-Mưa Trên Cánh Bướm: 10005
-"https://s6.kkphimplayer6.com/20250918/48nrktLm/3500kb/hls/index.m3u8"
-
-Thám Tử Kiên: Kỳ Án Không Đầu: 10006
-"https://s6.kkphimplayer6.com/20251010/86AEDncn/3500kb/hls/index.m3u8"
-
-Mưa Đỏ: 10007
-"https://s6.kkphimplayer6.com/20251118/obSmOjv7/3500kb/hls/index.m3u8"
-
-Conan Movie 28 - Dư Ảnh Của Độc Nhãn: 10008
-"https://vodcdn.fptplay.net/POVOD/encoded/2025/12/28/thamtulungdanhconanduanhcuadocnhan-detectiveconanoneeyedflashback-2025-dolby-mav-bb8d776e6f35fe41/H264/stream.mpd?st=8PSyksBMiL_tvRpq4B3-eg&expires=1767859023"
-
-Mang Mẹ Đi Bỏ: 10009
-"https://s6.kkphimplayer6.com/20251214/2ASHLy8K/3500kb/hls/index.m3u8"
-
-Trái Tim Què Quặt: 10010
-"https://s6.kkphimplayer6.com/20251228/0HQf0tP2/3500kb/hls/index.m3u8"
-
-Làm Giàu Với Ma Phần 2: Cuộc Chiến Hột Xoàn: 10011
-"https://s6.kkphimplayer6.com/20260101/4Hxke0cC/index.m3u8"
-
-Quỷ Nhập Tràng: 10012
-"https://s6.kkphimplayer6.com/20260129/HDz8Fu0F/3500kb/hls/index.m3u8"
-
-Tử Chiến Trên Không: 10013
-"https://rumble.com/hls-vod/72x1ns/playlist.m3u8"
-
-Hùng Long Phong Bá Phần 4 - Tập 1: 10014
-"https://rumble.com/hls-vod/73gr0i/playlist.m3u8"
-
-Hùng Long Phong Bá Phần 4 - Tập 2: 10015
-"https://rumble.com/hls-vod/73k35o/playlist.m3u8"
-
-Hùng Long Phong Bá Phần 4 - Tập 3: 10016
-"https://rumble.com/hls-vod/73os1q/playlist.m3u8"
-
-Hùng Long Phong Bá Phần 4 - Tập 4: 10017
-"https://rumble.com/hls-vod/73s4u6/playlist.m3u8"
-
-Hùng Long Phong Bá Phần 4 - Tập 5: 10018
-"https://rumble.com/hls-vod/73txdq/playlist.m3u8"
-
-Hùng Long Phong Bá Phần 4 - Tập Cuối: 10019
-"https://rumble.com/hls-vod/73vrdu/playlist.m3u8"
-
-Thế Hệ Kỳ Tích: 10020
-"https://rumble.com/hls-vod/745t9a/playlist.m3u8"
-
-Tay Anh Giữ Một Vì Sao: 10021
-"https://s6.kkphimplayer6.com/20260101/CqU7YVpt/3500kb/hls/index.m3u8"
-
-Truy Tìm Long Diên Hương: 10022
-"https://rumble.com/hls-vod/74h9mw/playlist.m3u8"
-
-Út Lan: Oán Linh Giữ Của: 10023
-"https://s6.kkphimplayer6.com/20260320/I7klQsjJ/3500kb/hls/index.m3u8"
-
-Khế Ước Bán Dâu: 10024
-"https://s6.kkphimplayer6.com/20260118/tdyKqxYZ/3500kb/hls/index.m3u8"
-
-Thiên Đường Máu: 10025
-"https://s6.kkphimplayer6.com/20260320/02bq9QLy/3500kb/hls/index.m3u8"
-
-Cục Vàng Của Ngoại: 10026
-"https://s6.kkphimplayer6.com/20260403/6UwV8LAv/3500kb/hls/index.m3u8"
-
-Nhà Mình Đi Thôi: 10027
-"https://vip.opstream90.com/20260502/30774_da58e2e4/3000k/hls/mixed.m3u8"
-
-Cuốc Xe Âm Phủ - Tập 1: 10028
-"https://v7.kkphimplayer7.com/20260502/89qXv3Fa/3500kb/hls/index.m3u8"
-
-Cuốc Xe Âm Phủ - Tập 2: 10029
-"https://v7.kkphimplayer7.com/20260503/Lp2p18eb/3500kb/hls/index.m3u8"
-
-Cuốc Xe Âm Phủ - Tập 3: 10030
-"https://v7.kkphimplayer7.com/20260504/9JB48ezG/3500kb/hls/index.m3u8"
-
-Cuốc Xe Âm Phủ - Tập 4: 10031
-"https://v7.kkphimplayer7.com/20260504/xNE4czZl/3500kb/hls/index.m3u8"
-
-Cuốc Xe Âm Phủ - Tập Cuối: 10032
-"https://v7.kkphimplayer7.com/20260505/6REaXK8f/3500kb/hls/index.m3u8"
-
-Nhà Hai Chủ: 10033
-"https://v7.kkphimplayer7.com/20260505/YnFXHB6A/3500kb/hls/index.m3u8"
-
-Thỏ Ơi: 10034
-"https://v7.kkphimplayer7.com/20260531/mazEQT6f/3500kb/hls/index.m3u8"
-
-Hoàng Tử Quỷ: 10035
-"https://v7.kkphimplayer7.com/20260615/qtiKqvFo/3500kb/hls/index.m3u8"
-
-Báu Vật Trời Cho: 10036
-"https://v7.kkphimplayer7.com/20260617/QgEs8NDH/index.m3u8"
-
-Cưới Vợ Cho Cha: 10037
-"https://v7.kkphimplayer7.com/20260711/ATJuS0IV/3500kb/hls/index.m3u8"
-
-Tài: 10038
-"https://v7.kkphimplayer7.com/20260729/UgOYpPkC/3500kb/hls/index.m3u8"
-
-Quỷ Nhập Tràng 2: 10039
-"https://v7.kkphimplayer7.com/20260820/QT327Pkh/3500kb/hls/index.m3u8"
-
-Anh Hùng: 10040
-"https://v7.kkphimplayer7.com/20260821/1tcAZTSo/3500kb/hls/index.m3u8"
-
-Con Kể Ba Nghe: 10041
-"https://v7.kkphimplayer7.com/20260827/WX44Nosv/3500kb/hls/index.m3u8"
-
-Doraemon Movie 45: Nobita và lâu đài dưới đáy biển phiên bản mới (Vietsub): 10042
-"https://v7.kkphimplayer7.com/20260828/lfE5hjEB/3500kb/hls/index.m3u8"
-
-Doraemon Movie 45: Nobita và lâu đài dưới đáy biển phiên bản mới (lồng tiếng): 10043
-"https://rumble.com/hls-vod/NWyYlI26oZ0/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 1: 10044
-"https://rumble.com/hls-vod/72av32/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 2: 10045
-"https://rumble.com/hls-vod/72nhy6/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 3: 10046
-"https://rumble.com/hls-vod/73bg84/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 4: 10047
-"https://rumble.com/hls-vod/73gpe4/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 5: 10048
-"https://rumble.com/hls-vod/73uq6q/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 6: 10049
-"https://vip.opstream90.com/20260219/25424_5534491f/3000k/hls/mixed.m3u8"
-
-Oshi No Ko Phần 3 - Tập 7: 10050
-"https://rumble.com/hls-vod/74da00/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 8: 10051
-"https://s6.kkphimplayer6.com/20260306/za4nlnWl/index.m3u8"
-
-Oshi No Ko Phần 3 - Tập 9: 10052
-"https://s6.kkphimplayer6.com/20260312/kzmqZ1YJ/index.m3u8"
-
-Oshi No Ko Phần 3 - Tập 10: 10053
-"https://rumble.com/hls-vod/757w6u/playlist.m3u8"
-
-Oshi No Ko Phần 3 - Tập 11: 10054
-"https://rumble.com/hls-vod/75uhgc/playlist.m3u8"
-
-Mùi Phở: 10055
-"https://v7.kkphimplayer7.com/20260901/EHFkQ2Wy/3500kb/hls/index.m3u8"
-
-Hẹn Em Ngày Nhật Thực: 10056
-"https://v7.kkphimplayer7.com/20260910/Y3IBebUU/index.m3u8"
-
-Conan Movie 29: Thiên thần sa ngã trên sa lộ (Vietsub): 10057
-"https://v7.kkphimplayer7.com/20260718/iH6o7Ll4/3500kb/hls/index.m3u8"
-
-Song Hỷ Lâm Nguy: 10058
-"https://a.kvp726.com/20260919/pV94M4PR/3500kb/hls/index.m3u8"
-
-Ma Xó: 10059
-"https://rumble.com/hls-vod/lDgA-kgokls/playlist.m3u8"
-
-Phá Đám: Sinh Nhật Mẹ: 10060
+Phá Đám: Sinh Nhật Mẹ: 1000
 "https://rumble.com/hls-vod/I43eXt8DNJE/playlist.m3u8"
 
-Bẫy Tiền: Cú Lừa Tiền Tỉ: 10061
+Bẫy Tiền: Cú Lừa Tiền Tỉ: 1001
 "https://a.kvp726.com/20261013/cbcYptZk/3500kb/hls/index.m3u8"
 
-Quỷ Bắt Hồn: 10062
+Quỷ Bắt Hồn: 1002
 "https://a.kvp726.com/20261026/2clev3ZX/3500kb/hls/index.m3u8"
 
-Dưới Đáy Hồ: 10063
+Dưới Đáy Hồ: 1003
 "https://a.kvp726.com/20261030/PhvUF3XB/3500kb/hls/index.m3u8"
 
-Phí Phông: Quỷ Máu Rừng Thiêng: 10064
+Phí Phông: Quỷ Máu Rừng Thiêng: 1004
 "https://rumble.com/hls-vod/h15TO_BzvGk/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 1: 10065
+Kế Hoạch CM12 - Tập 1: 1005
 "https://rumble.com/hls-vod/rYCXyz8f0fw/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 2: 10066
+Kế Hoạch CM12 - Tập 2: 1006
 "https://rumble.com/hls-vod/6AwEiNEKeWM/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 3: 10067
+Kế Hoạch CM12 - Tập 3: 1007
 "https://rumble.com/hls-vod/aZ6ODFgg1L8/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 4: 10068
+Kế Hoạch CM12 - Tập 4: 1008
 "https://rumble.com/hls-vod/qlkfAggBdjU/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 5: 10069
+Kế Hoạch CM12 - Tập 5: 1009
 "https://rumble.com/hls-vod/e0xUqB9VbOA/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 6: 10070
+Kế Hoạch CM12 - Tập 6: 1010
 "https://rumble.com/hls-vod/5PO3pzUXLOQ/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 7: 10071
+Kế Hoạch CM12 - Tập 7: 1011
 "https://rumble.com/hls-vod/W2OYTbQygag/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 8: 10072
+Kế Hoạch CM12 - Tập 8: 1012
 "https://rumble.com/hls-vod/sCHY3k5K0LI/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 9: 10073
+Kế Hoạch CM12 - Tập 9: 1013
 "https://rumble.com/hls-vod/9vEQSm64sgk/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 10: 10074
+Kế Hoạch CM12 - Tập 10: 1014
 "https://rumble.com/hls-vod/28UlFRwWjmM/playlist.m3u8"
 
-Kế Hoạch CM12 - Tập 11: 10075
+Kế Hoạch CM12 - Tập 11: 1015
 "https://rumble.com/hls-vod/OEqjG2A9If8/playlist.m3u8"
 
-BLV Aqua: 20000
+TVB Việt Nam: 1016
+"https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist/amg01868-tvbusa-tvbvietnam-tvbanywhereus/playlist.m3u8", "https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist1080p.m3u8", "https://vietmitv.id.vn/c.php?k=d74aaa4f786b5bdd"
+
+Warner TV: 1017
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/wtv.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=4ca975e3f36e62da"
+
+HBO: 1018
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/hbo.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=3c4cad247ce7930e"
+
+Cinema World: 1019
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cinemaworld.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=c7a89ecc1f374ebd"
+
+AXN: 1020
+"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/axn.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=db2daafba2309090"
+
+Cinemax: 1021
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/max.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=0731e43022e08ee6"
+
+Cartoon Network: 1022
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cn.smil/manifest.mpd", "http://antm.dynu.net:14285/rtp/232.84.1.16:8070", "https://vietmitv.id.vn/c.php?k=2d82887965948678"
+
+Cartoonito: 1023
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/boomerang.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=4109f0afeee3b13e"
+
+BBC Cbeebies: 1024
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/cbb.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=ffaea8bbbc80e5d1"
+
+Dmax: 1025
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dmax.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=77ffbc693fe14757"
+
+Dreamworks: 1026
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dreamwork.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=f414da01e8561c8d"
+
+Da Vinci: 1027
+"https://vmttv.dpdns.org/tv360/?id=davinci-hd", "https://vietmitv.id.vn/c.php?k=c19044745a64a5ee"
+
+Kix: 1028
+"https://freem3u.xyz/api/live/play.m3u8?vid=9901", "https://vietmitv.id.vn/c.php?k=8c1b5b25688d8d9e"
+
+Animal Planet: 1029
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ap.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=35f2ef088ed1cacd"
+
+Outdoor Channel: 1030
+"https://freem3u.xyz/api/live/play.m3u8?vid=216", "https://vietmitv.id.vn/c.php?k=485917ec93fdc8d8"
+
+CNA: 1031
+"https://freem3u.xyz/api/live/play.m3u8?vid=112", "https://vietmitv.id.vn/c.php?k=3a77f0f806076a5d"
+
+TV5Monde: 1032
+"https://freem3u.xyz/api/live/play.m3u8?vid=9852", "https://vietmitv.id.vn/c.php?k=6b6e864dfe83b668"
+
+Discovery: 1033
+"https://s7770.cdn.mytvnet.vn/pkg20/live_dzones/dsc.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=f545f13c6c471262"
+
+Travel Living Channel: 1034
+"https://vietmitv.id.vn/c.php?k=001d4a1db347eec7"
+
+Discovery Asia: 1035
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/dscasia.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=ce2563d5583226ac"
+
+Fashion TV: 1036
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/ftv.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=9bcd1e8c8dddb6fc"
+
+KBS World: 1037
+"https://freem3u.xyz/api/live/play.m3u8?vid=213", "https://vietmitv.id.vn/c.php?k=eba1bd651982fe37"
+
+NHK World Japan: 1038
+"https://vietmitv.id.vn/c.php?k=459fa879a78f5f1b"
+
+NHK Premium: 1039
+"https://vietmitv.id.vn/c.php?k=89690006e90b3cb7"
+
+France 24: 1040
+"https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8", "https://vietmitv.id.vn/c.php?k=ac59009639afde25"
+
+CNBC: 1041
+"https://freem3u.xyz/api/live/play.m3u8?vid=9855", "https://vietmitv.id.vn/c.php?k=bab108f5c80ca0c8"
+
+DW: 1042
+"https://freem3u.xyz/api/live/play.m3u8?vid=109", "https://vietmitv.id.vn/c.php?k=f812e3b5d573d3fa"
+
+CNN: 1043
+"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/cnn.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=2e600fe1b0f6c1d9"
+
+Arirang: 1044
+"https://freem3u.xyz/api/live/play.m3u8?vid=111", "https://vietmitv.id.vn/c.php?k=6fcdb8965644bc59"
+
+Bloomberg: 1045
+"https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/bloomberg.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=30f7ef37e421bd57"
+
+BBC Lifestyle: 1046
+"https://s7770.cdn.mytvnet.vn/pkg20/live_dzones/bbclifestyle.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=410c20cc2c137b6e"
+
+BBC World News: 1047
+"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/bbcworldnews.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=9233e360b3f3d067"
+
+BBC Earth: 1048
+"https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/bbcearth.smil/manifest.mpd", "https://vietmitv.id.vn/c.php?k=5cfc3ba9b1f37afa"
+
+Asian Food Network: 1049
+"https://freem3u.xyz/api/live/play.m3u8?vid=215", "https://vietmitv.id.vn/c.php?k=360b816244450710"
+
+BabyTV: 1050
+"http://line.watchtivo-8k.com:80/play/live.php?mac=00:1A:79:3F:0C:96&stream=960054&extension=ts&play_token=qpvBSWKfyz"
+
+CGTN: 1051
+"https://english-livebkali.cgtn.com/live/encgtn_0.m3u8"
+
+CGTN Documentary: 1052
+"https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8"
+
+NHK World: 1053
+"https://freem3u.xyz/api/live/play.m3u8?vid=106"
+
+Al Jazeera English: 1054
+"https://live-hls-web-aje-gcp.thehlive.com/AJE/01.m3u8"
+
+History: 1055
+"https://freem3u.xyz/api/live/play.m3u8?vid=9856"
+
+ABC Australia: 1056
+"https://s935.cdn.mytvnet.vn/pkg20/live_dzones/aplus.smil/manifest.mpd"
+
+TLC: 1057
+"https://s129135.cdn.mytvnet.vn/pkg20/live_dzones/tlc.smil/manifest.mpd"
+
+Filmbox: 1058
+"http://line.watchtivo-8k.com:80/play/live.php?mac=00:1A:79:3F:0C:96&stream=1084668&extension=ts&play_token=onuPSPIV6o"
+
+HGTV: 1059
+"https://liveh34.vtvprime.vn/hls/HGTV/03.m3u8"
+
+BLV Aqua: 1060
 "https://live05.msdht.app/live/18812304.m3u8", "https://live05.miekgo.app/live/18812304.m3u8", "https://live05.meung.app/live/18812304.flv"
 
-BLV Bí Đao: 20001
+BLV Bí Đao: 1061
 "https://live05.msdht.app/live/99121525.m3u8", "https://live05.miekgo.app/live/99121525.m3u8", "https://live05.meung.app/live/99121525.flv"
 
-BLV Casting: 20002
+BLV Casting: 1062
 "https://live05.msdht.app/live/84753337.m3u8"
 
-BLV Coca: 20003
+BLV Coca: 1063
 "https://live05.msdht.app/live/24561735.m3u8", "https://live05.miekgo.app/live/24561735.m3u8"
 
-BLV Cozy: 20004
+BLV Cozy: 1064
 "https://live05.msdht.app/live/87379114.m3u8", "https://live05.miekgo.app/live/87379114.m3u8", "https://live05.meung.app/live/87379114.flv"
 
-BLV C2: 20005
+BLV C2: 1065
 "https://live05.msdht.app/live/08552895.m3u8", "https://live05.miekgo.app/live/08552895.m3u8", "https://live05.meung.app/live/08552895.flv"
 
-BLV Dr Thanh: 20006
+BLV Dr Thanh: 1066
 "https://live05.msdht.app/live/79665343.m3u8", "https://live05.miekgo.app/live/79665343.m3u8", "https://live05.meung.app/live/79665343.flv"
 
-BLV Fanta: 20007
+BLV Fanta: 1067
 "https://live05.msdht.app/live/71426314.m3u8", "https://live05.miekgo.app/live/71426314.m3u8", "https://live05.meung.app/live/71426314.flv"
 
-BLV Già Làng: 20008
+BLV Già Làng: 1068
 "https://live05.msdht.app/live/14830711.m3u8", "https://live05.miekgo.app/live/14830711.m3u8", "https://live05.meung.app/live/14830711.flv"
 
-BLV Hổ Vằn: 20009
+BLV Hổ Vằn: 1069
 "https://live05.msdht.app/live/07428422.m3u8", "https://live05.miekgo.app/live/07428422.m3u8", "https://live05.meung.app/live/07428422.flv"
 
-BLV Không Độ: 20010
+BLV Không Độ: 1070
 "https://live05.msdht.app/live/41943555.m3u8", "https://live05.miekgo.app/live/41943555.m3u8", "https://live05.meung.app/live/41943555.flv"
 
-BLV Lavie: 20011
+BLV Lavie: 1071
 "https://live05.msdht.app/live/75748097.m3u8", "https://live05.miekgo.app/live/75748097.m3u8", "https://live05.meung.app/live/75748097.flv"
 
-BLV Monster: 20012
+BLV Monster: 1072
 "https://live05.msdht.app/live/75915087.m3u8", "https://live05.miekgo.app/live/75915087.m3u8", "https://live05.meung.app/live/75915087.flv"
 
-BLV Mountain Dew: 20013
+BLV Mountain Dew: 1073
 "https://live05.msdht.app/live/87547578.m3u8", "https://live05.miekgo.app/live/87547578.m3u8", "https://live05.meung.app/live/87547578.flv"
 
-BLV Ôlong: 20014
+BLV Ôlong: 1074
 "https://live05.msdht.app/live/97312754.m3u8", "https://live05.miekgo.app/live/97312754.m3u8", "https://live05.meung.app/live/97312754.flv"
 
-BLV Pepsi: 20015
+BLV Pepsi: 1075
 "https://live05.msdht.app/live/43612277.m3u8", "https://live05.miekgo.app/live/43612277.m3u8", "https://live05.meung.app/live/43612277.flv"
 
-BLV Pocari: 20016
+BLV Pocari: 1076
 "https://live05.msdht.app/live/19919577.m3u8", "https://live05.miekgo.app/live/19919577.m3u8", "https://live05.meung.app/live/19919577.flv"
 
-BLV Redbull: 20017
+BLV Redbull: 1077
 "https://live05.msdht.app/live/68848594.m3u8", "https://live05.miekgo.app/live/68848594.m3u8", "https://live05.meung.app/live/68848594.flv"
 
-BLV Revive: 20018
+BLV Revive: 1078
 "https://live05.msdht.app/live/33982309.m3u8", "https://live05.miekgo.app/live/33982309.m3u8", "https://live05.meung.app/live/33982309.flv"
 
-BLV Rockstar: 20019
+BLV Rockstar: 1079
 "https://live05.msdht.app/live/82054853.m3u8", "https://live05.miekgo.app/live/82054853.m3u8", "https://live05.meung.app/live/82054853.flv"
 
-BLV Rồng Đỏ: 20020
+BLV Rồng Đỏ: 1080
 "https://live05.msdht.app/live/88508431.m3u8", "https://live05.miekgo.app/live/88508431.m3u8", "https://live05.meung.app/live/88508431.flv"
 
-BLV Samurai: 20021
+BLV Samurai: 1081
 "https://live05.msdht.app/live/07808742.m3u8", "https://live05.miekgo.app/live/07808742.m3u8", "https://live05.meung.app/live/07808742.flv"
 
-BLV Soda: 20022
+BLV Soda: 1082
 "https://live05.msdht.app/live/02456966.m3u8", "https://live05.miekgo.app/live/02456966.m3u8", "https://live05.meung.app/live/02456966.flv"
 
-BLV Sprite: 20023
+BLV Sprite: 1083
 "https://live05.msdht.app/live/90725470.m3u8", "https://live05.miekgo.app/live/90725470.m3u8", "https://live05.meung.app/live/90725470.flv"
 
-BLV Sting: 20024
+BLV Sting: 1084
 "https://live05.msdht.app/live/14707124.m3u8", "https://live05.miekgo.app/live/14707124.m3u8", "https://live05.meung.app/live/14707124.flv"
 
-BLV 247: 20025
+BLV 247: 1085
 "https://live05.msdht.app/live/90865415.m3u8", "https://live05.miekgo.app/live/90865415.m3u8", "https://live05.meung.app/live/90865415.flv"
 
-BLV 7up: 20026
+BLV 7up: 1086
 "https://live05.msdht.app/live/78905744.m3u8", "https://live05.miekgo.app/live/78905744.m3u8", "https://live05.meung.app/live/78905744.flv"
 
-BLV Warrior: 20027
+VOV1: 1087
+"https://tg030gr4nhct1gwzdrcbqgrhdqmmbqi1g153ppt3zgmusp75nh7uq.100ycdn.com/audio-lss.vov.vn/live/vov1.m3u8"
+
+VOV2: 1088
+"https://tg030gr4nhct1gwzdrcbqgrhdqmmbqi1g153ppt3zgmusp75nh7uq.100ycdn.com/audio-lss.vov.vn/live/vov2.m3u8"
+
+VOV3: 1089
+"https://tg030gr4nhct1gwzdrcbqgrhdqmmbqi1g153ppt3zgmusp75nh7uq.100ycdn.com/audio-lss.vov.vn/live/vov3.m3u8"
+
+VOV4 Tây Nguyên: 1090
+"https://str.vov.gov.vn/vovlive/vov4.TayNguyen.sdp_aac/chunklist_w762538826.m3u8"
+
+VOV5: 1091
+"https://str.vov.gov.vn/vovlive/vov5.sdp_aac/playlist.m3u8"
+
+VOV Giao thông Hồ Chí Minh: 1092
+"https://str.vov.gov.vn/vovlive/vovGTHCM.sdp_aac/chunklist_w1213978008.m3u8"
+
+VOH FM 99.9Mhz: 1093
+"https://freem3u.xyz/api/live/play.m3u8?vid=10037"
+
+VOH FM 95.6Mhz: 1094
+"https://freem3u.xyz/api/live/play.m3u8?vid=10039"
+
+VOH FM 87.7Mhz: 1095
+"https://freem3u.xyz/api/live/play.m3u8?vid=10038"
+
+VOH AM 610Khz: 1096
+"https://freem3u.xyz/api/live/play.m3u8?vid=10036"
+
+VOH FM 92 - 92.5 MHz: 1097
+"https://freem3u.xyz/api/live/play.m3u8?vid=10040"
+
+4 Mhz: 1098
+"https://tv.angiangtv.vn/live/kgaudio/kgaudio.m3u8"
+
+M Radio Việt Nam: 1099
+"https://stream.zeno.fm/4q7y9hvkp2zuv"
+
+Cải Lương Việt Nam: 1100
+"https://stream.zeno.fm/0trm6wrnga0uv"
+
+Radio Nhạc Vàng Xưa: 1101
+"https://stream.zeno.fm/x2z45v7d84zuv"
+
+Radio DJ: 1102
+"https://stream.zeno.fm/ehbutdfccm0uv"
+
+Radio Phật Giáo: 1103
+"https://stream.zeno.fm/8456uy0bcm0uv"
+
+Radio Nhạc Dân Ca: 1104
+"https://stream.zeno.fm/a2dbs2tq1p8uv"
+
+CJB SBS: 1105
+"http://1.222.207.80:1935/live/cjbtv/playlist.m3u8"
+
+JTV SBS: 1106
+"http://61.85.197.53:1935/jtv_live/myStream/chunklist_w1542137203.m3u8"
+
+G1 SBS: 1107
+"http://61.82.49.4:1935/live/_definst_/tv.stream/playlist.m3u8"
+
+MBC: 1108
+"https://ns1.tjmbc.co.kr/live/myStream.sdp/chunklist_w1392208922.m3u8"
+
+MBC Chuncheon: 1109
+"https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8"
+
+MBC Chungbuk: 1110
+"http://211.33.246.4:32954/cj_live/myStream.sdp/playlist.m3u8"
+
+MBC Daegu: 1111
+"https://5ee1ec6f32118.streamlock.net/live/livetv/playlist.m3u8"
+
+MBC Jeju: 1112
+"https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8"
+
+MBC Mokpo: 1113
+"http://vod.mpmbc.co.kr:1935/live/encoder-tv/playlist.m3u8"
+
+MBC Yeosu: 1114
+"https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8"
+
+EBS1: 1115
+"https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8"
+
+EBS2: 1116
+"https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8"
+
+EBS E: 1117
+"https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8"
+
+EBS Kids: 1118
+"https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8"
+
+EBS+1: 1119
+"https://ebsonair.ebs.co.kr/plus1familypc/familypc1m/playlist.m3u8"
+
+EBS+2: 1120
+"https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/playlist.m3u8"
+
+TV Chosun: 1121
+"http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8"
+
+TV Chosun 2: 1122
+"http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8"
+
+TVN: 1123
+"http://onair2.cdn.tvchosun.com/origin2/_definst_/tvchosun_s3/playlist.m3u8"
+
+CCTV1: 1124
+"http://74.91.26.218:82/live/cctv1hd.m3u8"
+
+CCTV2: 1125
+"http://74.91.26.218:82/live/cctv2hd.m3u8"
+
+CCTV3: 1126
+"http://74.91.26.218:82/live/cctv3hd.m3u8"
+
+CCTV4: 1127
+"http://74.91.26.218:82/live/cctv4hd.m3u8"
+
+CCTV5: 1128
+"https://cdn.qd.je/163189/cctv5"
+
+CCTV5+: 1129
+"https://cdn.qd.je/163189/cctv5p"
+
+CCTV6: 1130
+"http://74.91.26.218:82/live/cctv6hd.m3u8"
+
+CCTV7: 1131
+"http://74.91.26.218:82/live/cctv7hd.m3u8"
+
+CCTV8: 1132
+"http://74.91.26.218:82/live/cctv8hd.m3u8"
+
+CCTV9: 1133
+"http://74.91.26.218:82/live/cctv9hd.m3u8"
+
+CCTV10: 1134
+"http://74.91.26.218:82/live/cctv10hd.m3u8"
+
+CCTV11: 1135
+"http://74.91.26.218:82/live/cctv11hd.m3u8"
+
+CCTV12: 1136
+"http://74.91.26.218:82/live/cctv12hd.m3u8"
+
+CCTV13: 1137
+"http://74.91.26.218:82/live/cctv13hd.m3u8"
+
+CCTV14: 1138
+"http://74.91.26.218:82/live/cctv14hd.m3u8"
+
+CCTV15: 1139
+"http://74.91.26.218:82/live/cctv15hd.m3u8"
+
+CCTV16: 1140
+"https://cdn.qd.je/163189/cctv16"
+
+CCTV17: 1141
+"http://74.91.26.218:82/live/cctv17hd.m3u8"
+
+Box Movie 1: 1142
+"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/BM1/manifest.mpd", "https://vietmitv.id.vn/c.php?k=e93b6733a0d9cdda"
+
+Hollywood Classics: 1143
+"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/HC/manifest.mpd", "https://vietmitv.id.vn/c.php?k=f9468f255349605e"
+
+Box Hits: 1144
+"https://livevlisctcdnw.seenow.vn/mean/BOXHIT/manifest.mpd", "https://vietmitv.id.vn/c.php?k=d84f51c339b7b56b"
+
+Music Box: 1145
+"https://livevlisctcdnw.seenow.vn/livesnv2/MUSICBOX/manifest.mpd", "https://vietmitv.id.vn/c.php?k=10072e0f49973690"
+
+Woman: 1146
+"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/WO/manifest.mpd", "https://vietmitv.id.vn/c.php?k=ac3d2c2ad13002bb"
+
+AXN Asia Vietnam: 1147
+"http://antm.dynu.net:14285/rtp/232.84.1.14:8058"
+
+CBeebies Asia Vietnam: 1148
+"http://antm.dynu.net:14285/rtp/232.84.3.200:11122"
+
+CinemaWorld Vietnam: 1149
+"http://antm.dynu.net:14285/rtp/232.84.1.44:8244"
+
+Cinemax Asia Vietnam: 1150
+"http://antm.dynu.net:14285/rtp/232.84.1.20:8094"
+
+Da Vinci Asia Vietnam: 1151
+"https://vmttv.dpdns.org/tv360?id=davinci-hd"
+
+HBO Asia: 1152
+"http://antm.dynu.net:14285/rtp/232.84.1.19:8088"
+
+Lao SV TV: 1153
+"https://livefta.malimarcdn.com/ftaedge00/laosvtv.stream/playlist.m3u8"
+
+Lao-Thai TV: 1154
+"https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8"
+
+MNB World: 1155
+"https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd"
+
+ON BiBi: 1156
+"https://freem3u.xyz/api/live/play.m3u8?vid=178", "http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS"
+
+ON Sports: 1157
+"https://livevlisctcdnw.seenow.vn/Live_DASHDRM2/THETHAO_HD/manifest.mpd", "http://antm.dynu.net:14285/rtp/232.84.1.208:9222"
+
+ON Sports+: 1158
+"https://livevliatmcdw.seenow.vn/live/data8/HAY_TV/Live_DASHDRM/HAY_TV.mpd", "http://antm.dynu.net:14285/rtp/232.84.1.220:9294"
+
+ON Vie Dramas: 1159
+"https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd", "https://freem3u.xyz/api/live/play.m3u8?vid=177"
+
+ON Vie Giải Trí: 1160
+"https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd", "https://freem3u.xyz/api/live/play.m3u8?vid=180"
+
+SCTV2: 1161
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv2/master.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=201"
+
+SCTV3: 1162
+"https://vtvgolive-sctvdrm.vtvdigital.vn/bsod999cuteptgyoutuber/1234567890/manifest/sctv3/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv3"
+
+SCTV4: 1163
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv4/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv4"
+
+SCTV6: 1164
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv6/master.m3u8", "https://freem3u.xyz/api/live/play.m3u8?vid=232"
+
+SCTV7: 1165
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv7/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv7"
+
+SCTV9: 1166
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv9/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv9"
+
+SCTV11: 1167
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv11/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv11"
+
+SCTV12: 1168
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv12/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv12"
+
+SCTV13: 1169
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv13/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv13"
+
+SCTV14: 1170
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv14/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv14"
+
+SCTV16: 1171
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv16/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv16"
+
+SCTV18: 1172
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv18/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv18"
+
+SCTV19: 1173
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv19/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv19"
+
+SCTV20: 1174
+"https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv20/master.m3u8", "https://vmttv.dpdns.org/VTVGo/?sctv20"
+
+Tea TV: 1175
+"https://livefta.malimarcdn.com/ftaedge00/teatv.sdp/playlist.m3u8"
+
+Uniquely Thai: 1176
+"https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8"
+
+TV360+1: 1177
+"https://vmttv.dpdns.org/tv360/mpd.php?id=2554&cdn=1"
+
+TV360+2: 1178
+"https://vmttv.dpdns.org/tv360/?id=tv360-2"
+
+TV360+3: 1179
+"https://vmttv.dpdns.org/tv360/?id=tv360-3"
+
+TV360+4: 1180
+"https://vmttv.dpdns.org/tv360/?id=tv360-4"
+
+TV360+5: 1181
+"https://vmttv.dpdns.org/tv360/?id=tv360-5"
+
+TV360+6: 1182
+"https://vmttv.dpdns.org/tv360/?id=tv360-6"
+
+TV360+7: 1183
+"https://vmttv.dpdns.org/tv360/?id=tv360-7"
+
+TV360+8: 1184
+"https://vmttv.dpdns.org/tv360/?id=tv360-8"
+
+TV360+9: 1185
+"https://vmttv.dpdns.org/tv360/?id=tv360-9"
+
+TV360+10: 1186
+"https://vmttv.dpdns.org/tv360/?id=tv360-10"
+
+TV360+11: 1187
+"https://vmttv.dpdns.org/tv360/?id=tv360-11"
+
+TV360+12: 1188
+"https://vmttv.dpdns.org/tv360/?id=tv360-12"
+
+TV360+13: 1189
+"https://vmttv.dpdns.org/tv360/?id=tv360-13"
+
+TV360+14: 1190
+"https://vmttv.dpdns.org/tv360/?id=tv360-14"
+
+TV360+15: 1191
+"https://vmttv.dpdns.org/tv360/?id=tv360-15"
+
+TV360 Promo: 1192
+"https://freem3u.xyz/api/live/play.m3u8?vid=9904"
+
+360 Phim Việt: 1193
+"https://vmttv.dpdns.org/tv360/?id=phim-viet"
+
+360 Phim Âu Mỹ: 1194
+"https://vmttv.dpdns.org/tv360/?id=phim-au-my"
+
+360 Hoạt hình: 1195
+"https://vmttv.dpdns.org/tv360/?id=hoat-hinh"
+
+360 Phim Hoa Ngữ: 1196
+"https://vmttv.dpdns.org/tv360/?id=360-hoa-ngu"
+
+360 Hành Động Châu Á: 1197
+"https://vmttv.dpdns.org/tv360/?id=360-hanh-dong-chau-a"
+
+360 K-Drama: 1198
+"https://vmttv.dpdns.org/tv360/?id=360-k-drama"
+
+360 Hài - Tình Cảm: 1199
+"https://vmttv.dpdns.org/tv360/?id=360-hai-tinh-cam"
+
+360 Phim Kinh Điển: 1200
+"https://vmttv.dpdns.org/tv360/?id=360-phim-kinh-dien"
+
+360 Anime: 1201
+"https://vmttv.dpdns.org/tv360/?id=360-anime"
+
+360 Thiếu Nhi: 1202
+"https://vmttv.dpdns.org/tv360/?id=360-thieu-nhi"
+
+360 Phim 4K: 1203
+"https://vmttv.dpdns.org/tv360/?id=360-phim-4k"
+
+360 Mr.bean: 1204
+"https://vmttv.dpdns.org/tv360/?id=360-mr-bean"
+
+360 Doraemon: 1205
+"https://vmttv.dpdns.org/tv360/?id=360-doraemon"
+
+360 Sống Khỏe: 1206
+"https://vmttv.dpdns.org/tv360/?id=360-song-khoe"
+
+360 C1 Châu Âu: 1207
+"https://vmttv.dpdns.org/tv360/?id=360-c1-chau-au"
+
+360 C2 Châu Âu: 1208
+"https://vmttv.dpdns.org/tv360/?id=360-c2-chau-au"
+
+360 C3 Châu Âu: 1209
+"https://vmttv.dpdns.org/tv360/?id=360-c3-chau-au"
+
+360 Thể Thao Châu Á: 1210
+"https://vmttv.dpdns.org/tv360/?id=360-the-thao-chau-a"
+
+360 Công Thức 1: 1211
+"https://vmttv.dpdns.org/tv360/?id=360-cong-thuc-1"
+
+360 Bundesliga: 1212
+"https://vmttv.dpdns.org/tv360/?id=360-bundesliga"
+
+360 Golf: 1213
+"https://vmttv.dpdns.org/tv360/?id=360-golf"
+
+360 Tennis: 1214
+"https://vmttv.dpdns.org/tv360/?id=360-tennis"
+
+VTVPrime 1: 1215
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT1/manifest.mpd"
+
+VTVPrime 2: 1216
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT2/manifest.mpd"
+
+VTVPrime 3: 1217
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT3/manifest.mpd"
+
+VTVPrime 4: 1218
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT4/manifest.mpd"
+
+VTVPrime 5: 1219
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT5/manifest.mpd"
+
+VTVPrime 6: 1220
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT6/manifest.mpd"
+
+VTVPrime 7: 1221
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT7/manifest.mpd"
+
+VTVPrime 8: 1222
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT8/manifest.mpd"
+
+VTVPrime 9: 1223
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT9/manifest.mpd"
+
+VTVPrime 10: 1224
+"https://livesctvng.vtvprime.vn/Live_DASHDRM1/ONSPORT10/manifest.mpd"
+
+VTVPrime 11: 1225
+"https://livevliatmcdw.seenow.vn/live/data8/SKSS1/Live_DASHDRM/SKSS1.mpd"
+
+VTVPrime 12: 1226
+"https://livevliatmcdw.seenow.vn/live/data8/SKSS2/Live_DASHDRM/SKSS2.mpd"
+
+VTVPrime 13: 1227
+"https://livevliatmcdw.seenow.vn/live/data8/SKSS3/Live_DASHDRM/SKSS3.mpd"
+
+VTVPrime 14: 1228
+"https://livevliatmcdw.seenow.vn/live/data8/SKSS4/Live_DASHDRM/SKSS4.mpd"
+
+VTVPrime 15: 1229
+"https://livevliatmcdw.seenow.vn/live/data8/SKSS5/Live_DASHDRM/SKSS5.mpd"
+
+VTVPrime 16: 1230
+"https://livevliatmcdw.seenow.vn/live/data8/SKSS6/Live_DASHDRM/SKSS6.mpd"
+
+VTVPrime 188: 1231
+"https://qipmgzougxliv.vcdn.cloud/app/stream/master.m3u8"
+
+ON Phim Việt: 1232
+"https://vmttv.dpdns.org/tv360/?id=vtvcab-2-phim-viet-hd"
+
+ON Movies: 1233
+"https://freem3u.xyz/api/live/play.m3u8?vid=181"
+
+ON E Channel: 1234
+"https://freem3u.xyz/api/live/play.m3u8?vid=182"
+
+ON O2TV: 1235
+"https://freem3u.xyz/api/live/play.m3u8?vid=136"
+
+ON Info TV: 1236
+"https://tpninosaga.duckdns.org/source/tv360.m3u8?id=189&token=NinoEra36"
+
+ON Cine: 1237
+"https://freem3u.xyz/api/live/play.m3u8?vid=176"
+
+ON Style TV: 1238
+"https://freem3u.xyz/api/live/play.m3u8?vid=184"
+
+ON Music: 1239
+"https://freem3u.xyz/api/live/play.m3u8?vid=185"
+
+ON Football: 1240
+"https://livevliatmcdw.seenow.vn/live/data8/BONGDA_HD/Live_DASHDRM/BONGDA_HD.mpd"
+
+ON Trending TV: 1241
+"https://freem3u.xyz/api/live/play.m3u8?vid=186"
+
+ON Sports News: 1242
+"https://livevlisctcdnw.seenow.vn/Live_DASHDRM1/THETHAO_TINTUC_HD/manifest.mpd"
+
+ON V Family: 1243
+"https://freem3u.xyz/api/live/play.m3u8?vid=187"
+
+ON Kids: 1244
+"https://freem3u.xyz/api/live/play.m3u8?vid=179"
+
+ON Life: 1245
+"https://freem3u.xyz/api/live/play.m3u8?vid=188"
+
+ON Golf: 1246
+"https://vmttv.dpdns.org/tv360/?id=vtvcab-23-golf-channel"
+
+SCTV1: 1247
+"https://vmttv.dpdns.org/VTVGo/?sctv1"
+
+SCTV5: 1248
+"https://vmttv.dpdns.org/VTVGo/?sctv5"
+
+SCTV8: 1249
+"https://vmttv.dpdns.org/ https://vips-livecdn.fptplay.net/live/media/event-04/hls_avc_v6/index.m3u8VTVGo/?sctv8"
+
+SCTV10: 1250
+"https://vmttv.dpdns.org/VTVGo/?sctv10"
+
+SCTV15: 1251
+"https://liveatmvng.vtvprime.vn/live/data8/SCTV15HD/Live_DASHDRM/SCTV15HD.mpd"
+
+SCTV17: 1252
+"https://liveatmvng.vtvprime.vn/live/data8/SCTV17/Live_DASHDRM/SCTV17.mpd"
+
+SCTV21 - Việt Nam Ký Ức: 1253
+"https://vmttv.dpdns.org/VTVGo/?sctv21"
+
+SCTV22: 1254
+"https://liveatmvng.vtvprime.vn/live/data8/SCTV22/Live_DASHDRM/SCTV22.mpd"
+
+SCTV Phim Tổng Hợp: 1255
+"https://vmttv.dpdns.org/VTVGo/?sctvphim"
+
+Heart FM UK: 1256
+"https://media-ssl.musicradio.com/HeartUK"
+
+Capital Radio UK: 1257
+"https://media-ssl.musicradio.com/CapitalUK"
+
+Virgin Media Three: 1258
+"https://d3n2r2x6pixas4.cloudfront.net/out/v1/426d7a9e942b4f64917d66940bd3b147/index.mpd"
+
+Virgin Media Four: 1259
+"https://d1o5wc5bjvzqoa.cloudfront.net/out/v1/bb744b243afb44eabcc56d002c36cafd/index.mpd"
+
+PPTV36: 1260
+"http://3bb.engatetv.com:25461/hstn/line/21"
+
+MONOMAX SPORT: 1261
+"http://3bb.engatetv.com:25461/hstn/line/14"
+
+Thairath TV 32: 1262
+"http://3bb.engatetv.com:25461/hstn/line/17"
+
+BLV Warrior: 1263
 "https://live05.meung.app/live/97885009.flv"
 
-BLV Gà Siêu Bệu: 20028
+BLV Gà Siêu Bệu: 1264
 "https://live2.zktsva.app/live/289650.m3u8", "https://live2.zktsva.app/live/289650.flv"
 
-BLV Gà Siêu Kiêu: 20029
+BLV Gà Siêu Kiêu: 1265
 "https://live2.zktsva.app/live/741294.m3u8", "https://live2.zktsva.app/live/741294.flv"
 
-BLV Gà Siêu Ngố: 20030
+BLV Gà Siêu Ngố: 1266
 "https://live2.zktsva.app/live/301238.m3u8", "https://live2.zktsva.app/live/301238.flv"
 
-BLV Gà Siêu Nhí: 20031
+BLV Gà Siêu Nhí: 1267
 "https://live2.zktsva.app/live/301263.m3u8", "https://live2.zktsva.app/live/301263.flv"
 
-BLV Gà Siêu Péo: 20032
+BLV Gà Siêu Péo: 1268
 "https://live2.zktsva.app/live/303098.m3u8", "https://live2.zktsva.app/live/303098.flv"
 
-BLV Gà Siêu Quỷ: 20033
+BLV Gà Siêu Quỷ: 1269
 "https://live2.zktsva.app/live/304565.m3u8", "https://live2.zktsva.app/live/304565.flv"
 
-BLV Gà Siêu Tồ: 20034
+BLV Gà Siêu Tồ: 1270
 "https://live2.zktsva.app/live/796315.m3u8", "https://live2.zktsva.app/live/796315.flv"
 
-BLV Gà Siêu Tốc: 20035
+BLV Gà Siêu Tốc: 1271
 "https://live2.zktsva.app/live/307240.m3u8", "https://live2.zktsva.app/live/307240.flv"
 
-BLV Gà Siêu Gáy: 20036
+BLV Gà Siêu Gáy: 1272
 "https://live2.zktsva.app/live/294335.m3u8", "https://live2.zktsva.app/live/294335.flv"
 
-BLV Gà Siêu Son: 20037
+BLV Gà Siêu Son: 1273
 "https://live2.zktsva.app/live/306290.m3u8", "https://live2.zktsva.app/live/306290.flv"
 
-BLV Gà Ô Long: 20038
+BLV Gà Ô Long: 1274
 "https://live2.zktsva.app/live/432017.flv"
 
-BLV Chim Nhỏ: 20039
+BLV Chim Nhỏ: 1275
 "https://luong.phaohoa.live/live/phaohoa5/index.m3u8"
 
-BLV Enzo: 20040
+BLV Enzo: 1276
 "https://luong.phaohoa.live/live/phaohoa2/index.m3u8"
 
-BLV Famy: 20041
+BLV Famy: 1277
 "https://luong.phaohoa.live/live/phaohoa6/index.m3u8"
 
-BLV Người Kiến: 20042
+BLV Người Kiến: 1278
 "https://luong.phaohoa.live/live/phaohoa1/index.m3u8", "https://playback.livetl004.com/live/6a439a7fb89dded67b208b87.flv"
 
-BLV KaKa: 20043
+BLV KaKa: 1279
 "https://luong.phaohoa.live/live/phaohoa7/index.m3u8"
 
-BLV Pháo Thủ: 20044
+BLV Pháo Thủ: 1280
 "https://luong.phaohoa.live/live/phaohoa4/index.m3u8"
 
-BLV Tày: 20045
+BLV Tày: 1281
 "https://luong.phaohoa.live/live/phaohoa8/index.m3u8", "https://live.khoga.space/live/livehub10/index.m3u8"
 
-BLV Tiểu Mây: 20046
+BLV Tiểu Mây: 1282
 "https://luong.phaohoa.live/live/phaohoa9/index.m3u8"
 
-BLV Văn Minh: 20047
+BLV Văn Minh: 1283
 "https://luong.phaohoa.live/live/phaohoa3/index.m3u8"
 
-BLV Lee Sin: 20048
+BLV Lee Sin: 1284
 "https://luong.phaohoa.live/live/phaohoa10/index.m3u8"
 
-BLV SÚP LƠ: 20049
+BLV SÚP LƠ: 1285
 "https://playback.livetl004.com/live/6a9a5525864ea536c2577392.flv"
 
-BLV CRIS: 20050
+BLV CRIS: 1286
 "https://playback.livetl004.com/live/69aa9525f5ec459ae275b43f.flv"
 
-BLV GIÀNG A DÂN: 20051
+BLV GIÀNG A DÂN: 1287
 "https://playback.livetl004.com/live/69f42e961f739deff81510c0.flv"
 
-BLV SAITAMA: 20052
+BLV SAITAMA: 1288
 "https://playback.livetl004.com/live/69f42e961f739deff81510c0.flv"
 
-BLV SIÊU QUẬY: 20053
+BLV SIÊU QUẬY: 1289
 "https://playback.livetl002.com/live/6a2a59b347bbddd62a8dc4e4.flv"
 
-BLV CỐ TƯ NGHIÊM: 20054
+BLV CỐ TƯ NGHIÊM: 1290
 "https://playback.livetl004.com/live/69a1aaa7230584579e2d5ce1.flv"
 
-BLV KAYTI: 20055
+BLV KAYTI: 1291
 "https://playback.livetl004.com/live/69b8e6f43bcf2231c35d5144.flv"
 
-BLV CÁ MẬP: 20056
+BLV CÁ MẬP: 1292
 "https://playback.livetl006.com/live/6a0c7c4b1ae4d6db02433c48.flv"
 
-BLV LỮ BỐ: 20057
+BLV LỮ BỐ: 1293
 "https://playback.livetl006.com/live/6a9776215126529dede9bf51.flv"
 
-BLV THÍCH ĐỦ THỨ: 20058
+BLV THÍCH ĐỦ THỨ: 1294
 "https://playback.livetl002.com/live/6a704ad865997681f18c2160.flv"
 
-BLV KHANG HI: 20059
+BLV KHANG HI: 1295
 "https://playback.livetl006.com/live/6a7c0d8f65997681f18cacc4.flv"
 
-BLV RIO: 20060
+BLV RIO: 1296
 "https://playback.livetl004.com/live/6a01a2511e8555d7a3685f5c.flv"
 
-BLV MÁN NÚI: 20061
+BLV MÁN NÚI: 1297
 "https://playback.livetl002.com/live/69cf6331585c5992182f4160.flv"
 
-BLV A LONG: 20062
+BLV A LONG: 1298
 "https://playback.livetl004.com/live/69ef10b47146e04fbe6d4363.flv"
 
-BLV MEOMEO: 20063
+BLV MEOMEO: 1299
 "https://playback.livetl004.com/live/69be75e0a0a45974afb67776.flv"
 
-BLV ĐOÀN DỰ: 20064
+BLV ĐOÀN DỰ: 1300
 "https://playback.livetl006.com/live/6a5df755b89dded67b39b8bc.flv"
 
-BLV Titan: 20065
+BLV Titan: 1301
 "https://playback.livetl006.com/live/69d37c3a4da3e15776b6db56.flv"
 
-BLV Xôi Xéo: 20066
+BLV Xôi Xéo: 1302
 "https://live.khoga.space/live/livehub1/index.m3u8"
 
-BLV Xôi Gà: 20067
+BLV Xôi Gà: 1303
 "https://live.khoga.space/live/livehub2/index.m3u8"
 
-BLV Xôi Xoài: 20068
+BLV Xôi Xoài: 1304
 "https://live.khoga.space/live/livehub3/index.m3u8"
 
-BLV Gà Rừng: 20069
+BLV Gà Rừng: 1305
 "https://live.khoga.space/live/livehub4/index.m3u8"
 
-BLV Khô Chè: 20070
+BLV Khô Chè: 1306
 "https://live.khoga.space/live/livehub5/index.m3u8"
 
-BLV Gà Tre: 20071
+BLV Gà Tre: 1307
 "https://live.khoga.space/live/livehub6/index.m3u8"
 
-BLV Tam Mao: 20072
+BLV Tam Mao: 1308
 "https://live.khoga.space/live/livehub8/index.m3u8"
 
-BLV Khô Cay: 20073
+BLV Khô Cay: 1309
 "https://live.khoga.space/live/livehub9/index.m3u8"
+
+Thuần Việt: 1310
+"https://tv.locket.top/tv360.m3u8?id=htv_tv"
