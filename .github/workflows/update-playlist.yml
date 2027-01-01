@@ -1,0 +1,74 @@
+name: Update cached playlists
+
+on:
+  schedule:
+    # GitHub Actions cron is UTC. 17:00 UTC = 00:00 Asia/Ho_Chi_Minh (UTC+7).
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_playlists.py
+      - scripts/decrypt_vxm.py
+      - info/requirements.txt
+      - .github/workflows/update-playlist.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cached-playlists
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r info/requirements.txt
+
+      # VN0 is decrypted from vxm.enc, 24 presets are downloaded into m3u/ and
+      # VN6/TV360 are checked as static files already stored in m3u/.
+      # Only m3u/ is written/committed (no root copies).
+      # continue-on-error lets us still commit the playlists that did succeed when
+      # VN0 fails; the last step turns the run red in that case.
+      - name: Fetch and cache playlists
+        id: fetch
+        continue-on-error: true
+        run: >-
+          python scripts/fetch_playlists.py
+          --out-dir m3u
+          --state ""
+          --no-save-enc
+          --compat-vn0 ""
+
+      - name: Commit updated playlists
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          set -euo pipefail
+          if [ -e m3u ]; then git add -A -- m3u; fi
+          if git diff --cached --quiet; then
+            echo "No playlist changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update cached playlists ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Fail if VN0 decryption failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "VN0 (decrypted vxm.enc) failed - see the 'Fetch and cache playlists' log and the job summary."
+          exit 1
