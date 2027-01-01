@@ -37,15 +37,51 @@ jobs:
 
       - name: Install Android SDK platform
         run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager "platforms;android-35" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
+
+      - name: Create Capacitor project files if missing
+        run: |
+          if [ ! -f package.json ]; then
+            cat > package.json <<'EOF'
+          {
+            "name": "viettv-launcher",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/android": "^7.0.0",
+              "@capacitor/core": "^7.0.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^7.0.0"
+            }
+          }
+          EOF
+          fi
+          if [ ! -f capacitor.config.json ]; then
+            cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.ryanthofferson.viettv",
+            "appName": "VietTV",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https",
+              "cleartext": true
+            },
+            "android": {
+              "allowMixedContent": true
+            }
+          }
+          EOF
+          fi
+          node -e 'for (const f of ["package.json", "capacitor.config.json"]) JSON.parse(require("fs").readFileSync(f, "utf8"));'
 
       - name: Install dependencies
         run: npm install
 
       - name: Prepare web files
         run: |
+          rm -rf www
           mkdir -p www
-
           if [ "$APP" = "VNTV" ]; then
             cp vntv.html www/index.html
             # its own app ID, so both apps can be installed side by side
@@ -57,56 +93,40 @@ jobs:
               fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));
             '
           else
-            rsync -av ./ www/ \
-              --exclude='.git/' \
-              --exclude='.github/' \
-              --exclude='node_modules/' \
-              --exclude='android/' \
-              --exclude='www/' \
-              --exclude='vntv.html' \
-              --exclude='*.md' \
-              --exclude='assets/' \
-              --exclude='logo/' \
-              --exclude='package.json' \
-              --exclude='package-lock.json' \
-              --exclude='capacitor.config.json'
+            cp index.html www/index.html
+            node -e '
+              const fs = require("fs");
+              const c = JSON.parse(fs.readFileSync("capacitor.config.json"));
+              c.appName = "VietTV";
+              fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));
+            '
           fi
-
           test -f www/index.html
-
-                    # Icons are stored in .github/workflows/assets/logos/
-                    LOGO_DIR=".github/workflows/assets"
-
-          if [ "$APP" = "VNTV" ]; then
-            ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*vntv*.png' | sort | head -n 1)
-          else
-            ICON=$(find "$LOGO_DIR" -maxdepth 1 -iname '*.png' ! -iname '*vntv*' | sort | head -n 1)
-          fi
-
-          if [ -z "$ICON" ]; then
-            echo "No icon found for $APP"
-            ls -la "$LOGO_DIR"
-            exit 1
-          fi
-
-          echo "Selected icon: $ICON"
-          cp "$ICON" .github/workflows/assets/logo.png
 
       - name: Generate Android project
         run: npx cap add android
 
-      - name: Generate app icon
+      - name: Optional custom app icon
         run: |
-          test -f .github/workflows/assets/logo.png
-          mkdir -p assets
-          cp .github/workflows/assets/logo.png assets/logo.png
+          LOGO_DIR=".github/workflows/assets"
+          LOGO=""
+          if [ "$APP" = "VNTV" ]; then
+            LOGO=$(find "$LOGO_DIR" -maxdepth 1 -iname '*vntv*.png' 2>/dev/null | sort | head -n 1)
+          else
+            LOGO=$(find "$LOGO_DIR" -maxdepth 1 -iname '*.png' ! -iname '*vntv*' 2>/dev/null | sort | head -n 1)
+          fi
+          if [ -n "$LOGO" ] && [ -f "$LOGO" ]; then
+            echo "Using icon: $LOGO"
+            mkdir -p assets
+            cp "$LOGO" assets/logo.png
+            npm install --no-save @capacitor/assets
+            npx capacitor-assets generate --android \
+              --iconBackgroundColor "#0b1324" \
+              --iconBackgroundColorDark "#0b1324"
+          else
+            echo "No custom icon found in $LOGO_DIR - keeping Capacitor default icons"
+          fi
 
-          npm install --no-save @capacitor/assets
-
-          npx capacitor-assets generate --android \
-            --iconBackgroundColor "#0b1324" \
-            --iconBackgroundColorDark "#0b1324"
-          
       - name: Add full screen and launcher features
         run: |
           MAIN=$(find android/app/src/main/java -name MainActivity.java)
