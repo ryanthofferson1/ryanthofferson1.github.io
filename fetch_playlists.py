@@ -64,6 +64,7 @@ PLAYLISTS: list[tuple[str, str, str | None]] = [
     ("Bộ kênh VN5", "vn5.m3u", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/vn.m3u"),
     ("Bộ kênh VN6", "vn6.m3u", "https://raw.githubusercontent.com/vietng228/m3u/main/new.m3u"),
     ("Bộ kênh VN7", "vn7.m3u", "https://www.free-codecs.com/tv/vn.m3u"),
+    ("Bộ kênh VN8", "vn8.m3u", "https://dl.dropboxusercontent.com/s/o5vygit34v9ryly71gam4/coban66.m3u?rlkey=auyoon54hfubajt16nc7u7dbn&st=70gyvtcu&dl=0"),
     ("Free-TV (HD chọn lọc)", "free-tv.m3u", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
     ("Quốc tế · Tiếng Anh", "intl-english.m3u", "https://iptv-org.github.io/iptv/languages/eng.m3u"),
     ("Phim ảnh (Movies)", "movies.m3u", "https://iptv-org.github.io/iptv/categories/movies.m3u"),
