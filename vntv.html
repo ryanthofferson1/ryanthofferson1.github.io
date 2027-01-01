@@ -1430,6 +1430,7 @@ function applyEdits(raw){
     var d=by[to];
     c.links.forEach(function(u){if(d.links.indexOf(u)<0)d.links.push(u)});
     if(!d.logo)d.logo=c.logo;
+    if(c.linkMeta)d.linkMeta=Object.assign({},c.linkMeta,d.linkMeta);
     d.merged.push({key:key,name:c.name});
     return false;
   }).filter(function(c){return !hide[normChName(c.name)]});
@@ -1495,6 +1496,7 @@ function mgrAct(a){
 function assignNums(all,order){
   var saved=(store.get('chNums3',{})||{})[tv.src]||{},count={},used={},next=16;
   all.forEach(function(c){var n=normChName(c.orig||c.name)||c.url;count[n]=(count[n]||0)+1;c.key=n+'#'+count[n];c.num=0;var v=saved[c.key];if(v&&!used[v]){c.num=v;used[v]=1}});
+  all.forEach(function(c){var n=c.fixedNum;if(!c.num&&n&&!used[n]){c.num=n;used[n]=1}});
   var fixed=fixedNums(all);
 all.forEach(function(c){var f=fixed[c.key];if(!c.num&&f&&!used[f]){c.num=f;used[f]=1}});
 /* everything else: 16-99, then from 1000, so it never takes a local station's number */
@@ -1731,6 +1733,45 @@ function viewNow(){
 }
 function intlLists(){return IPTV_PRESETS.filter(function(p){return String(p.n).indexOf('Bộ kênh VN')!==0})}
 function isVN(view){return view==='merged'||IPTV_PRESETS.some(function(p){return p.u===view&&String(p.n).indexOf('Bộ kênh')===0})}
+/* ---- channels.txt: the channel names, numbers and links of the "Việt Nam" list ----
+   (name): (number)
+   "link 1", "link 2"
+   Channels with the same number are joined: the one with more links stays, the other adds its links. */
+var CH_BASE='https://raw.githubusercontent.com/ryanthofferson1/ryanthofferson1.github.io/main/';
+function parseChannelsTxt(txt,info){
+  var list=[],cur=null,byNum={},order=[];
+  String(txt).replace(/^\uFEFF/,'').split(/\r?\n/).forEach(function(line){
+    line=line.trim();if(!line||line.charAt(0)==='#')return;
+    if(line.charAt(0)!=='"'){
+      var h=line.match(/^(.*?)\s*:\s*(\d+)$/);cur=h&&h[1]?{name:h[1],num:+h[2],links:[]}:null;
+      if(cur)list.push(cur);return;
+    }
+    if(cur)(line.match(/"[^"]*"/g)||[]).forEach(function(q){var u=q.slice(1,-1).trim();if(/^https?:\/\//i.test(u)&&cur.links.indexOf(u)<0)cur.links.push(u)});
+  });
+  list.forEach(function(c){if(!c.links.length)return;if(!byNum[c.num]){byNum[c.num]=[];order.push(c.num)}byNum[c.num].push(c)});
+  return order.map(function(n){
+    /* most links first; on a tie the one written first wins */
+    var same=byNum[n].slice().sort(function(a,b){return b.links.length-a.links.length}),links=[],meta={},logo='',group='';
+    same.forEach(function(c){c.links.forEach(function(u){
+      if(links.indexOf(u)>=0)return;links.push(u);
+      var i=info[u]||{};meta[u]={kind:i.kind||(isMpdUrl(u)?'mpd':'hls'),lic:i.lic||''};
+      if(!logo)logo=i.logo||'';if(!group)group=i.group||'';
+    })});
+    var f=info[links[0]]||{};
+    return {name:same[0].name,orig:same[0].name,fixedNum:n,links:links,url:links[0],linkMeta:meta,kind:meta[links[0]].kind,lic:meta[links[0]].lic,ua:f.ua||'',logo:logo,group:group,from:{}};
+  });
+}
+function loadChannelsTxt(){
+  var bust='?t='+Math.floor(Date.now()/60000);
+  return Promise.all([
+    fetchText(CH_BASE+'channels.txt'+bust,8000),
+    fetchText(CH_BASE+'channels_info.json'+bust,8000).then(JSON.parse).catch(function(){return store.get('chInfo',{})})
+  ]).then(function(r){
+    var list=parseChannelsTxt(r[0],r[1]);
+    if(list.length){store.set('chTxt',r[0]);store.set('chInfo',r[1])}
+    return list;
+  }).catch(function(){return parseChannelsTxt(store.get('chTxt','')||'',store.get('chInfo',{}))});
+}
 function sourceLists(){
   var saved=Array.isArray(S.iptvSaved)?S.iptvSaved:[],seen={};
   var first=[]; /* a new default list is the Bộ kênh VN0 preset */
@@ -1738,12 +1779,18 @@ function sourceLists(){
     .filter(function(p){return !p||!p.u||seen[p.u]?false:(seen[p.u]=1)});
 }
 function loadIptv(){
-  var seq=tv.seq=(tv.seq||0)+1,view=viewNow(),src=view==='merged'?sourceLists():[{u:view}];
-  return Promise.all(src.map(function(p){
-    return fetchPlaylistText(p.u).then(function(t){return parseM3U(t,p.u)}).catch(function(){return []});
-  })).then(function(lists){
+  var seq=tv.seq=(tv.seq||0)+1,view=viewNow(),src,fixed=[];
+  return (view==='merged'?loadChannelsTxt():Promise.resolve([])).then(function(file){
+    fixed=file;
+    /* with channels.txt only the viewer's own playlists are added on top; without it, build from the playlists */
+    src=view!=='merged'?[{u:view}]:fixed.length?savedLists():sourceLists();
+    return Promise.all(src.map(function(p){
+      return fetchPlaylistText(p.u).then(function(t){return parseM3U(t,p.u)}).catch(function(){return []});
+    }));
+  }).then(function(lists){
     if(seq!==tv.seq)return new Promise(function(){});
-    var by={},all=[];
+    var by={},all=fixed.slice();
+    fixed.forEach(function(c){by[nameKey(c.name)||c.url]=c});
     lists.forEach(function(l,n){l.forEach(function(c){
       if(!isVN(view)){if(!c.linkMeta||!c.linkMeta[c.url]){c.kind=c.kind||(isMpdUrl(c.url)?'mpd':'hls');c.linkMeta={};c.linkMeta[c.url]={kind:c.kind,lic:c.lic||''}}all.push(c);return}
       var from=(src[n]||{}).n||'';
@@ -1758,12 +1805,13 @@ function loadIptv(){
       if(!m.from[c.url])m.from[c.url]=from;
     })});
     if(isVN(view))all.forEach(function(c){
+      if(c.fixedNum)return; /* keep the order written in channels.txt */
       if(c.links&&c.links.length>1)c.links.sort(function(a,b){return linkRank(a,c.linkMeta[a])-linkRank(b,c.linkMeta[b])});
       if(c.links&&c.links.length){var fm=metaFor(c,c.links[0]);c.kind=fm.kind;c.lic=fm.lic||'';c.url=c.links[0]}
     });
     if(!all.length){all=view==='merged'&&store.get('merged2',null);if(!all||!all.length)throw new Error('Kiểm tra kết nối mạng')}
     else if(view==='merged')try{if(JSON.stringify(all).length<1500000)store.set('merged2',all)}catch(e){}
-    tv.src=view;setupChannels(all);tv.state='ok';
+    tv.src=view;tv.raw=all;setupChannels(view==='merged'?applyEdits(all):all);tv.state='ok';
   });
 }
 function preLabel(){var v=viewNow(),p=viewFind(v);$('#preBtn').textContent=(p?p.n:'Danh sách khác')+'  ▾'}
