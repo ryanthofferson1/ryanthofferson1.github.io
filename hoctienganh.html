@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Học Từ vựng Tiếng Anh</title>
+<title>Lantern Run: English 9 vocabulary</title>
 <meta name="claude:search" content="A vocabulary game for English 9 students, English to Vietnamese and Vietnamese to English. Players pick a unit, answer multiple-choice questions to light lanterns, and try to beat their best score and time.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,7 @@ button:focus-visible{outline:3px solid #5fe0c0;outline-offset:2px}
 .ans .y{background:#5fe0c0}.ans .n{background:#ff9d94}
 li{margin-bottom:6px}
 .big{font-size:56px;font-weight:800;color:#ffc53d}
+details{background:#ffffff14;border-radius:12px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:800;color:#ffc53d}textarea{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;font:inherit}
 </style></head><body><main id="app"></main>
 <script>
 const RAW=[
@@ -52,12 +53,12 @@ const opts=(name,list,cur)=>`<div class="row">${list.map(([v,t])=>`<button data-
 
 function home(){
 clearInterval(timer);run=null;const b=load();
-app.innerHTML=`<h1>🏮 Speedrun Từ vựng</h1><p>Mỗi câu đúng thắp sáng một chiếc đèn lồng.<br>Light every lantern, as fast as you can.</p>
+app.innerHTML=`<h1>🏮 Lantern Run</h1><p>Mỗi câu đúng thắp sáng một chiếc đèn lồng.<br>Light every lantern, as fast as you can.</p>
 <h2>Unit</h2>${opts('unit',[[0,'All'],...[1,2,3,4,5,6].map(n=>[n,'Unit '+n])],unit)}
 <h2>Test</h2>${opts('dir',[[0,'English → Tiếng Việt'],[1,'Tiếng Việt → English']],dir)}
 <h2>Words per run</h2>${opts('size',[[10,'10'],[20,'20'],[0,'All']],size)}
 <p>🏆 ${b?`Best: ${b.ok}/${b.n} in ${fmt(b.t)}`:'No record yet. Set the first one!'}</p>
-<button class="go" data-k="start">Start run</button>`}
+<button class="go" data-k="start">Start run</button><button class="go" data-g="menu" style="background:#137a5b">📘 Ôn ngữ pháp</button>`}
 
 function start(words){
 const all=words||mix(pool()).slice(0,size||999);
@@ -98,5 +99,59 @@ app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dat
 if(k==='unit'){unit=+v;home()}else if(k==='dir'){dir=+v;home()}else if(k==='size'){size=+v;home()}
 else if(k==='start')start();else if(k==='review')start(mix(run.miss));else if(k==='home')home();else if(k==='pick')pick(+v)};
 addEventListener('keydown',e=>{if(run&&/^[1-4]$/.test(e.key)&&$('.ans'))pick(+e.key-1)});
+// Grammar: theory + mixed practice
+// mc: [câu, đúng, sai, sai, sai] · rw: [câu gốc, mở đầu, đáp án 1|đáp án 2]
+const T=[
+{n:'1. Wh-word + to V',h:'<b>S + (don’t) + ask/wonder/tell/know/decide… + what/where/who/when/how + to V</b><br>Không dùng với why.<br>Ví dụ: Can you tell me where to park?',
+mc:[['I can’t decide what ___ to the party.','to wear','wearing','wear','wore'],['Could you show me how ___ this machine?','to use','using','use','used']],
+rw:[['I don’t know what I should cook tonight.','I don’t know what','to cook tonight'],['She asked where she could buy handicrafts.','She asked where','to buy handicrafts']]},
+{n:'2. Cụm động từ',h:'<b>Động từ + tiểu từ</b>, nghĩa khác với động từ gốc.<br>cut down on: cắt giảm · go out: đi ra ngoài · pass down = hand down: truyền lại · run out of: cạn kiệt · look around: nhìn quanh · come back: trở về · find out: tìm hiểu · take care of: chăm sóc · come down with: bị bệnh · get around: đi xung quanh · hang out with: đi chơi với · carry out: tiến hành',
+mc:[['We have ___ rice, so I must buy some.','run out of','cut down on','come down with','found out'],['You should ___ sugary drinks to stay healthy.','cut down on','run out of','look around','pass down']],
+rw:[['My grandma looks after my little brother.','My grandma takes','care of my little brother'],['We should reduce plastic waste.','We should cut','down on plastic waste']]},
+{n:'3. So sánh kép',h:'<b>The + so sánh hơn + S + V, the + so sánh hơn + S + V</b><br>Tính từ ngắn: the + adj-er. Tính từ dài: the more + adj.<br>Ví dụ: The harder you train, the stronger you become.',
+mc:[['The ___ you read, the more you know.','more','most','much','many'],['The older he gets, the ___ he becomes.','wiser','wise','wisest','more wise']],
+rw:[['As the weather gets hotter, I drink more water.','The hotter the weather gets,','the more water I drink'],['If you practise more, you will speak better.','The more you practise,','the better you will speak|the better you speak']]},
+{n:'4. Câu điều kiện loại 1',h:'<b>If + S + V(hiện tại), S + will/can/may/should + V</b><br>Có thể đổi chỗ hai vế: S + will + V if S + V (không dùng dấu phẩy).<br>Câu “Mệnh lệnh + and …” viết lại thành “If you …, you …”.',
+mc:[['If it is sunny tomorrow, we ___ the craft village.','will visit','visited','would visit','visiting'],['You can join the club if you ___ this form.','fill in','will fill in','filled in','filling in']],
+rw:[['Study hard and you will pass the exam.','If you','study hard, you will pass the exam'],['Leave now or you will miss the tram.','If you do not','leave now, you will miss the tram']]},
+{n:'5. Thì quá khứ tiếp diễn',h:'<b>S + was/were + V-ing + … + when + S + V2/ed</b><br>Was: I, he, she, it. Were: you, we, they.<br>was/were + V-ing là hành động đang diễn ra; when + V2/ed là hành động chen ngang.',
+mc:[['At 7 o’clock last night, the neighbours ___ karaoke.','were singing','was singing','are singing','sing'],['While the teacher ___, someone knocked on the door.','was explaining','explain','were explaining','has explain']],
+rw:[['Linh was watering the plants. Just then, it began to pour.','Linh was watering the plants when','it began to pour'],['The phone buzzed in the middle of our dinner.','While we','were having dinner, the phone buzzed']]},
+{n:'6. Wish + thì quá khứ đơn',h:'<b>S + wish(es) + S + V2/ed</b><br>Ước điều trái với hiện tại. be thường dùng were; can → could.',
+mc:[['My sister wishes she ___ a bigger bedroom.','had','has','having','will have'],['Tom wishes he ___ play the guitar.','could','can','will','is able']],
+rw:[['I can’t speak Japanese.','I wish','I could speak Japanese'],['Nobody in my family has a car, and my dad is sad about that.','My dad wishes we','had a car']]},
+{n:'7. Thì hiện tại hoàn thành',h:'<b>S + has/have + V3/ed</b><br>Hành động đã xảy ra trong quá khứ và liên quan đến hiện tại.<br>Thường đi với since, for, just, already, yet, ever, never.',
+mc:[['Our class ___ three museums since September.','has visited','visit','is visiting','visiting'],['___ you ever ___ a conical hat?','Have / made','Did / made','Are / make','Do / made']],
+rw:[['My uncle started driving a tram ten years ago. He still does.','My uncle has','driven a tram for ten years|been driving a tram for ten years'],['This is my first visit to a pottery village.','I have never','visited a pottery village before|been to a pottery village before']]},
+{n:'8. V-ing và to V',h:'<b>+ V-ing:</b> enjoy, fancy, finish, mind, avoid, suggest.<br><b>+ to V:</b> want, promise, decide, agree, learn, plan.<br>Let’s + V → S + suggest + V-ing.',
+mc:[['My parents have decided ___ to the suburbs.','to move','moving','move','moved'],['Would you mind ___ the window?','opening','to open','open','opened']],
+rw:[['“Let’s clean up the park this Sunday,” said Nam.','Nam suggested','cleaning up the park this Sunday'],['“I will call you tonight,” Mai said to me.','Mai promised','to call me that night|to call me tonight']]}];
+const norm=t=>t.toLowerCase().replace(/[’]/g,"'").replace(/can't/g,'cannot').replace(/won't/g,'will not').replace(/n't/g,' not').replace(/'ve/g,' have').replace(/'ll/g,' will').replace(/a\.m\./g,'am').replace(/[.,?!]/g,'').replace(/\s+/g,' ').trim();
+let G,gt;
+const GK='lantern:g:all';
+const gbest=()=>{try{return JSON.parse(localStorage.getItem(GK))||mem[GK]}catch{return mem[GK]}};
+const back=(k,t)=>`<div class="bar"><button data-${k}="${k==='k'?'home':'menu'}">← ${t}</button></div>`;
+function gMenu(){clearInterval(gt);const b=gbest();
+app.innerHTML=`${back('k','Trang chính')}<h1>Ôn ngữ pháp</h1><p>Đọc kiến thức trước, rồi thử sức nhé.</p>
+<button class="go" data-g="read">📖 Đọc kiến thức</button><button class="go" data-g="mix">✏️ Luyện tập hỗn hợp (16 câu)</button>
+<p>🏆 ${b?`Kỷ lục: ${b.ok}/${b.n} trong ${fmt(b.t)}`:'Chưa có kỷ lục'}</p>`}
+function gRead(){app.innerHTML=`${back('g','Quay lại')}<h2>Ngữ pháp trong đề ôn</h2>${T.map(t=>`<details><summary>${t.n}</summary><p>${t.h}</p></details>`).join('')}<button class="go" data-g="mix">Luyện tập ngay</button>`}
+function gStart(){const q=mix(T.flatMap(t=>[{m:1,a:mix(t.mc)[0]},{m:0,a:mix(t.rw)[0]}]));
+G={q,i:0,ok:0,t:0};gAsk();clearInterval(gt);gt=setInterval(()=>{const e=$('#gtime');if(e&&!G.done)e.textContent=fmt(G.t+Date.now()-G.t0)},100)}
+function gAsk(){const{m,a}=G.q[G.i];G.done=false;G.t0=Date.now();G.ch=m?mix(a.slice(1)):null;
+app.innerHTML=`<div class="bar"><button data-g="menu">Thoát</button><span>Câu ${G.i+1}/${G.q.length} · ✅ ${G.ok}</span><span>⏱ <span id="gtime">${fmt(G.t)}</span></span></div>
+<p>${m?'Chọn đáp án đúng:':'Viết lại câu, giữ nguyên nghĩa:'}</p><div class="word" style="font-size:22px">${a[0]}</div>
+${m?`<div class="ans">${G.ch.map((c,i)=>`<button data-g="pick" data-v="${i}">${c}</button>`).join('')}</div>`:`<label for="rw">Bắt đầu bằng: <b>${a[1]} …</b></label><textarea id="rw" rows="3" autocapitalize="off" spellcheck="false">${a[1]} </textarea><p><button data-g="check">Kiểm tra</button></p>`}<div id="fb" aria-live="polite"></div>`}
+function gCheck(i){if(G.done)return;const{m,a}=G.q[G.i];let good,note='';
+if(m){good=G.ch[i]===a[1];const b=app.querySelectorAll('.ans button');b[G.ch.indexOf(a[1])].className='y';if(!good)b[i].className='n'}
+else{const v=norm($('#rw').value),s=norm(a[1]);if(!v||v===s)return;const list=a[2].split('|');good=list.some(x=>v===norm(a[1]+' '+x)||v===norm(x));$('#rw').readOnly=true;$('[data-g=check]').remove();note=`<br>Câu mẫu: ${a[1]} ${list[0]}.`}
+G.done=true;G.t+=Date.now()-G.t0;if(good)G.ok++;
+$('#fb').innerHTML=`<p><b>${good?'✅ Đúng!':'❌ Chưa đúng.'}</b>${note}</p><button data-g="next">Tiếp theo →</button>`}
+function gNext(){if(++G.i<G.q.length)return gAsk();clearInterval(gt);
+const r={ok:G.ok,n:G.q.length,t:G.t},b=gbest(),best=!b||r.ok>b.ok||(r.ok===b.ok&&r.t<b.t);
+if(best){mem[GK]=r;try{localStorage.setItem(GK,JSON.stringify(r))}catch{}}
+app.innerHTML=`<h1>${best?'🎉 Kỷ lục mới!':'Hoàn thành'}</h1><div class="big">${r.ok}/${r.n}</div><p>Thời gian: ${fmt(r.t)}</p><button class="go" data-g="mix">Chơi lại</button><p><button data-g="menu">Quay lại</button></p>`}
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;
+if(g==='menu')gMenu();else if(g==='read')gRead();else if(g==='mix')gStart();else if(g==='pick')gCheck(+b.dataset.v);else if(g==='check')gCheck();else if(g==='next')gNext()});
 home();
 </script></body></html>
